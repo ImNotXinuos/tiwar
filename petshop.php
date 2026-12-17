@@ -59,20 +59,22 @@ include './system/h.php';
 <div class='block_zero center'><img src='https://tiwar.ru/images/town/hd/petshop.jpg' alt='' style='display:block;width:100%;height:auto;'/></div>
 <div class='mini-line'></div>
 <?php if ($message !== '') { ?><div class='block_zero center'><?=pet_escape($message)?></div><?php } ?>
-<?php foreach (pet_catalog() as $id=>$pet) { $row=$owned[$id] ?? null; ?>
+<?php foreach (pet_catalog() as $id=>$pet) { $row=$owned[$id] ?? null; $detailUrl='/pet/'.(!empty($row) ? (int)$user['id'] : 0).'/'.$id.'/'; ?>
 <div class='mini-line'></div>
 <div class='block_zero'>
-  <a href='/pet/<?=!empty($row) ? (int)$user['id'] : 0?>/<?=$id?>/'><img src='<?=pet_escape($pet['big'])?>' alt='<?=pet_escape($pet['name'])?>' style='width:56px;height:56px;object-fit:contain;float:left;margin-right:8px;'/></a>
-  <img src='<?=pet_escape($pet['icon'])?>' alt=''/> <b><?=pet_escape($pet['name'])?></b><br/>
-  <?php if ($row) { ?>
-    Уровень: <b><?=((int)$row['level'])?></b><br/>
-    <span class='dgreen'>+<?=25 + max(0,(int)$row['level']-1)?> к параметрам</span><br/>
-    <?=!empty($row['is_main']) ? "<span class='green'>Основной питомец</span>" : "<a href='/pet/".$id."/'>Подробнее и выбрать основным</a>"?>
-  <?php } else { ?>
-    Уровень: 1<br/><span class='dgreen'>+25 к параметрам</span><br/>
-    <?php if ($pet['price'] !== null) { ?><form method='post' action='/petshop/'><input type='hidden' name='pet_type' value='<?=$id?>'/><button type='submit' name='buy_pet' value='1'>Купить за <?=n_f((int)$pet['price'])?> золота</button></form><?php } else { ?><a href='/pet/0/<?=$id?>/'>Посмотреть питомца</a><?php } ?>
-  <?php } ?>
-  <div style='clear:both;'></div>
+  <a href='<?=pet_escape($detailUrl)?>' style='display:block;color:inherit;text-decoration:none;min-height:56px;'>
+    <img src='<?=pet_escape($pet['big'])?>' alt='<?=pet_escape($pet['name'])?>' style='width:56px;height:56px;object-fit:contain;float:left;margin-right:8px;'/>
+    <img src='<?=pet_escape($pet['icon'])?>' alt=''/> <b><?=pet_escape($pet['name'])?></b><br/>
+    <?php if ($row) { ?>
+      Уровень: <b><?=((int)$row['level'])?></b><br/>
+      <span class='dgreen'>+<?=25 + max(0,(int)$row['level']-1)?> к параметрам</span><br/>
+      <?=!empty($row['is_main']) ? "<span class='green'>Основной питомец</span>" : "<span class='blue'>Подробнее и выбрать основным</span>"?>
+    <?php } else { ?>
+      Уровень: 1<br/><span class='dgreen'>+25 к параметрам</span><br/>
+      <span class='blue'>Посмотреть питомца и купить за <?=n_f((int)$pet['price'])?> золота</span>
+    <?php } ?>
+    <div style='clear:both;'></div>
+  </a>
 </div>
 <?php } ?>
 <div class='mini-line'></div>
