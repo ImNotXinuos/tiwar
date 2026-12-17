@@ -53,12 +53,12 @@ if($login && $password) {
   else
   {
   
-    $saved = mysql_query('UPDATE \`users\` SET \`login\` = \''.$login.'\',
-                                      \`password\` = \''.$password.'\',
-                                      \`save\` = \'1\',
-                                      \`g\` = \`g\` + 100
-                                  WHERE \`id\` = \''.$user['id'].'\'
-                                    AND \`save\` = \'0\'');
+    $saved = mysql_query('UPDATE `users` SET `login` = \''.$login.'\',
+                                      `password` = \''.$password.'\',
+                                      `save` = \'1\',
+                                      `g` = `g` + 100
+                                  WHERE `id` = \''.$user['id'].'\'
+                                    AND `save` = \'0\'');
     if($saved && mysql_affected_rows() > 0) {
       setCookie('password', $password, time() + 86400, '/');
       header('location: /');
