@@ -752,7 +752,7 @@ include './system/f.php';
           `_def` = 60,
           `_mana` = 60,
           `skill` = `skill` + '.$skill_add.'
-          WHERE `id` = "'.$target_id.'" LIMIT 1');
+          WHERE `id` = "'.$target_id.'"');
 
         if($updated) {
           $message = 'Тренировка персонажа '.$target['login'].' (ID '.$target_id.') полностью прокачена!';
