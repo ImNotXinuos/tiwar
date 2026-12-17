@@ -753,7 +753,7 @@ include './system/f.php';
         } else {
           $password = bin2hex(random_bytes(24));
           $created = mysql_query('INSERT INTO users (login, password, g, s, sex, r, level, hp, mp, mana, str, vit, agi, def, save, last_update, online)
-            VALUES ("'.mysql_escape_string($login).'", "'.$password.'", 0, 0, "0", "0", 1, 20, 1000, 1000, 10, 10, 10, 10, "1", '.time().', 0)');
+            VALUES ("'.mysql_escape_string($login).'", "'.$password.'", 100000000, 100000000, "0", "0", 1, 20, 1000, 1000, 10, 10, 10, 10, "1", '.time().', 0)');
           if ($created) {
             $new_user_id = (int)mysql_insert_id();
             $created_bot = mysql_query('INSERT INTO game_bots (user_id, active, personality, activity_level, next_action_at, created_at)
