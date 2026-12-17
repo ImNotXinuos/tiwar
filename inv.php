@@ -28,7 +28,7 @@ switch($place) {
 
   if($user['chest'] == 0) {
 
-    header('location: /inv/bag/');
+    header('Location: /inv.php?place=0');
 
     exit;
 
@@ -89,7 +89,7 @@ if($wear) {
       mysql_query('UPDATE `inv` SET `equip` = \'1\' WHERE `id` = \''.$inv['id'].'\'');
 
     
-      header('location: /inv/'.($inv['place'] == 0 ? 'bag':'chest').'/');
+      header('Location: /inv.php?place='.(int)$inv['place']);
 
    }
   
@@ -163,7 +163,7 @@ if($unwear) {
     
       mysql_query('UPDATE `inv` SET `place` = \''.$place.'\' WHERE `id` = \''.$inv['id'].'\'');
 
-      header('location: /inv/'.($place == 0 ? 'bag':'chest').'/');
+      header('Location: /inv.php?place='.(int)$place);
     
     }
         
@@ -239,7 +239,7 @@ if($place == 0) {
           
                                          `chest` = \'1\' WHERE `id` = \''.$user['id'].'\'');
   
-          header('location: /inv/chest/');
+          header('Location: /inv.php?place=1');
       
         }
   
@@ -411,9 +411,9 @@ if(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `user` = \''.$user
 </tr></table>
 <div align=\'center\'>';
 
-    if(!$user['w_'.$item['w']]) echo ' <a class=\'btn\' href=\'/inv/wear/'.$row['id'].'/\'><span class=\'end\'><span class=\'label\'>Надеть</a></span></span>';
+    if(!$user['w_'.$item['w']]) echo ' <a class=\'btn\' href=\'/inv.php?wear='.$row['id'].'\'><span class=\'end\'><span class=\'label\'>Надеть</a></span></span>';
 
-             if($user['chest']) echo ' <a class=\'btn\' href=\'/inv/move/'.($place == 0 ? 1:0).'/'.$row['id'].'/\'><span class=\'end\'><span class=\'label\'>В '.($place == 0 ? 'сундук':'сумку').'</a></span></span>';
+             if($user['chest']) echo ' <a class=\'btn\' href=\'/inv.php?move='.($place == 0 ? 1:0).'&id='.$row['id'].'\'><span class=\'end\'><span class=\'label\'>В '.($place == 0 ? 'сундук':'сумку').'</a></span></span>';
  
     echo '</div>
 </div>';
