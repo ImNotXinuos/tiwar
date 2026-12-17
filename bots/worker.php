@@ -61,9 +61,7 @@ try {
             if (mt_rand(1, 100) <= 12) {
                 $candidate .= (string)mt_rand(7, 99);
             }
-            if (function_exists('mb_substr')) $candidate = mb_substr($candidate, 0, 24, 'UTF-8');
-            else $candidate = substr($candidate, 0, 24);
-            if (strlen($candidate) < 3) continue;
+            if (!preg_match('/^.{3,24}$/u', $candidate)) continue;
             $checkName = $pdo->prepare('SELECT 1 FROM users WHERE lower(login) = lower(:login) LIMIT 1');
             $checkName->execute(array(':login' => $candidate));
             if (!$checkName->fetchColumn()) { $newLogin = $candidate; break; }
