@@ -808,7 +808,11 @@ include './system/f.php';
         echo '<img src="/images/icon/race/0.png" alt=""/> <a href="/user/'.(int)$bot_row['user_id'].'/">'.htmlspecialchars($bot_row['login'], ENT_QUOTES, 'UTF-8').'</a> ';
         echo '<span class="small grey">ID '.(int)$bot_row['user_id'].' · '.$personality_names[$bot_row['personality']].' · активность '.(int)$bot_row['activity_level'].'%</span><br/>';
         echo '<span class="small">'.($is_online ? '<font color="#30c030">В игре</font>' : '<font color="#999">Не в игре</font>').' · '.($is_active ? 'Работает' : 'Приостановлен').' · действий: '.(int)$bot_row['action_count'].'</span><br/>';
-        echo '<form action="/adm/bots/" method="post"><input type="hidden" name="bot_id" value="'.(int)$bot_row['bot_id'].'"/><input type="submit" name="toggle_bot" value="'.($is_active ? 'Приостановить' : 'Включить').'"/></form>';
+        $bot_logs = mysql_query('SELECT action, details, created_at FROM game_bot_logs WHERE bot_id = '.(int)$bot_row['bot_id'].' ORDER BY created_at DESC LIMIT 3');
+        while ($bot_log = mysql_fetch_array($bot_logs)) {
+          echo '<div class="small grey">'.date('d.m H:i', (int)$bot_log['created_at']).' · '.htmlspecialchars($bot_log['details'], ENT_QUOTES, 'UTF-8').'</div>';
+        }
+        echo '<form action="/adm/bots/ method="post"><input type="hidden" name="bot_id" value="'.(int)$bot_row['bot_id'].'"/><input type="submit" name="toggle_bot" value="'.($is_active ? 'Приостановить' : 'Включить').'"/></form>';
       }
       if (!$found_bots) echo '<span class="small grey">Пока ни одного персонажа нет.</span>';
     ?>
