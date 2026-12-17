@@ -161,7 +161,7 @@ $cost = 2500;
 $create_error = '';
 $name = trim((string)($_POST['name'] ?? ''));
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $name !== '') {
-  $name_len = function_exists('mb_strlen') ? mb_strlen($name, 'UTF-8') : strlen($name);
+  $name_len = preg_match_all('/./us', $name, $name_chars);
   if ($name_len < 5 || $name_len > 20 || !preg_match('/^[\\p{Cyrillic}\\p{Latin} ]+$/u', $name)) {
     $create_error = 'Название должно содержать от 5 до 20 русских или латинских символов.';
   } else {
