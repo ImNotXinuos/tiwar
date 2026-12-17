@@ -20,9 +20,8 @@ if ($footer_user)
     <b><?=$footer_user['login']?></b>
   </li>
   <li style='border:0;padding:3px 0 5px;white-space:normal;'>
-    <a class='inline' href='/user/'><img src='/images/icon/user.png' alt='*'/>Мой герой</a>
-    <?php if (!empty($clan)) { ?><a class='inline' href='/clan/'><img src='/images/icon/clan.png' alt='*'/>Мой клан</a><?php } ?>
-    <br/>
+    <a class='inline' href='/user/'><img src='/images/icon/user.png' alt='*'/>Мой герой</a><br/>
+    <?php if (!empty($clan)) { ?><a class='inline' href='/clan/'><img src='/images/icon/clan.png' alt='*'/>Мой клан</a><br/><?php } ?>
     <a class='inline' href='/'><img src='/images/icon/arrow.png' alt='*'/>На главную</a>
   </li>
 </div>
