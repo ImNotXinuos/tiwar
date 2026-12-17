@@ -302,7 +302,7 @@ try {
         for ($equipmentSlot = 1; $equipmentSlot <= 8; $equipmentSlot++) {
             if ((int)$bot['w_'.$equipmentSlot] <= 0) { $hasEmptyEquipmentSlot = true; break; }
         }
-        $equipmentChance = ((string)$bot['growth_mode'] === 'fast') ? 100 : ($hasEmptyEquipmentSlot ? 35 : 5);
+        $equipmentChance = in_array((string)$bot['growth_mode'], array('fast', 'complete'), true) ? 100 : ($hasEmptyEquipmentSlot ? 35 : 5);
         if ($state === 'online' && (int)$bot['skill'] >= 1 && mt_rand(1, 100) <= $equipmentChance) {
             $shopQuery = $pdo->prepare("SELECT s.id AS item_id, s.quality, s.bonus, s.cost,
                 s._str, s._vit, s._agi, s._def, i.w AS slot, i.skill AS required_skill
