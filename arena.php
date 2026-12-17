@@ -1548,6 +1548,15 @@ $a_3_crit_chanse = 17;
          
         } 
 
+  // Persist damage when the arena opponent is a managed game character.
+  $bot_opponent = mysql_fetch_array(mysql_query('SELECT id FROM game_bots WHERE user_id = "'.(int)$opponent['id'].'" AND active = TRUE LIMIT 1'));
+  if($bot_opponent && (int)$dmg > 0) {
+    mysql_query('UPDATE users SET hp = GREATEST(0, hp - '.(int)$dmg.') WHERE id = "'.(int)$opponent['id'].'"');
+    $bot_hp_after = mysql_fetch_array(mysql_query('SELECT hp FROM users WHERE id = "'.(int)$opponent['id'].'" LIMIT 1'));
+    mysql_query('INSERT INTO game_bot_logs (bot_id, action, details, created_at)
+      VALUES ('.(int)$bot_opponent['id'].', "arena_defended", "Получен урон на арене: '.(int)$dmg.'; здоровье: '.(int)$bot_hp_after['hp'].'", '.time().')');
+  }
+
   mysql_query('UPDATE `users` SET `hp` = `hp` - '.$_hp.',
                                   `mp` = `mp` - 50 WHERE `id` = "'.$user['id'].'"');
 
