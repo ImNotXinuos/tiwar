@@ -76,7 +76,9 @@ if($clan && $clan['id'] == $i['id'] && $clan_memb['rank'] == 4 && $_GET['adm'] =
 
 <?
 
-  $_exp = round(100 / (clan_exp($i['level']) / $i['exp']));
+  $clan_exp_required = max(1, (int)clan_exp((int)$i['level']));
+  $_exp = (int)round(((int)$i['exp'] / $clan_exp_required) * 100);
+  $_exp = min(100, max(0, $_exp));
 
   if($_exp > 100) {
   
@@ -622,7 +624,8 @@ exit;
 
 }
 
-  $progress = round(100 / (34 / $i['built_1']));
+  $progress = (int)round(((int)$i['built_1'] / 34) * 100);
+  $progress = min(100, max(0, $progress));
 
   function cost($i) {
     
