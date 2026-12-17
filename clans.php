@@ -73,7 +73,7 @@ $q = mysql_query('SELECT * FROM `clans` ORDER BY `level` DESC,`exp` DESC LIMIT '
   
   $i++;
 
-if($i < 4) {
+if(true) {
 
 ?>
 <?=$i?> место<br/>
