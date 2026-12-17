@@ -187,16 +187,7 @@ $camp=mysql_fetch_assoc(mysql_query("SELECT * FROM `campaign` WHERE `id_user`='"
   <li><a href='/clans/' style='display: block;'><img src='/images/icon/clan.png' alt='*'/> Кланы</a></li>
 
 </div>
-<div class='mini-line'></div>
-<div class='menuList'>
-  <li><a href='/user/'><img src='/images/icon/user.png' alt='*'/> Мой герой</a></li>
-  <li><a href='/'><img src='/images/icon/arrow.png' alt='*'/> На главную</a></li>
-</div>
-<div class='block center' style='padding:8px 4px;white-space:normal;'>
-  <img src='/images/icon/silver.png' alt='Серебро'/> <b><?=n_f($user['s'])?></b> <span class='grey'>серебра</span>
-  &nbsp;|&nbsp;
-  <img src='/images/icon/gold.png' alt='Золото'/> <b><?=n_f($user['g'])?></b> <span class='yellow'>золота</span>
-</div>
+
 </div>
 
 <?
