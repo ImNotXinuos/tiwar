@@ -158,7 +158,7 @@ try {
                 $oldId = (int)$bot['w_'.$slot];
                 $oldStats = array('_str' => 0, '_vit' => 0, '_agi' => 0, '_def' => 0);
                 if ($oldId > 0) {
-                    $oldQuery = $pdo->prepare("SELECT _str, _vit, _agi, _def FROM inv WHERE id = :id AND "user" = :user AND equip = '1' LIMIT 1");
+                    $oldQuery = $pdo->prepare("SELECT _str, _vit, _agi, _def FROM inv WHERE id = :id AND \"user\" = :user AND equip = '1' LIMIT 1");
                     $oldQuery->execute(array(':id' => $oldId, ':user' => (int)$bot['user_id']));
                     $oldRow = $oldQuery->fetch(PDO::FETCH_ASSOC);
                     if ($oldRow) $oldStats = $oldRow;
@@ -179,13 +179,13 @@ try {
                 $oldId = (int)$bot[$slotField];
                 $oldStats = array('_str' => 0, '_vit' => 0, '_agi' => 0, '_def' => 0);
                 if ($oldId > 0) {
-                    $oldQuery = $pdo->prepare("SELECT _str, _vit, _agi, _def FROM inv WHERE id = :id AND "user" = :user AND equip = '1' LIMIT 1");
+                    $oldQuery = $pdo->prepare("SELECT _str, _vit, _agi, _def FROM inv WHERE id = :id AND \"user\" = :user AND equip = '1' LIMIT 1");
                     $oldQuery->execute(array(':id' => $oldId, ':user' => (int)$bot['user_id']));
                     $oldRow = $oldQuery->fetch(PDO::FETCH_ASSOC);
                     if ($oldRow) $oldStats = $oldRow;
                 }
 
-                $bagCount = $pdo->prepare("SELECT COUNT(*) FROM inv WHERE "user" = :user AND place = '0' AND equip = '0'");
+                $bagCount = $pdo->prepare("SELECT COUNT(*) FROM inv WHERE \"user\" = :user AND place = '0' AND equip = '0'");
                 $bagCount->execute(array(':user' => (int)$bot['user_id']));
                 $canReturnOld = $oldId <= 0 || (int)$bagCount->fetchColumn() < 20;
 
@@ -193,11 +193,11 @@ try {
                     try {
                         $pdo->beginTransaction();
                         if ($oldId > 0) {
-                            $returnOld = $pdo->prepare("UPDATE inv SET equip = '0', place = '0' WHERE id = :id AND "user" = :user AND equip = '1'");
+                            $returnOld = $pdo->prepare("UPDATE inv SET equip = '0', place = '0' WHERE id = :id AND \"user\" = :user AND equip = '1'");
                             $returnOld->execute(array(':id' => $oldId, ':user' => (int)$bot['user_id']));
                         }
                         $insertItem = $pdo->prepare("INSERT INTO inv
-                            ("user", item, quality, bonus, _str, _vit, _agi, _def, place, equip)
+                            (\"user\", item, quality, bonus, _str, _vit, _agi, _def, place, equip)
                             VALUES (:user, :item, :quality, :bonus, :str, :vit, :agi, :def, '0', '1')
                             RETURNING id");
                         $insertItem->execute(array(
