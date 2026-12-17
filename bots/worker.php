@@ -799,6 +799,49 @@ try {
         if ($state === 'online' && (int)$bot['level'] > 9
             && (int)$bot['hp'] > max(1, (int)floor(((int)$bot['vit'] * 2) / 10))) {
             try {
+                // Collect the normal end-of-coliseum reward once, just as a
+                // human participant receives it when opening the result screen.
+                $finishedMemberQuery = $pdo->prepare("SELECT cm.* FROM coliseum_member cm
+                  JOIN coliseum c ON c.id = cm.battle
+                  WHERE cm.\"user\" = :user_id AND cm.exit = '0'
+                    AND c.start = '1' AND c.end = '1'
+                  ORDER BY cm.id DESC LIMIT 1");
+                $finishedMemberQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                $finishedMember = $finishedMemberQuery->fetch(PDO::FETCH_ASSOC);
+                if ($finishedMember) {
+                    $rankQuery = $pdo->prepare('SELECT position FROM (
+                      SELECT id, ROW_NUMBER() OVER (ORDER BY kills DESC, id ASC) AS position
+                      FROM coliseum_member WHERE battle = :battle_id
+                    ) ranked WHERE id = :member_id');
+                    $rankQuery->execute(array(
+                      ':battle_id' => (int)$finishedMember['battle'], ':member_id' => (int)$finishedMember['id']
+                    ));
+                    $place = max(1, (int)$rankQuery->fetchColumn());
+                    $kills = (int)$finishedMember['kills'];
+                    $silverPrize = (int)round(mt_rand(1, 100) + (100 / $place) + (100 * $kills));
+                    $expPrize = (int)round(mt_rand(1, 100) + (100 / $place) + (25 * $kills));
+
+                    $pdo->beginTransaction();
+                    $claimFinished = $pdo->prepare("UPDATE coliseum_member SET exit = '1' WHERE id = :member_id AND exit = '0'");
+                    $claimFinished->execute(array(':member_id' => (int)$finishedMember['id']));
+                    if ($claimFinished->rowCount() > 0) {
+                        $grantColiseumPrize = $pdo->prepare('UPDATE users SET s = s + :silver, exp = exp + :exp,
+                          coliseum_rating = coliseum_rating + :rating WHERE id = :user_id');
+                        $grantColiseumPrize->execute(array(
+                          ':silver' => $silverPrize, ':exp' => $expPrize,
+                          ':rating' => 5 * $kills, ':user_id' => (int)$bot['user_id']
+                        ));
+                        $pdo->commit();
+                        $log->execute(array(
+                          ':bot_id' => (int)$bot['bot_id'], ':action' => 'coliseum_reward',
+                          ':details' => 'Получено за '.$place.' место: '.$silverPrize.' серебра, '.$expPrize.' опыта и '.(5 * $kills).' к рейтингу',
+                          ':created_at' => $now
+                        ));
+                    } else {
+                        $pdo->rollBack();
+                    }
+                }
+
                 $activeMemberQuery = $pdo->prepare('SELECT cm.*, c.start, c.end, c.time AS battle_time
                   FROM coliseum_member cm JOIN coliseum c ON c.id = cm.battle
                   WHERE cm."user" = :user_id AND cm.exit = \'0\' AND c.end = \'0\'
