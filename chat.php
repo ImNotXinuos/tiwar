@@ -99,7 +99,7 @@ $errors = array();
                                 'http'), '*', $text);
 
       
-        mysql_query('INSERT INTO `chat` (`clan`,
+        $chat_saved = mysql_query('INSERT INTO `chat` (`clan`,
                                          `user`,
                                            `to`,
                                          `text`,
@@ -339,7 +339,12 @@ $_clan_chat = mysql_result($_clan_chat,0);
 
     mysql_query('UPDATE `chat` SET `read` = "1" WHERE '.($_GET['clan'] == true ? '`clan` = "'.$clan['id'].'" AND':'').' `to` = "'.$user['id'].'"');
     
-    header('location: /chat/'.($_GET['clan'] == true ? 'clan/':''));
+    if($chat_saved) {
+        header('Location: /chat/'.($_GET['clan'] == true ? 'clan/':''));
+        exit;
+      } else {
+        echo '<div class="block" align="center">Не удалось отправить сообщение. Попробуйте ещё раз.</div>';
+      }
   
   }
 
