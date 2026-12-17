@@ -29,8 +29,8 @@ $offline_count = 0;
 try {
     $now = time();
 
-    // Maintain a small background population automatically. One character is
-    // created per worker pass until the target is reached, avoiding a burst.
+    // Maintain a 100-character background population. Add a small batch per pass
+    // so the world fills steadily without a large database burst.
     $populationTarget = 100;
     $fastPopulationTarget = 3;
     $populationCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots WHERE active = TRUE")->fetchColumn();
