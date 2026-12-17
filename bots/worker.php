@@ -28,7 +28,7 @@ $online_count = 0;
 $offline_count = 0;
 try {
     $now = time();
-    $stmt = $pdo->prepare("SELECT b.id AS bot_id, b.user_id, b.personality, b.activity_level, b.last_action,
+    $stmt = $pdo->prepare("SELECT b.id AS bot_id, b.user_id, b.personality, b.activity_level, b.last_action, b.last_action_at,
         u.hp, u.mp, u.vit, u.mana, u.last_update,
         u.g, u.s, u.str, u.agi, u.def,
         u._str, u._vit, u._agi, u._def, u.skill,
@@ -371,6 +371,61 @@ try {
                   ':details' => 'Сообщение отправлено в общий чат',
                   ':created_at' => $now
                 ));
+            }
+        }
+
+        // Reply to genuine player messages addressed to this character.
+        // Respect the same saved-account and level gate as chat.php and apply
+        // per-bot plus global rate limits to avoid flooding public chat.
+        if ($state === 'online' && (int)$bot['level'] >= 3 && (string)$bot['save'] === '1') {
+            $replyCooldown = $pdo->prepare("SELECT COALESCE(MAX(created_at), 0) FROM game_bot_logs WHERE bot_id = :bot_id AND action = 'chat_reply'");
+            $replyCooldown->execute(array(':bot_id' => (int)$bot['bot_id']));
+            $globalReplyCount = $pdo->prepare("SELECT COUNT(*) FROM game_bot_logs WHERE action IN ('chat', 'chat_reply') AND created_at >= :since");
+            $globalReplyCount->execute(array(':since' => $now - 3600));
+
+            if ($now - (int)$replyCooldown->fetchColumn() >= 600 && (int)$globalReplyCount->fetchColumn() < 20) {
+                $incomingQuery = $pdo->prepare('SELECT c.id, c."user" AS sender_id, c."to" AS recipient_id, c."text"
+                    FROM chat c
+                    WHERE c.clan = 0 AND c.time > :since
+                      AND c."user" NOT IN (SELECT user_id FROM game_bots)
+                      AND (c."to" = :bot_id OR c."to" = 0)
+                    ORDER BY c.time DESC LIMIT 20');
+                $incomingQuery->execute(array(
+                  ':since' => max((int)$bot['last_action_at'], $now - 1800),
+                  ':bot_id' => (int)$bot['user_id']
+                ));
+                $incomingMessage = false;
+                while ($candidateMessage = $incomingQuery->fetch(PDO::FETCH_ASSOC)) {
+                    $messageText = (string)$candidateMessage['text'];
+                    $isDirect = (int)$candidateMessage['recipient_id'] === (int)$bot['user_id'];
+                    $isMention = stripos($messageText, (string)$bot['login']) !== false;
+                    if ($isDirect || $isMention) {
+                        $incomingMessage = $candidateMessage;
+                        break;
+                    }
+                }
+
+                if ($incomingMessage) {
+                    $replyTemplates = array(
+                      'balanced' => 'Привет! Как успехи в игре?',
+                      'fighter' => 'Привет! Уже готовишься к следующим боям?',
+                      'social' => 'Привет! Рад видеть в игре :)',
+                      'trader' => 'Привет! Что-нибудь интересное нашёл в магазине?'
+                    );
+                    $replyText = $replyTemplates[$bot['personality']] ?? $replyTemplates['balanced'];
+                    $replyTo = (int)$incomingMessage['recipient_id'] === (int)$bot['user_id']
+                      ? (int)$incomingMessage['sender_id'] : 0;
+                    $sendReply = $pdo->prepare('INSERT INTO chat (clan, "user", "to", "text", "time") VALUES (0, :user, :to, :text, :time)');
+                    $sendReply->execute(array(
+                      ':user' => (int)$bot['user_id'], ':to' => $replyTo,
+                      ':text' => $replyText, ':time' => $now
+                    ));
+                    $log->execute(array(
+                      ':bot_id' => (int)$bot['bot_id'], ':action' => 'chat_reply',
+                      ':details' => 'Ответил игроку ID '.(int)$incomingMessage['sender_id'].' на сообщение #'.(int)$incomingMessage['id'],
+                      ':created_at' => $now
+                    ));
+                }
             }
         }
 
