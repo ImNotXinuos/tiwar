@@ -437,81 +437,73 @@ include './system/f.php';
 
   case 'deposit':
 
-  if($user['access'] < 2) {
-
+  if((int)$user['access'] < 2) {
     header('location: /adm/');
-
-  exit;
-
+    exit;
   }
 
-    $title = 'Передача средств';    
+  $title = 'Выдача золота и серебра';
+  include './system/h.php';
+  $deposit_message = '';
 
-include './system/h.php';
+  if($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit'])) {
+    $target_id_raw = trim((string)($_POST['id'] ?? ''));
+    $amount_raw = trim((string)($_POST['count'] ?? ''));
+    $type = (string)($_POST['type'] ?? '');
 
-?>
-
-<div class='title'><?=$title?></div>
- <div class='line'></div>
-
-<?
-
-  if($_POST['submit']) {
-
-  $id = _string(_num($_POST['id']));
-    
-  $users = mysql_query('SELECT * FROM `users` WHERE `id` = "'.$id.'"');
-  $users = mysql_fetch_array($users);
-
-  if($users) {
-  
-           $type = _string($_POST['type']);
-    $count= _string(_num($_POST['count']));
-  
-  if(mysql_query('UPDATE `users` SET `'.$type.'` = `'.$type.'` + '.$count.' WHERE `id` = "'.$id.'"')) {
-
-?>
-
-<div class='content' align='center'>Перевод успешно выполнен!</div>
-<div class='line'></div>
-
-<?  
-  
-  }
-  else
-  {
-  
-  }
-
-  }
-  else
-  {
-  
-  
-  }
-  
+    if(!in_array($type, array('g', 's'), true)) {
+      $deposit_message = 'Выберите золото или серебро.';
+    } elseif(!preg_match('/^[0-9]+$/D', $target_id_raw) || (int)$target_id_raw < 1) {
+      $deposit_message = 'Укажите корректный ID персонажа.';
+    } elseif(!preg_match('/^[0-9]+$/D', $amount_raw) || trim($amount_raw, '0') === '') {
+      $deposit_message = 'Укажите положительное целое количество.';
+    } elseif(strlen(ltrim($amount_raw, '0')) > 19 || (strlen(ltrim($amount_raw, '0')) === 19 && strcmp(ltrim($amount_raw, '0'), '9223372036854775807') > 0)) {
+      $deposit_message = 'Сумма превышает максимальное значение хранилища.';
+    } else {
+      $amount_raw = ltrim($amount_raw, '0');
+      $pdo = _legacy_pg_connect();
+      try {
+        $pdo->beginTransaction();
+        $check = $pdo->prepare('SELECT id FROM users WHERE id = :id FOR UPDATE');
+        $check->execute(array(':id'=>(int)$target_id_raw));
+        if(!$check->fetchColumn()) {
+          $deposit_message = 'Персонаж с таким ID не найден.';
+          $pdo->rollBack();
+        } else {
+          $sql = 'UPDATE users SET '.$type.' = '.$type.' + CAST(:amount AS BIGINT) WHERE id = :id';
+          $update = $pdo->prepare($sql);
+          $update->execute(array(':amount'=>$amount_raw, ':id'=>(int)$target_id_raw));
+          $pdo->commit();
+          $deposit_message = 'Средства успешно выданы персонажу ID '.(int)$target_id_raw.'.';
+        }
+      } catch (Throwable $e) {
+        if($pdo instanceof PDO && $pdo->inTransaction()) $pdo->rollBack();
+        error_log('ADMIN_CURRENCY_GRANT_ERROR: '.$e->getMessage());
+        $deposit_message = 'Не удалось выдать средства: проверьте текущий баланс и допустимую сумму.';
+      }
+    }
   }
 
 ?>
-
-<div class='content'>
-
-  <form action='/adm/deposit/' method='post'>
-    ID персонажа:<br/><input name='id'/><br/>
-    <select name='type'>
-    <option value='s'>Серебро</option>
-    <option value='g'>Золото</option>
-    </select>
-    <br/><input name='count' size='2' value='0'/><br/>
-    <input type='submit' name='submit' value='Перевести'/>
-  </form>
-
+<div class='main'>
+  <div class='block_zero'>
+    <?php if($deposit_message !== '') { ?><div class='center'><?=htmlspecialchars($deposit_message, ENT_QUOTES, 'UTF-8')?></div><div class='mini-line'></div><?php } ?>
+    <b>Выдача валюты</b><br/>
+    Можно выдать золото или серебро себе либо любому персонажу по его ID. Лимит поля ввода не установлен; хранилище поддерживает значения BIGINT.
+    <form action='/adm/deposit/' method='post'>
+      ID персонажа:<br/><input name='id' inputmode='numeric' required/><br/>
+      Валюта:<br/>
+      <select name='type'>
+        <option value='g'>Золото</option>
+        <option value='s'>Серебро</option>
+      </select><br/>
+      Количество:<br/><input name='count' inputmode='numeric' pattern='[0-9]+' required/><br/>
+      <input type='submit' name='submit' value='Выдать'/>
+    </form>
+  </div>
 </div>
-
 <?
-
-include './system/f.php';
-
+  include './system/f.php';
   break;
 
   case 'trade':
