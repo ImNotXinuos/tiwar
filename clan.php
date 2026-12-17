@@ -160,7 +160,7 @@ if($clan && $clan['id'] == $i['id'] && $clan_memb['rank'] == 4 && $_GET['adm'] =
 <table cellpadding='0' cellspacing='0'><tr>
 <td>
 
-<img src='/images/icon/clan/gerb/<?=$i['gerb']?>.png' alt='*'/>
+<img src='/images/icon/clan/gerb/<?=((int)$i['gerb'] > 0 ? (int)$i['gerb'] : 1)?>.png' alt='Герб клана'/>
 
 </td><td valign='top' style='padding-left: 5px;'><img src='/images/icon/clan/<?=$i['r']?>.png' alt=''*/> <b><?=$i['name']?></b><br/>
 
