@@ -4,7 +4,7 @@ require_once __DIR__ . '/../system/common.php';
 header('Content-Type: application/json; charset=utf-8');
 $expected = getenv('BOT_WORKER_TOKEN') ?: '';
 $provided = (string)($_POST['token'] ?? '');
-if ($expected === '' || $provided === '' || !hash_equals($expected, $provided)) {
+if (PHP_SAPI !== 'cli' && ($expected === '' || $provided === '' || !hash_equals($expected, $provided))) {
     http_response_code(403);
     echo json_encode(array('ok' => false, 'error' => 'forbidden'));
     exit;
