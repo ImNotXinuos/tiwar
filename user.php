@@ -456,22 +456,21 @@ $all_bonus += bonus($w_8_item['quality']);
   require_once __DIR__.'/system/pets.php';
   $profilePets = pet_owned_list((int)$i['id']);
   $profilePetCatalog = pet_catalog();
-  if (!empty($profilePets)) {
-    echo "<div class='menuList'>";
-    foreach ($profilePets as $profilePet) {
-      $petType = (int)$profilePet['pet_type'];
-      if (!isset($profilePetCatalog[$petType])) continue;
-      $petInfo = $profilePetCatalog[$petType];
-      $petHref = '/petshop/'.(int)$profilePet['id'].'/';
-      $petBig = htmlspecialchars($petInfo['big'], ENT_QUOTES, 'UTF-8');
-      $petIcon = htmlspecialchars($petInfo['icon'], ENT_QUOTES, 'UTF-8');
-      $petName = htmlspecialchars($petInfo['name'], ENT_QUOTES, 'UTF-8');
-      $petLevel = max(1, (int)$profilePet['level']);
-      $petBonus = 25 + max(0, $petLevel - 1);
-      echo "<li><a class='white' href='".$petHref."'><img src='".$petBig."' alt='' height='35' width='35' style='margin-right:3px;float:left;'/><img src='".$petIcon."' alt=''/> <span class='yellow'>".$petName."</span><br/>Уровень: ".$petLevel." (<span class='dgreen bold'>+".$petBonus."</span>)<div style='clear:both;'></div></a></li>";
-    }
-    echo "</div>";
+  echo "<div class='menuList'>";
+  foreach ($profilePets as $profilePet) {
+    $petType = (int)$profilePet['pet_type'];
+    if (!isset($profilePetCatalog[$petType])) continue;
+    $petInfo = $profilePetCatalog[$petType];
+    $petHref = '/petshop/'.(int)$profilePet['id'].'/';
+    $petBig = htmlspecialchars($petInfo['big'], ENT_QUOTES, 'UTF-8');
+    $petIcon = htmlspecialchars($petInfo['icon'], ENT_QUOTES, 'UTF-8');
+    $petName = htmlspecialchars($petInfo['name'], ENT_QUOTES, 'UTF-8');
+    $petLevel = max(1, (int)$profilePet['level']);
+    $petBonus = 25 + max(0, $petLevel - 1);
+    echo "<li><a class='white' href='".$petHref."'><img src='".$petBig."' alt='' height='35' width='35' style='margin-right:3px;float:left;'/><img src='".$petIcon."' alt=''/> <span class='yellow'>".$petName."</span><br/>Уровень: ".$petLevel." (<span class='dgreen bold'>+".$petBonus."</span>)<div style='clear:both;'></div></a></li>";
   }
+  echo "<li><a class='white' href='/petshop/'><img src='/images/town/pets.png' alt='*'/> Магазин питомцев</a></li>";
+  echo "</div>";
 ?>
 <div class='mini-line'></div>
 <div class='menuList'>
