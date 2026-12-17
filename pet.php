@@ -23,11 +23,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             $wallet = $pdo->prepare('SELECT g FROM users WHERE id = :uid FOR UPDATE');
             $wallet->execute([':uid'=>(int)$user['id']]);
             $gold = (int)$wallet->fetchColumn();
-            if ($gold < 500) {
+            if ($petInfo['price'] === null) {
+                $message = 'Цена покупки этого питомца пока не подтверждена.';
+                $pdo->rollBack();
+            } elseif ($gold < (int)$petInfo['price']) {
                 $message = 'Недостаточно золота для покупки питомца.';
                 $pdo->rollBack();
             } else {
-                $pdo->prepare('UPDATE users SET g = g - 500 WHERE id = :uid AND g >= 500')->execute([':uid'=>(int)$user['id']]);
+                $pdo->prepare('UPDATE users SET g = g - :price WHERE id = :uid AND g >= :price')->execute([':price'=>(int)$petInfo['price'], ':uid'=>(int)$user['id']]);
                 $mainCheck = $pdo->prepare('SELECT COUNT(*) FROM player_pets WHERE user_id = :uid AND is_main = TRUE');
                 $mainCheck->execute([':uid'=>(int)$user['id']]);
                 $isMain = ((int)$mainCheck->fetchColumn() === 0);
@@ -61,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                     $pdo->prepare('UPDATE users SET s = s - :cost WHERE id = :uid AND s >= :cost')->execute([':cost'=>$cost, ':uid'=>(int)$user['id']]);
                     $pdo->prepare('UPDATE player_pets SET level = level + 1, updated_at = :now WHERE user_id = :uid AND pet_type = :type')->execute([':now'=>time(), ':uid'=>(int)$user['id'], ':type'=>$type]);
                     $pdo->commit();
-                    header('Location: /pet/'.$type.'/'); exit;
+                    header('Location: /pet/'.(int)$user['id'].'/'.$type.'/'); exit;
                 }
             }
         } else {
@@ -88,7 +91,7 @@ include './system/h.php';
 ?>
 <div class='main'>
 <div class='block_zero center'>
-  <img src='<?=pet_escape($petInfo['big'])?>' alt='<?=pet_escape($petInfo['name'])?>' style='display:block;width:auto;max-width:100%;max-height:140px;object-fit:contain;margin:0 auto;'/><br/>
+  <img src='<?=pet_escape($petInfo['detail_image'])?>' alt='<?=pet_escape($petInfo['name'])?>' style='display:block;width:auto;max-width:100%;max-height:140px;object-fit:contain;margin:0 auto;'/><br/>
   <img src='<?=pet_escape($petInfo['icon'])?>' alt=''/> <b><?=pet_escape($petInfo['name'])?></b><br/>
   Уровень: <b><?=$level?></b><br/>
   <span class='dgreen'>+<?=$bonus?> к параметрам</span>
@@ -104,7 +107,7 @@ include './system/h.php';
 <div class='mini-line'></div>
 <div class='block_zero center'>
 <?php if (!$owned) { ?>
-  <form method='post'><button class='btn' type='submit' name='pet_action' value='buy'>Купить</button></form><br/><div class='grey'>Цена: <img src='/images/icon/gold.png' alt=''/> 500 золота</div>
+  <?php if ($petInfo['price'] !== null) { ?><form method='post'><button class='btn' type='submit' name='pet_action' value='buy'>Купить</button></form><br/><div class='grey'>Цена: <img src='/images/icon/gold.png' alt=''/> <?=n_f((int)$petInfo['price'])?> золота</div><?php } else { ?><div class='grey'>Цена покупки не указана в предоставленном HTML.</div><?php } ?>
 <?php } else { ?>
   <?php if (!empty($owned['is_main'])) { ?><span class='green'>Основной питомец</span><br/><?php } else { ?>
   <form method='post'><button type='submit' name='pet_action' value='main'>Выбрать основным</button></form>
