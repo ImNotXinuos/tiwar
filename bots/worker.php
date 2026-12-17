@@ -31,10 +31,13 @@ try {
 
     // Maintain a small background population automatically. One character is
     // created per worker pass until the target is reached, avoiding a burst.
-    $populationTarget = 12;
+    $populationTarget = 100;
     $fastPopulationTarget = 3;
-    $populationCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots")->fetchColumn();
+    $populationCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots WHERE active = TRUE")->fetchColumn();
     if ($populationCount < $populationTarget) {
+        // Add up to ten accounts per pass so the population reaches its target promptly.
+        $createBatch = min(10, $populationTarget - $populationCount);
+        for ($createIndex = 0; $createIndex < $createBatch; $createIndex++) {
         $fastCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots WHERE growth_mode IN ('fast', 'complete')")->fetchColumn();
         $growthMode = $fastCount < $fastPopulationTarget ? 'fast' : 'normal';
         // Build natural-looking player nicknames instead of the obvious
@@ -84,7 +87,7 @@ try {
                   RETURNING id');
                 $personalityList = array('balanced','fighter','social','trader');
                 $newPersonality = $personalityList[array_rand($personalityList)];
-                $newActivity = $growthMode === 'fast' ? 100 : mt_rand(45, 85);
+                $newActivity = $growthMode === 'fast' ? 100 : mt_rand(90, 98);
                 $createBot->execute(array(
                   ':user_id' => $newUserId, ':personality' => $newPersonality,
                   ':activity' => $newActivity, ':next_action' => $now + 5,
@@ -103,6 +106,7 @@ try {
                 if ($pdo->inTransaction()) $pdo->rollBack();
                 error_log('GAME_BOT_AUTO_CREATE: '.$creationError->getMessage());
             }
+        }
         }
     }
 
@@ -151,13 +155,13 @@ try {
         if ($stayOnline) {
             $pageSet = $onlinePages[$bot['personality']] ?? $onlinePages['balanced'];
             $page = $pageSet[array_rand($pageSet)];
-            $nextAction = ((string)$bot['growth_mode'] === 'fast') ? $now + mt_rand(20, 30) : $now + mt_rand(60, 180);
+            $nextAction = ((string)$bot['growth_mode'] === 'fast') ? $now + mt_rand(20, 30) : $now + mt_rand(90, 180);
             $state = 'online';
             $online = $now;
             $online_count++;
         } else {
             $page = '/';
-            $nextAction = $now + mt_rand(300, 1200);
+            $nextAction = $now + mt_rand(120, 300);
             $state = 'offline';
             $online = $now - 600;
             $offline_count++;
