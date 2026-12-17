@@ -686,6 +686,16 @@ $a_3_crit_chanse = 17;
 
     }
     
+    // Persist damage when the opponent is a managed game character.
+    // Regular player-vs-player duel behavior remains unchanged.
+    $bot_opponent = mysql_fetch_array(mysql_query('SELECT id FROM game_bots WHERE user_id = "'.(int)$opponent['id'].'" AND active = TRUE LIMIT 1'));
+    if($bot_opponent && (int)$dmg > 0) {
+      mysql_query('UPDATE users SET hp = GREATEST(0, hp - '.(int)$dmg.') WHERE id = "'.(int)$opponent['id'].'"');
+      $bot_hp_after = mysql_fetch_array(mysql_query('SELECT hp FROM users WHERE id = "'.(int)$opponent['id'].'" LIMIT 1'));
+      mysql_query('INSERT INTO game_bot_logs (bot_id, action, details, created_at)
+        VALUES ('.(int)$bot_opponent['id'].', "duel_defended", "Получен урон в дуэли: '.(int)$dmg.'; здоровье: '.(int)$bot_hp_after['hp'].'", '.time().')');
+    }
+
     if($dmg > $opponent_dmg) {
 
     $_hp  = round($duel['opponent_dmg'] / 4);
