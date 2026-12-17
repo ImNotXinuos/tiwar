@@ -14,8 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <link rel='stylesheet' href='/style.css'/>  
  </head>
-<body style='padding-bottom:42px;'>
-<?php if($user) { ?><div style='position:fixed;left:0;right:0;bottom:0;z-index:99999;max-width:550px;margin:0 auto;box-sizing:border-box;background:#141111;border-top:2px solid #5c5853;padding:9px 4px;text-align:center;color:#fff;font-size:13px;font-weight:bold;'><img src='/images/icon/silver.png' alt='*'/> <?=n_f($user['s'])?> серебра&nbsp;&nbsp;|&nbsp;&nbsp;<img src='/images/icon/gold.png' alt='*'/> <?=n_f($user['g'])?> золота</div><?php } ?>
+<body>
 
 <?
 
