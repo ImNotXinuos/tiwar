@@ -5,14 +5,6 @@
  include './system/functions.php';
         
       include './system/user.php';
-
-// Temporary fatal-error diagnostics for clan pages.
-register_shutdown_function(function () {
-    $error = error_get_last();
-    if ($error && in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR))) {
-        error_log('CLAN_PAGE_FATAL: ' . $error['message'] . ' in ' . $error['file'] . ':' . $error['line']);
-    }
-});
     
 if(!$user) {
 
@@ -38,6 +30,75 @@ if(!$id && $clan) {
   exit;
   
   }
+
+// Server-side clan management actions.
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $clan && (int)$clan['id'] === (int)$i['id']) {
+  $is_clan_leader = ((int)$clan_memb['rank'] === 4);
+  if ($is_clan_leader && isset($_POST['change_rank_for_invite'])) {
+    $rank = isset($_POST['rank']) ? (int)$_POST['rank'] : -1;
+    if ($rank >= 0 && $rank <= 4) {
+      $pdo = _legacy_pg_connect();
+      $stmt = $pdo->prepare('UPDATE clans SET rank_for_invite = :rank WHERE id = :id');
+      $stmt->execute([':rank' => $rank, ':id' => (int)$clan['id']]);
+    }
+    header('Location: /clan/'); exit;
+  }
+  if ($is_clan_leader && isset($_POST['change_rank_for_delete'])) {
+    $rank = isset($_POST['rank']) ? (int)$_POST['rank'] : -1;
+    if ($rank >= 0 && $rank <= 4) {
+      $pdo = _legacy_pg_connect();
+      $stmt = $pdo->prepare('UPDATE clans SET rank_for_delete = :rank WHERE id = :id');
+      $stmt->execute([':rank' => $rank, ':id' => (int)$clan['id']]);
+    }
+    header('Location: /clan/'); exit;
+  }
+  if ($is_clan_leader && isset($_POST['change_name'])) {
+    $name = trim((string)($_POST['name'] ?? ''));
+    $name_len = function_exists('mb_strlen') ? mb_strlen($name, 'UTF-8') : strlen($name);
+    if ($name_len >= 3 && $name_len <= 24) {
+      $pdo = _legacy_pg_connect();
+      $pdo->beginTransaction();
+      try {
+        $dupe = $pdo->prepare('SELECT id FROM clans WHERE LOWER(name) = LOWER(:name) AND id <> :id LIMIT 1');
+        $dupe->execute([':name' => $name, ':id' => (int)$clan['id']]);
+        if (!$dupe->fetch(PDO::FETCH_ASSOC)) {
+          $rename = $pdo->prepare('UPDATE clans SET name = :name, g = g - 500 WHERE id = :id AND g >= 500');
+          $rename->execute([':name' => $name, ':id' => (int)$clan['id']]);
+        }
+        $pdo->commit();
+      } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        error_log('CLAN_RENAME_ERROR: '.$e->getMessage());
+      }
+    }
+    header('Location: /clan/'); exit;
+  }
+}
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['leave_clan']) && $clan && (int)$clan['id'] === (int)$i['id']) {
+  $pdo = _legacy_pg_connect();
+  if ($pdo) {
+    try {
+      $pdo->beginTransaction();
+      if ((int)$clan_memb['rank'] === 4) {
+        $next = $pdo->prepare('SELECT id FROM clan_memb WHERE clan = :clan AND user <> :user ORDER BY rank DESC, exp DESC, id ASC LIMIT 1 FOR UPDATE');
+        $next->execute([':clan' => (int)$clan['id'], ':user' => (int)$user['id']]);
+        $successor = $next->fetch(PDO::FETCH_ASSOC);
+        if ($successor) {
+          $promote = $pdo->prepare('UPDATE clan_memb SET rank = 4 WHERE id = :id AND clan = :clan');
+          $promote->execute([':id' => (int)$successor['id'], ':clan' => (int)$clan['id']]);
+        }
+      }
+      $leave = $pdo->prepare('DELETE FROM clan_memb WHERE id = :membership AND clan = :clan AND user = :user');
+      $leave->execute([':membership' => (int)$clan_memb['id'], ':clan' => (int)$clan['id'], ':user' => (int)$user['id']]);
+      $pdo->commit();
+      header('Location: /clans/'); exit;
+    } catch (Throwable $e) {
+      if ($pdo->inTransaction()) $pdo->rollBack();
+      error_log('CLAN_LEAVE_ERROR: '.$e->getMessage());
+    }
+  }
+  header('Location: /clan/'); exit;
+}
 
 switch($_GET['action']) {
   default:
@@ -237,16 +298,6 @@ if($clan && $clan['id'] == $i['id'] && $row['user'] != $user['id'] && $clan_memb
 
 if($clan && $clan['id'] == $i['id']) {
 
-  if(isSet($_GET['exit']) && $clan_memb['rank'] != 4) {
-  
-  mysql_query('DELETE FROM `clan_memb` WHERE `clan` = "'.$clan['id'].'" AND `user` = "'.$user['id'].'"');
-    
-    header('location: /clans/');
-
-  exit;
-
-  }
-
 ?>
 
 <div class='mini-line'></div>
@@ -266,7 +317,7 @@ if($clan['id'] == $i['id'] && $clan_memb['rank'] == 4) {
 
 ?>
 
-  <li><a href='/clan/?exit'><img src='/images/icon/arrow.png' alt='*'/> Покинуть клан</a></li>
+  <li><form action='/clan/' method='post' style='display:inline;'><button type='submit' name='leave_clan' value='1' style='background:none;border:0;color:inherit;padding:0;font:inherit;cursor:pointer;'><img src='/images/icon/arrow.png' alt='*'/> Покинуть клан</button></form></li>
 
 </div>
 
@@ -303,11 +354,11 @@ if($clan['id'] == $i['id'] && $clan_memb['rank'] == 4) {
   Приглашать в клан может:<br/>
    <form action='/clan/' method='post'>
    <select name='rank'>
-   <option value='0'>Новобранец</option>
-   <option value='1'>Боец</option>
-   <option value='2'>Офицер</option>
-   <option value='3'>Генерал</option>
-   <option value='4'>Лидер клана</option>
+   <option value='0' <?=((int)$clan['rank_for_invite'] === 0 ? 'selected':'')?>>Новобранец</option>
+   <option value='1' <?=((int)$clan['rank_for_invite'] === 1 ? 'selected':'')?>>Боец</option>
+   <option value='2' <?=((int)$clan['rank_for_invite'] === 2 ? 'selected':'')?>>Офицер</option>
+   <option value='3' <?=((int)$clan['rank_for_invite'] === 3 ? 'selected':'')?>>Генерал</option>
+   <option value='4' <?=((int)$clan['rank_for_invite'] === 4 ? 'selected':'')?>>Лидер клана</option>
    </select><br/>
    
     <input type='submit' value='Сохранить' name='change_rank_for_invite'/>
@@ -334,11 +385,11 @@ if($clan['id'] == $i['id'] && $clan_memb['rank'] == 4) {
    Удалять из клана может:<br/>
    <form action='/clan/' method='post'>
    <select name='rank'>
-   <option value='0'>Новобранец</option>
-   <option value='1'>Боец</option>
-   <option value='2'>Офицер</option>
-   <option value='3'>Генерал</option>
-   <option value='4'>Лидер клана</option>
+   <option value='0' <?=((int)$clan['rank_for_delete'] === 0 ? 'selected':'')?>>Новобранец</option>
+   <option value='1' <?=((int)$clan['rank_for_delete'] === 1 ? 'selected':'')?>>Боец</option>
+   <option value='2' <?=((int)$clan['rank_for_delete'] === 2 ? 'selected':'')?>>Офицер</option>
+   <option value='3' <?=((int)$clan['rank_for_delete'] === 3 ? 'selected':'')?>>Генерал</option>
+   <option value='4' <?=((int)$clan['rank_for_delete'] === 4 ? 'selected':'')?>>Лидер клана</option>
    </select><br/>
    
    <input type='submit' value='Сохранить' name='change_rank_for_delete'/>
@@ -452,12 +503,9 @@ include './system/f.php';
 
   case 'memb':
 
-if(!$clan['id'] OR $clan['id'] == $i['id'] && $clan_memb['rank'] < 4) {
-
+if(!$clan['id'] OR $clan['id'] != $i['id']) {
   header('location: /clan/');
-
-exit;
-
+  exit;
 }
 
 $memb = _string(_num($_GET['memb']));
@@ -466,13 +514,16 @@ $memb = _string(_num($_GET['memb']));
   $memb = mysql_fetch_array($memb);
 
   if(!$memb) {
-
   header('location: /clan/');
-
-exit;
-  
+  exit;
   }
-  
+
+  $is_leader = ((int)$clan_memb['rank'] === 4);
+  $can_delete_this_member = ((int)$memb['rank'] < (int)$clan_memb['rank'] && (int)$clan_memb['rank'] >= (int)$clan['rank_for_delete']);
+  if (!$is_leader && !$can_delete_this_member) {
+    header('location: /clan/'); exit;
+  }
+
   $memb_user = mysql_query('SELECT * FROM `users` WHERE `id` = "'.$memb['user'].'"');
   $memb_user = mysql_fetch_array($memb_user);
   
@@ -480,7 +531,7 @@ exit;
 
 include './system/h.php';  
 
-    if($memb['rank'] != 3 && $memb['rank'] < $clan_memb['rank']) {
+    if($is_leader && $memb['rank'] != 3 && $memb['rank'] < $clan_memb['rank']) {
   
   if($_GET['up'] == true) {
   
@@ -492,7 +543,7 @@ include './system/h.php';
      
   }
 
-  if($memb['rank'] < $clan_memb['rank'] && $memb['rank'] > 0) {
+  if($is_leader && $memb['rank'] < $clan_memb['rank'] && $memb['rank'] > 0) {
 
     if($_GET['down'] == true) {
 
@@ -573,7 +624,7 @@ include './system/h.php';
 
 <?
 
-  if($clan_memb['rank'] == 4) {
+  if($is_leader) {
   
     if($_GET['lider'] == true) {
     
@@ -597,7 +648,7 @@ include './system/h.php';
   
   }
 
-  if($memb['rank'] < $clan_memb['rank'] && $clan_memb['rank'] >= $clan['rank_for_delete']) {
+  if($can_delete_this_member) {
   
   if($_GET['delete'] == true) {
   
