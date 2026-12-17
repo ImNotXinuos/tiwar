@@ -182,10 +182,9 @@ if (!function_exists('_legacy_pg_connect')) {
     }
 
     function mysql_escape_string($unescaped_string) {
-        $pdo = _legacy_pg_connect();
-        if (!$pdo) return str_replace("'", "''", $unescaped_string);
-        $quoted = $pdo->quote((string)$unescaped_string);
-        return substr($quoted, 1, -1);
+        // Legacy pages commonly place escaped values inside double-quoted SQL literals.
+        // The SQL translator converts those literals to PostgreSQL single-quoted strings.
+        return addcslashes((string)$unescaped_string, "\\\\'\"");
     }
 
     function mysql_real_escape_string($unescaped_string, $link_identifier = null) {
