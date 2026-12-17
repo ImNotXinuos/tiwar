@@ -6,6 +6,12 @@ if(!isset($user)){header('location: /');exit;}
 $title = 'Покупка золота';
 include '../system/h.php';
 include 'sett.php';
+if (wk_code === '') {
+  echo '<div class="content">Покупка золота за реальные деньги временно не подключена. Вы можете получить игровое золото, обменяв серебро: <a href="/trade/exchange/">Открыть обменник</a>.</div>';
+  include '../system/f.php';
+  exit;
+}
+
 ?>
 <div class="title">Покупка золота </div>
 <div class="content">У вас: <img src="/images/icon/gold.png"> <?=$user['g'];?></div>
