@@ -8,7 +8,6 @@ if($user)
 {
 ?>
 <div class='line'></div>
-<?php if(basename($_SERVER['SCRIPT_NAME']) != 'index.php') { ?>
 <div class='main'>
 <div class='menuList'>
   <li><a href='/user/'><img src='/images/icon/user.png' alt='*'/> Мой герой</a></li>
@@ -19,8 +18,16 @@ if($user)
 <?php
   if($user['access'] != 0) echo '<li><a href="/adm/"><img src="/images/icon/arrow.png" alt="*"/> Админ-панель</a></li>';
 ?>
-</div></div>
-<?php } ?>
+</div>
+<div style='height:8px;'></div>
+<div class='block center' style='padding:9px 4px;white-space:nowrap;margin-bottom:4px;'>
+  <img src='/images/icon/silver.png?v=2' width='16' height='16' alt='Серебро' style='vertical-align:middle;display:inline-block;'/>
+  <b><?=n_f((int)$user['s'])?></b> <span class='grey'>серебра</span>
+  &nbsp;|&nbsp;
+  <img src='/images/icon/gold.png?v=2' width='16' height='16' alt='Золото' style='vertical-align:middle;display:inline-block;'/>
+  <b><?=n_f((int)$user['g'])?></b> <span class='yellow'>золота</span>
+</div>
+</div>
 <div class='line'></div>
 <div class='foot'>
   <span style='float:right;'><?=($user['save'] == 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span><img src='/images/icon/race/<?=$user['r'].($user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
