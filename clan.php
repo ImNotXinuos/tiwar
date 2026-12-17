@@ -390,41 +390,46 @@ include './system/f.php';
 
 
   case 'money':
-    $title = 'Казна клана';    
-
-include './system/h.php';  
-
-if(!$clan['id'] OR $clan['id'] != $i['id']) {
-
-  header('location: /clan/');
-
-exit;
-
-}
-
-$g = _string(_num($_POST['g']));
-
-$s = _string(_num($_POST['s']));
-
-  if($g OR $s) {
-    if($g && $user['g'] >= $g) {
-    
-      mysql_query('UPDATE `clans` SET `g` = `g` + '.$g.' WHERE `id` = "'.$clan['id'].'"');
-      mysql_query('UPDATE `users` SET `g` = `g` - '.$g.' WHERE `id` = "'.$user['id'].'"');
-    
+    $title = 'Казна клана';
+    if(!$clan['id'] OR $clan['id'] != $i['id']) { header('Location: /clan/'); exit; }
+    $money_error = '';
+    if($_SERVER['REQUEST_METHOD'] === 'POST') {
+      $raw_g = trim((string)($_POST['g'] ?? '0'));
+      $raw_s = trim((string)($_POST['s'] ?? '0'));
+      if($raw_g === '') $raw_g = '0';
+      if($raw_s === '') $raw_s = '0';
+      if(!preg_match('/^\\d+$/D', $raw_g) || !preg_match('/^\\d+$/D', $raw_s)) {
+        $money_error = 'Введите корректное количество золота и серебра.';
+      } else {
+        $gold_amount = (int)$raw_g; $silver_amount = (int)$raw_s;
+        if($gold_amount === 0 && $silver_amount === 0) {
+          $money_error = 'Укажите сумму пополнения больше нуля.';
+        } else {
+          try {
+            $pdo = _legacy_pg_connect();
+            if(!$pdo) throw new Exception('Database connection unavailable');
+            $pdo->beginTransaction();
+            $debit = $pdo->prepare('UPDATE users SET g = g - :gold_sub, s = s - :silver_sub WHERE id = :uid AND g >= :gold_check AND s >= :silver_check');
+            $debit->execute([':gold_sub'=>$gold_amount, ':silver_sub'=>$silver_amount, ':uid'=>(int)$user['id'], ':gold_check'=>$gold_amount, ':silver_check'=>$silver_amount]);
+            if($debit->rowCount() !== 1) {
+              $pdo->rollBack();
+              $money_error = 'Недостаточно средств на вашем счету.';
+            } else {
+              $credit = $pdo->prepare('UPDATE clans SET g = g + :gold, s = s + :silver WHERE id = :clan_id');
+              $credit->execute([':gold'=>$gold_amount, ':silver'=>$silver_amount, ':clan_id'=>(int)$clan['id']]);
+              if($credit->rowCount() !== 1) throw new Exception('Clan treasury update failed');
+              $pdo->commit();
+              header('Location: /clan/money/'); exit;
+            }
+          } catch(Throwable $e) {
+            if(isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) $pdo->rollBack();
+            error_log('CLAN_TREASURY_ERROR: '.$e->getMessage());
+            $money_error = 'Не удалось пополнить казну. Средства не списаны, попробуйте ещё раз.';
+          }
+        }
+      }
     }
-    
-    if($s && $user['s'] >= $s) {
-      
-      mysql_query('UPDATE `clans` SET `s` = `s` + '.$s.' WHERE `id` = "'.$clan['id'].'"');
-      mysql_query('UPDATE `users` SET `s` = `s` - '.$s.' WHERE `id` = "'.$user['id'].'"');
-    
-    }
-  
-  header('location: /clan/money/');
-  
-  }
-
+    include './system/h.php';
 ?>
 <div class='main'>
 <div class='block_zero'>
@@ -433,15 +438,14 @@ $s = _string(_num($_POST['s']));
 </div>
  <div class='mini-line'></div>
 <div class='block_zero'>
-
+<?php if($money_error) { ?><div style='color:#ff7777;'><?=htmlspecialchars($money_error, ENT_QUOTES, 'UTF-8')?></div><?php } ?>
 <form action='/clan/money/' method='post'>
-  <img src='/images/icon/gold.png' alt='*'/>   <input name='g' value='0'/><br/>
-  <img src='/images/icon/silver.png' alt='*'/> <input name='s' value='0'/><br/>
+  <img src='/images/icon/gold.png' alt='*'/>   <input name='g' type='number' min='0' step='1' value='0'/><br/>
+  <img src='/images/icon/silver.png' alt='*'/> <input name='s' type='number' min='0' step='1' value='0'/><br/>
   <input type='submit' value='Пополнить'/>
 </form>
 </div>
 </div>
-
 <?
 include './system/f.php';
   break;
@@ -622,7 +626,7 @@ include './system/f.php';
   case 'built':
     $title = 'Статуя клана';    
 
-include './system/h.php';  
+  
 
 if(!$clan['id'] OR $clan['id'] != $i['id']) {
 
@@ -868,8 +872,47 @@ exit;
   }
 
 ?>
+
+$upgrade_error = '';
+if(isset($_GET['up']) && $_GET['up'] === 'true' && (int)$clan_memb['rank'] === 4) {
+  try {
+    $pdo = _legacy_pg_connect();
+    if(!$pdo) throw new Exception('Database connection unavailable');
+    $pdo->beginTransaction();
+    $lock = $pdo->prepare('SELECT built_1, g, s FROM clans WHERE id = :id FOR UPDATE');
+    $lock->execute([':id'=>(int)$clan['id']]);
+    $current = $lock->fetch(PDO::FETCH_ASSOC);
+    if(!$current) throw new Exception('Clan not found');
+    $current_level = (int)$current['built_1'];
+    if($current_level >= 34) {
+      $pdo->rollBack();
+      $upgrade_error = 'Статуя уже достигла максимального уровня.';
+    } else {
+      $upgrade_cost = (int)cost($current_level);
+      $upgrade_currency = ((int)value($current_level) === 1) ? 'g' : 's';
+      if((int)$current[$upgrade_currency] < $upgrade_cost) {
+        $pdo->rollBack();
+        $upgrade_error = 'В казне клана недостаточно средств для улучшения.';
+      } else {
+        $gold_cost = ($upgrade_currency === 'g') ? $upgrade_cost : 0;
+        $silver_cost = ($upgrade_currency === 's') ? $upgrade_cost : 0;
+        $upgrade = $pdo->prepare('UPDATE clans SET built_1=:next_level, g=g-:gold_cost, s=s-:silver_cost WHERE id=:id AND built_1=:current_level AND g>=:gold_check AND s>=:silver_check');
+        $upgrade->execute([':next_level'=>$current_level+1, ':gold_cost'=>$gold_cost, ':silver_cost'=>$silver_cost, ':id'=>(int)$clan['id'], ':current_level'=>$current_level, ':gold_check'=>$gold_cost, ':silver_check'=>$silver_cost]);
+        if($upgrade->rowCount() !== 1) throw new Exception('Statue upgrade update did not affect one clan');
+        $pdo->commit();
+        header('Location: /clan/built/'); exit;
+      }
+    }
+  } catch(Throwable $e) {
+    if(isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) $pdo->rollBack();
+    error_log('CLAN_STATUE_UPGRADE_ERROR: '.$e->getMessage());
+    $upgrade_error = 'Не удалось улучшить статую. Средства не списаны, попробуйте ещё раз.';
+  }
+}
+include './system/h.php';
 <div class='main'>
 <div class='block_zero'>
+<?php if($upgrade_error) { ?><div style='color:#ff7777;'><?=htmlspecialchars($upgrade_error, ENT_QUOTES, 'UTF-8')?></div><?php } ?>
 <img src='/images/icon/clan.png' alt='*'/> <b>Статуя клана:</b> <img src='/images/icon/level.png' alt='*'/> <?=$i['built_1']?> уровень<br/>
 <?
   
