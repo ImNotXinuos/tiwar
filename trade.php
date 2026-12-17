@@ -118,7 +118,7 @@ $g = _string(_num($_GET['g']));
 
   if($i == 1 OR $i == 5 OR $i == 10) {
 
-  if($user['s'] > $course * $i) {
+  if($user['s'] >= $course * $i) {
 
 ?>
 
