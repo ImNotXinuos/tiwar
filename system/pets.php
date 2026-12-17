@@ -1,16 +1,17 @@
 <?php
 /**
  * Pet system based only on the six pet entries and mechanics confirmed in the
- * supplied Tiwar HTML. Artwork paths intentionally match those exact paths.
+ * supplied Tiwar HTML. Artwork is loaded directly from the original Tiwar host.
  */
 function pet_catalog(): array {
+    $art = 'https://tiwar.ru/images/pets/';
     return [
-        1 => ['name'=>'Дракон','slug'=>'dragon','big'=>'/images/pets/dragon/big.png','icon'=>'/images/pets/dragon/icon.png','skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
-        2 => ['name'=>'Гидра','slug'=>'hydra','big'=>'/images/pets/hydra/big.png','icon'=>'/images/pets/hydra/icon.png','skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
-        3 => ['name'=>'Цербер','slug'=>'cerberus','big'=>'/images/pets/cerberus/big.png','icon'=>'/images/pets/cerberus/icon.png','skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'Когда враг атакует героя, есть шанс нанести ответный удар','base_chance'=>7.6],
-        4 => ['name'=>'Тигр и Пантера','slug'=>'beast','big'=>'/images/pets/beast/big.png','icon'=>'/images/pets/beast/icon.png','skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'Когда враг атакует героя, есть шанс нанести ответный удар','base_chance'=>7.6],
-        5 => ['name'=>'Грифон','slug'=>'griffin','big'=>'/images/pets/griffin/big.png','icon'=>'/images/pets/griffin/icon.png','skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
-        6 => ['name'=>'Феникс','slug'=>'phoenix','big'=>'/images/pets/phoenix/big.png','icon'=>'/images/pets/phoenix/icon.png','skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'Когда враг атакует героя, есть шанс нанести ответный удар','base_chance'=>7.6],
+        1 => ['name'=>'Дракон','slug'=>'dragon','big'=>$art.'dragon/big.png','icon'=>$art.'dragon/icon.png','skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
+        2 => ['name'=>'Гидра','slug'=>'hydra','big'=>$art.'hydra/big.png','icon'=>$art.'hydra/icon.png','skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
+        3 => ['name'=>'Цербер','slug'=>'cerberus','big'=>$art.'cerberus/big.png','icon'=>$art.'cerberus/icon.png','skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'Когда враг атакует героя, есть шанс нанести ответный удар','base_chance'=>7.6],
+        4 => ['name'=>'Тигр и Пантера','slug'=>'beast','big'=>$art.'beast/big.png','icon'=>$art.'beast/icon.png','skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'Когда враг атакует героя, есть шанс нанести ответный удар','base_chance'=>7.6],
+        5 => ['name'=>'Грифон','slug'=>'griffin','big'=>$art.'griffin/big.png','icon'=>$art.'griffin/icon.png','skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
+        6 => ['name'=>'Феникс','slug'=>'phoenix','big'=>$art.'phoenix/big.png','icon'=>$art.'phoenix/icon.png','skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'Когда враг атакует героя, есть шанс нанести ответный удар','base_chance'=>7.6],
     ];
 }
 function pet_ensure_schema(): bool {
