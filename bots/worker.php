@@ -803,8 +803,8 @@ try {
                 // human participant receives it when opening the result screen.
                 $finishedMemberQuery = $pdo->prepare("SELECT cm.* FROM coliseum_member cm
                   JOIN coliseum c ON c.id = cm.battle
-                  WHERE cm.\"user\" = :user_id AND cm.exit = '0'
-                    AND c.start = '1' AND c.end = '1'
+                  WHERE cm.\"user\" = :user_id AND cm."exit" = '0'
+                    AND c."start" = '1' AND c."end" = '1'
                   ORDER BY cm.id DESC LIMIT 1");
                 $finishedMemberQuery->execute(array(':user_id' => (int)$bot['user_id']));
                 $finishedMember = $finishedMemberQuery->fetch(PDO::FETCH_ASSOC);
@@ -822,7 +822,7 @@ try {
                     $expPrize = (int)round(mt_rand(1, 100) + (100 / $place) + (25 * $kills));
 
                     $pdo->beginTransaction();
-                    $claimFinished = $pdo->prepare("UPDATE coliseum_member SET exit = '1' WHERE id = :member_id AND exit = '0'");
+                    $claimFinished = $pdo->prepare("UPDATE coliseum_member SET "exit" = '1' WHERE id = :member_id AND "exit" = '0'");
                     $claimFinished->execute(array(':member_id' => (int)$finishedMember['id']));
                     if ($claimFinished->rowCount() > 0) {
                         $grantColiseumPrize = $pdo->prepare('UPDATE users SET s = s + :silver, exp = exp + :exp,
@@ -842,18 +842,18 @@ try {
                     }
                 }
 
-                $activeMemberQuery = $pdo->prepare('SELECT cm.*, c.start, c.end, c.time AS battle_time
+                $activeMemberQuery = $pdo->prepare('SELECT cm.*, c."start", c."end", c.time AS battle_time
                   FROM coliseum_member cm JOIN coliseum c ON c.id = cm.battle
-                  WHERE cm."user" = :user_id AND cm.exit = \'0\' AND c.end = \'0\'
+                  WHERE cm."user" = :user_id AND cm."exit" = \'0\' AND c."end" = \'0\'
                   ORDER BY cm.id DESC LIMIT 1');
                 $activeMemberQuery->execute(array(':user_id' => (int)$bot['user_id']));
                 $colMember = $activeMemberQuery->fetch(PDO::FETCH_ASSOC);
 
                 if (!$colMember) {
-                    $lobbyQuery = $pdo->query("SELECT * FROM coliseum WHERE start = '0' AND end = '0' ORDER BY id DESC LIMIT 1");
+                    $lobbyQuery = $pdo->query("SELECT * FROM coliseum WHERE "start" = '0' AND "end" = '0' ORDER BY id DESC LIMIT 1");
                     $lobby = $lobbyQuery->fetch(PDO::FETCH_ASSOC);
                     if (!$lobby) {
-                        $createLobby = $pdo->prepare("INSERT INTO coliseum (start, end, time) VALUES ('0', '0', :start_time) RETURNING id");
+                        $createLobby = $pdo->prepare("INSERT INTO coliseum ("start", "end", time) VALUES ('0', '0', :start_time) RETURNING id");
                         $createLobby->execute(array(':start_time' => $now + 60));
                         $lobby = array('id' => (int)$createLobby->fetchColumn(), 'start' => '0', 'end' => '0', 'time' => $now + 60);
                     }
@@ -890,27 +890,27 @@ try {
                     $memberCount = (int)$memberCountQuery->fetchColumn();
 
                     if ((string)$colMember['start'] === '0' && $memberCount > 1 && (int)$colMember['battle_time'] <= $now) {
-                        $startBattle = $pdo->prepare("UPDATE coliseum SET start = '1' WHERE id = :battle_id AND start = '0' AND end = '0'");
+                        $startBattle = $pdo->prepare("UPDATE coliseum SET "start" = '1' WHERE id = :battle_id AND "start" = '0' AND "end" = '0'");
                         $startBattle->execute(array(':battle_id' => $battleId));
                         $colMember['start'] = '1';
                     } elseif ((string)$colMember['start'] === '0' && $memberCount <= 1 && (int)$colMember['battle_time'] <= $now) {
-                        $extendLobby = $pdo->prepare('UPDATE coliseum SET time = :next_time WHERE id = :battle_id AND start = \'0\'');
+                        $extendLobby = $pdo->prepare('UPDATE coliseum SET time = :next_time WHERE id = :battle_id AND "start" = \'0\'');
                         $extendLobby->execute(array(':next_time' => $now + 30, ':battle_id' => $battleId));
                     }
 
                     if ((string)$colMember['start'] === '1' && (string)$colMember['end'] === '0' && (string)$colMember['dead'] === '0'
                         && $now - (int)$colMember['time'] >= 4) {
-                        $aliveCountQuery = $pdo->prepare("SELECT COUNT(*) FROM coliseum_member WHERE battle = :battle_id AND dead = '0' AND exit = '0'");
+                        $aliveCountQuery = $pdo->prepare("SELECT COUNT(*) FROM coliseum_member WHERE battle = :battle_id AND "dead" = '0' AND "exit" = '0'");
                         $aliveCountQuery->execute(array(':battle_id' => $battleId));
                         $aliveCount = (int)$aliveCountQuery->fetchColumn();
 
                         if ($aliveCount <= 1) {
-                            $endBattle = $pdo->prepare("UPDATE coliseum SET end = '1' WHERE id = :battle_id AND end = '0'");
+                            $endBattle = $pdo->prepare("UPDATE coliseum SET "end" = '1' WHERE id = :battle_id AND "end" = '0'");
                             $endBattle->execute(array(':battle_id' => $battleId));
                         } else {
                             $targetQuery = $pdo->prepare("SELECT cm.id AS member_id, cm.\"user\" AS user_id, u.login, u.r, u.hp, u.str, u.agi, u.def
                               FROM coliseum_member cm JOIN users u ON u.id = cm.\"user\"
-                              WHERE cm.battle = :battle_id AND cm.dead = '0' AND cm.exit = '0' AND cm.id <> :member_id
+                              WHERE cm.battle = :battle_id AND cm."dead" = '0' AND cm."exit" = '0' AND cm.id <> :member_id
                               ORDER BY RANDOM() LIMIT 1");
                             $targetQuery->execute(array(':battle_id' => $battleId, ':member_id' => (int)$colMember['id']));
                             $target = $targetQuery->fetch(PDO::FETCH_ASSOC);
@@ -944,15 +944,15 @@ try {
                                     $publicLog = $pdo->prepare('INSERT INTO coliseum_log (battle, "user", object, text) VALUES (:battle_id, :user_id, :target_id, :text)');
                                     $publicLog->execute(array(':battle_id' => $battleId, ':user_id' => (int)$bot['user_id'], ':target_id' => (int)$target['user_id'], ':text' => $fightText));
                                     $privateTargetText = '<img src=\'/images/icon/race/'.$attackerRace.'.png\'/> <b>'.$attackerName.'</b> ударил Вас на <b>'.$damage.'</b>'.($isCritical ? ' (крит)' : '');
-                                    $privateTargetLog = $pdo->prepare('INSERT INTO coliseum_log (battle, "user", object, text, show) VALUES (:battle_id, :user_id, :attacker_id, :text, :show_id)');
+                                    $privateTargetLog = $pdo->prepare('INSERT INTO coliseum_log (battle, "user", object, text, "show") VALUES (:battle_id, :user_id, :attacker_id, :text, :show_id)');
                                     $privateTargetLog->execute(array(':battle_id' => $battleId, ':user_id' => (int)$target['user_id'], ':attacker_id' => (int)$bot['user_id'], ':text' => $privateTargetText, ':show_id' => (int)$target['user_id']));
                                 } else {
-                                    $missLog = $pdo->prepare('INSERT INTO coliseum_log (battle, "user", object, text, show) VALUES (:battle_id, :user_id, 0, :text, :show_id)');
+                                    $missLog = $pdo->prepare('INSERT INTO coliseum_log (battle, "user", object, text, "show") VALUES (:battle_id, :user_id, 0, :text, :show_id)');
                                     $missLog->execute(array(':battle_id' => $battleId, ':user_id' => (int)$bot['user_id'], ':text' => 'Вы промахнулись', ':show_id' => (int)$bot['user_id']));
                                 }
 
                                 if ($damage >= (int)$target['hp'] && (int)$target['hp'] > 0) {
-                                    $killMember = $pdo->prepare("UPDATE coliseum_member SET dead = '1' WHERE id = :member_id AND battle = :battle_id AND dead = '0'");
+                                    $killMember = $pdo->prepare("UPDATE coliseum_member SET "dead" = '1' WHERE id = :member_id AND battle = :battle_id AND "dead" = '0'");
                                     $killMember->execute(array(':member_id' => (int)$target['member_id'], ':battle_id' => $battleId));
                                     if ($killMember->rowCount() > 0) {
                                         $countKill = $pdo->prepare('UPDATE coliseum_member SET kills = kills + 1, object = 0, time = :now WHERE id = :member_id');
@@ -965,10 +965,10 @@ try {
                                     }
                                 }
 
-                                $aliveAfterQuery = $pdo->prepare("SELECT COUNT(*) FROM coliseum_member WHERE battle = :battle_id AND dead = '0' AND exit = '0'");
+                                $aliveAfterQuery = $pdo->prepare("SELECT COUNT(*) FROM coliseum_member WHERE battle = :battle_id AND "dead" = '0' AND "exit" = '0'");
                                 $aliveAfterQuery->execute(array(':battle_id' => $battleId));
                                 if ((int)$aliveAfterQuery->fetchColumn() <= 1) {
-                                    $endBattle = $pdo->prepare("UPDATE coliseum SET end = '1' WHERE id = :battle_id AND end = '0'");
+                                    $endBattle = $pdo->prepare("UPDATE coliseum SET "end" = '1' WHERE id = :battle_id AND "end" = '0'");
                                     $endBattle->execute(array(':battle_id' => $battleId));
                                 }
                                 $pdo->commit();
