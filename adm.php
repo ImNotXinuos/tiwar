@@ -36,6 +36,7 @@ include './system/h.php';
   <li><a href='/adm.php?action=unitpay'><img src='/images/icon/arrow.png' alt='*'/> UnitPay</a></li>
   <li><a href='/adm/deposit/'><img src='/images/icon/arrow.png' alt='*'/> Перевод средств</a></li>
   <li><a href='/adm/trade/'><img src='/images/icon/arrow.png' alt='*'/> Передача вещей</a></li>
+  <li><a href='/adm/training/'><img src='/images/icon/arrow.png' alt='*'/> Выдать полностью прокаченную тренировку</a></li>
 
 <?
 
@@ -714,6 +715,72 @@ while($row = mysql_fetch_array($q)) {
 include './system/f.php';
 
   break;
+  case 'training':
+
+    if($user['access'] < 2) {
+      header('location: /adm/');
+      exit;
+    }
+
+    $title = 'Полностью прокаченная тренировка';
+    include './system/h.php';
+
+    $message = '';
+    if(isset($_POST['submit'])) {
+      $target_id = (int)_num($_POST['id']);
+      $target = mysql_fetch_array(mysql_query('SELECT * FROM `users` WHERE `id` = "'.$target_id.'" LIMIT 1'));
+
+      if(!$target) {
+        $message = 'Персонаж с таким ID не найден.';
+      } else {
+        $str_left = max(0, 60 - (int)$target['_str']);
+        $vit_left = max(0, 60 - (int)$target['_vit']);
+        $agi_left = max(0, 60 - (int)$target['_agi']);
+        $def_left = max(0, 60 - (int)$target['_def']);
+        $mana_left = max(0, 60 - (int)$target['_mana']);
+        $skill_add = $str_left + $vit_left + $agi_left + $def_left + $mana_left;
+
+        $updated = mysql_query('UPDATE `users` SET
+          `str` = `str` + '.$str_left.',
+          `vit` = `vit` + '.$vit_left.',
+          `agi` = `agi` + '.$agi_left.',
+          `def` = `def` + '.$def_left.',
+          `mana` = `mana` + '.($mana_left * 5).',
+          `_str` = 60,
+          `_vit` = 60,
+          `_agi` = 60,
+          `_def` = 60,
+          `_mana` = 60,
+          `skill` = `skill` + '.$skill_add.'
+          WHERE `id` = "'.$target_id.'" LIMIT 1');
+
+        if($updated) {
+          $message = 'Тренировка персонажа '.$target['login'].' (ID '.$target_id.') полностью прокачена!';
+        } else {
+          $message = 'Не удалось обновить тренировку. Проверьте журнал сервера.';
+        }
+      }
+    }
+?>
+<div class='title'><?=$title?></div>
+<div class='line'></div>
+<div class='content'>
+  <? if($message != '') { ?>
+    <div align='center'><?=htmlspecialchars($message)?></div>
+    <div class='mini-line'></div>
+  <? } ?>
+  Выдаёт максимальное мастерство по всем пяти характеристикам: 60/60. Недостающие характеристики и мастерство будут начислены автоматически.
+  <br/><br/>
+  <form action='/adm/training/' method='post'>
+    ID персонажа:<br/>
+    <input name='id' inputmode='numeric' required/><br/><br/>
+    <input type='submit' name='submit' value='Прокачать тренировку'/>
+  </form>
+</div>
+<?
+    include './system/f.php';
+    break;
+
 	case 'acc':
 		if($user['access'] < 2) {
 			header('location: /adm/');
