@@ -370,7 +370,7 @@ $id = _string(_num($_GET['id']));
 
 if($id) {
 
-  $inv = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `id` = "'.$id.'" AND `equip` = "0"');
+  $inv = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.(int)$user['id'].'" AND `id` = "'.(int)$id.'"');
   $inv = mysql_fetch_array($inv);
  
   if(!$inv) {
@@ -381,8 +381,13 @@ if($id) {
 
   }
  
-  $item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$inv['item'].'"');    
+  $item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.(int)$inv['item'].'"');
   $item = mysql_fetch_array($item);
+
+  if(!$item) {
+    header('location: /smith/bonus/');
+    exit;
+  }
 
   switch($item['quality']) {
     case 0:
