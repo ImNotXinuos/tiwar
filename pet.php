@@ -6,13 +6,25 @@ if (!$user) { header('Location: /'); exit; }
 require_once __DIR__.'/system/pets.php';
 pet_ensure_schema();
 $catalog = pet_catalog();
+$pdo = _legacy_pg_connect();
+$recordId = (int)($_GET['record'] ?? 0);
 $type = (int)($_GET['id'] ?? 0);
 $ownerId = (int)($_GET['owner'] ?? 0);
+if ($recordId > 0 && $pdo) {
+    $recordLookup = $pdo->prepare('SELECT user_id, pet_type FROM player_pets WHERE id = :id LIMIT 1');
+    $recordLookup->execute([':id'=>$recordId]);
+    $recordPet = $recordLookup->fetch(PDO::FETCH_ASSOC);
+    if (!$recordPet) { header('Location: /petshop/'); exit; }
+    $ownerId = (int)$recordPet['user_id'];
+    $type = (int)$recordPet['pet_type'];
+}
 if (!isset($catalog[$type])) { header('Location: /petshop/'); exit; }
 $petInfo = $catalog[$type];
 $message = '';
-$pdo = _legacy_pg_connect();
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
+$displayOwnerId = $ownerId > 0 ? $ownerId : (int)$user['id'];
+$canManage = ($ownerId === 0 || $ownerId === (int)$user['id']);
+$actionRedirect = $recordId > 0 ? '/petshop/'.$recordId.'/' : '/pet/'.(int)$user['id'].'/'.$type.'/';
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && $canManage) {
     $action = (string)($_POST['pet_action'] ?? '');
     try {
         $pdo->beginTransaction();
@@ -38,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                 $insert = $pdo->prepare("INSERT INTO player_pets (user_id, pet_type, level, is_main, created_at, updated_at) VALUES (:uid, :type, 1, $mainSql, :now, :now)");
                 $insert->execute([':uid'=>(int)$user['id'], ':type'=>$type, ':now'=>time()]);
                 $pdo->commit();
-                header('Location: /pet/'.(int)$user['id'].'/'.$type.'/'); exit;
+                header('Location: '.$actionRedirect); exit;
             }
         } elseif (!$owned) {
             $message = 'Сначала купите этого питомца.';
@@ -80,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
 $owned = null;
 try {
     $stmt = $pdo->prepare('SELECT * FROM player_pets WHERE user_id = :uid AND pet_type = :type LIMIT 1');
-    $stmt->execute([':uid'=>(int)$user['id'], ':type'=>$type]);
+    $stmt->execute([':uid'=>$displayOwnerId, ':type'=>$type]);
     $owned = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
 } catch (Throwable $e) { $owned = null; }
 $level = $owned ? max(1,(int)$owned['level']) : 1;
@@ -111,15 +123,15 @@ include './system/h.php';
   <?php if ($petInfo['price'] !== null) { ?><form method='post'><button class='btn' type='submit' name='pet_action' value='buy'><span class='end'><span class='label'>Купить</span></span></button></form><br/><div class='grey'>Цена: <img src='/images/icon/gold.png' alt=''/> <?=n_f((int)$petInfo['price'])?> золота</div><?php } else { ?><div class='grey'>Цена покупки не указана в предоставленном HTML.</div><?php } ?>
 <?php } else { ?>
   <?php if (!empty($owned['is_main'])) { ?><span class='green'>Основной питомец</span><br/><?php } else { ?>
-  <form method='post'><button type='submit' name='pet_action' value='main'>Выбрать основным</button></form>
+  <form method='post'><button class='btn' type='submit' name='pet_action' value='main'><span class='end'><span class='label'>Выбрать основным</span></span></button></form>
   <?php } ?>
   <?php if ($nextCost !== null) { ?>
-  <form method='post'><button type='submit' name='pet_action' value='train'>Тренировать за <?=n_f($nextCost)?> серебра</button></form>
+  <form method='post'><button class='btn' type='submit' name='pet_action' value='train'><span class='end'><span class='label'>Тренировать за <?=n_f($nextCost)?> серебра</span></span></button></form>
   <?php } else { ?>
   <span class='grey'>Стоимость следующей тренировки ещё не установлена.</span>
   <?php } ?>
 <?php } ?>
-  <div class='mb10'></div><a href='/petshop/'>К питомцам</a>
+  <div class='mb10'></div><a href='<?= $displayOwnerId === (int)$user['id'] ? '/petshop/' : '/user/'.$displayOwnerId.'/' ?>'>К питомцам</a>
 </div>
 </div>
 <?php include './system/f.php'; ?>
