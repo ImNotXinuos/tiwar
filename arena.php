@@ -580,6 +580,11 @@ $a_3_crit_chanse = 17;
 
 
 
+      if (function_exists('pet_roll_skill') && pet_roll_skill($active_pet ?? null, 'double_strike')) {
+        // The second strike is represented as an additional hit of equal calculated damage.
+        $dmg += $dmg;
+      }
+
       $opponent_dmg +=round(rand(($opponent['str']/6),($opponent['str']/4))); 
 
       if($a_2 == true) { 
@@ -1487,6 +1492,11 @@ $a_3_crit_chanse = 17;
     } 
 
 
+
+      if (function_exists('pet_roll_skill') && pet_roll_skill($active_pet ?? null, 'double_strike')) {
+        // The second strike is represented as an additional hit of equal calculated damage.
+        $dmg += $dmg;
+      }
 
       $opponent_dmg +=round(rand(($opponent['str']/6),($opponent['str']/4))); 
 
