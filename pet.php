@@ -70,7 +70,7 @@ include './system/h.php';
 ?>
 <div class='main'>
 <div class='block_zero center'>
-  <img src='<?=pet_escape($petInfo['big'])?>' alt='<?=pet_escape($petInfo['name'])?>' style='max-width:100%;max-height:220px;object-fit:contain;'/><br/>
+  <img src='<?=pet_escape($petInfo['big'])?>' alt='<?=pet_escape($petInfo['name'])?>' style='display:block;width:auto;max-width:100%;max-height:140px;object-fit:contain;margin:0 auto;'/><br/>
   <img src='<?=pet_escape($petInfo['icon'])?>' alt=''/> <b><?=pet_escape($petInfo['name'])?></b><br/>
   Уровень: <b><?=$level?></b><br/>
   <span class='dgreen'>+<?=$bonus?> к параметрам</span>
