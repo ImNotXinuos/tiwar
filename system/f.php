@@ -20,13 +20,6 @@ if ($footer_user)
   <b><?=$footer_user['login']?></b>
 </div>
 <br/>
-<div align='center'>
-  <a href='/forum/'>Форум</a> | <a href='/chat/'>Чат</a> | <a href='/rating/'>Рейтинг</a>
-  <br/><div class='mb10'></div>
-  <span class='medium grey'><a class='grey' href='/common/'>Общее</a> | <a class='grey' href='http://tiwar.ru'>Overmobile</a></span><br/>
-  <span class='small grey'><?=round((($sec+$msec)-$gtime),3)?> сек, <?=date('H:i:s')?> | <a href='/online'><font color='#999'>В игре: <?=n_f($online)?></font></a><br/>Битва титанов © 2015, 16+</span>
-</div>
-
 <div class='line'></div>
 <div class='main'>
   <div class='menuList'>
@@ -38,13 +31,20 @@ if ($footer_user)
   <div style='height:8px;'></div>
   <div class='block center' style='padding:9px 4px;white-space:normal;margin-bottom:4px;'>
     <img src='/images/icon/silver.png' width='16' height='16' alt='Серебро' style='vertical-align:middle;'/>
-    <b><?=number_format((int)$footer_user['s'],0,',',' ')?></b> <span class='grey'>серебра</span>
+    <span style='font-size:14px;font-weight:400;'><?=number_format((int)$footer_user['s'],0,',',' ')?></span> <span class='grey'>серебра</span>
     &nbsp;|&nbsp;
     <img src='/images/icon/gold.png' width='16' height='16' alt='Золото' style='vertical-align:middle;'/>
-    <b><?=number_format((int)$footer_user['g'],0,',',' ')?></b> <span class='yellow'>золота</span>
+    <span style='font-size:14px;font-weight:400;'><?=number_format((int)$footer_user['g'],0,',',' ')?></span> <span class='yellow'>золота</span>
   </div>
 </div>
 <div class='line'></div>
+<br/>
+<div align='center'>
+  <a href='/forum/'>Форум</a> | <a href='/chat/'>Чат</a> | <a href='/rating/'>Рейтинг</a>
+  <br/><div class='mb10'></div>
+  <span class='medium grey'><a class='grey' href='/common/'>Общее</a> | <a class='grey' href='http://tiwar.ru'>Overmobile</a></span><br/>
+  <span class='small grey'><?=round((($sec+$msec)-$gtime),3)?> сек, <?=date('H:i:s')?> | <a href='/online'><font color='#999'>В игре: <?=n_f($online)?></font></a><br/>Битва титанов © 2015, 16+</span>
+</div>
 <?
 }
 else
