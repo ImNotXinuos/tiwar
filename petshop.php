@@ -71,10 +71,15 @@ include './system/h.php';
       <?=!empty($row['is_main']) ? "<span class='green'>Основной питомец</span>" : "<span class='blue'>Подробнее и выбрать основным</span>"?>
     <?php } else { ?>
       Уровень: 1<br/><span class='dgreen'>+25 к параметрам</span><br/>
-      <span class='blue'>Посмотреть питомца и купить за <?=n_f((int)$pet['price'])?> золота</span>
+      <span class='blue'>Посмотреть питомца</span>
     <?php } ?>
     <div style='clear:both;'></div>
   </a>
+  <?php if (!$row) { ?>
+  <div class='center'>
+    <div class='button-href'><a href='<?=pet_escape($detailUrl)?>'><span class='left'><span class='right'><p>Купить</p></span></span></a></div>
+  </div>
+  <?php } ?>
 </div>
 <?php } ?>
 <div class='mini-line'></div>
