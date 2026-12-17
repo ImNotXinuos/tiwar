@@ -1054,6 +1054,89 @@ try {
             }
         }
 
+        // Cave routine: search, gather and store real resources in the
+        // character's sack, using the same 25/50-minute timers and chances
+        // as cave.php. Resource columns are restricted to IDs 1..9.
+        if ($state === 'online' && (int)$bot['level'] >= 3) {
+            try {
+                $caveQuery = $pdo->prepare('SELECT id, dawn, res_1, res_1_chanse, res_2, res_2_chanse,
+                    res_3, res_3_chanse, gather, time FROM cave WHERE "user" = :user_id LIMIT 1');
+                $caveQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                $cave = $caveQuery->fetch(PDO::FETCH_ASSOC);
+                if (!$cave) {
+                    $createCave = $pdo->prepare('INSERT INTO cave (id, "user") VALUES (nextval(\'cave_id_seq\'), :user_id)');
+                    $createCave->execute(array(':user_id' => (int)$bot['user_id']));
+                    $caveQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                    $cave = $caveQuery->fetch(PDO::FETCH_ASSOC);
+                }
+
+                $sackQuery = $pdo->prepare('SELECT id FROM sack WHERE "user" = :user_id LIMIT 1');
+                $sackQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                if (!$sackQuery->fetch(PDO::FETCH_ASSOC)) {
+                    $createSack = $pdo->prepare('INSERT INTO sack (id, "user") VALUES (nextval(\'sack_id_seq\'), :user_id)');
+                    $createSack->execute(array(':user_id' => (int)$bot['user_id']));
+                }
+
+                if ($cave) {
+                    if ((string)$cave['dawn'] !== '1') {
+                        $startSearch = $pdo->prepare('UPDATE cave SET dawn = \'1\', gather = 0, time = :finish_at,
+                          res_1 = 0, res_2 = 0, res_3 = 0 WHERE id = :id AND "user" = :user_id');
+                        $startSearch->execute(array(':finish_at' => $now + 1500, ':id' => (int)$cave['id'], ':user_id' => (int)$bot['user_id']));
+                        $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'cave_search',
+                          ':details' => 'Начал осмотр пещеры', ':created_at' => $now));
+                    } elseif ((int)$cave['gather'] === 0 && (int)$cave['time'] <= $now) {
+                        if ((int)$cave['res_1'] === 0 && (int)$cave['res_2'] === 0 && (int)$cave['res_3'] === 0) {
+                            $resources = array(mt_rand(1,9), mt_rand(1,9), mt_rand(1,9));
+                            $chances = array(mt_rand(0,25), mt_rand(0,25), mt_rand(0,25));
+                            $reveal = $pdo->prepare('UPDATE cave SET res_1 = :r1, res_1_chanse = :c1,
+                              res_2 = :r2, res_2_chanse = :c2, res_3 = :r3, res_3_chanse = :c3
+                              WHERE id = :id AND "user" = :user_id');
+                            $reveal->execute(array(':r1' => $resources[0], ':c1' => $chances[0],
+                              ':r2' => $resources[1], ':c2' => $chances[1], ':r3' => $resources[2], ':c3' => $chances[2],
+                              ':id' => (int)$cave['id'], ':user_id' => (int)$bot['user_id']));
+                            $cave['res_1'] = $resources[0]; $cave['res_1_chanse'] = $chances[0];
+                            $cave['res_2'] = $resources[1]; $cave['res_2_chanse'] = $chances[1];
+                            $cave['res_3'] = $resources[2]; $cave['res_3_chanse'] = $chances[2];
+                        }
+                        $startGather = $pdo->prepare('UPDATE cave SET gather = 1, time = :finish_at
+                          WHERE id = :id AND "user" = :user_id AND dawn = \'1\' AND gather = 0');
+                        $startGather->execute(array(':finish_at' => $now + 3000, ':id' => (int)$cave['id'], ':user_id' => (int)$bot['user_id']));
+                        $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'cave_gather',
+                          ':details' => 'Начал добычу ресурсов в пещере', ':created_at' => $now));
+                    } elseif ((int)$cave['gather'] === 1 && (int)$cave['time'] <= $now) {
+                        $foundResources = 0;
+                        $resourceResults = array(
+                          array((int)$cave['res_1'], (int)$cave['res_1_chanse']),
+                          array((int)$cave['res_2'], (int)$cave['res_2_chanse']),
+                          array((int)$cave['res_3'], (int)$cave['res_3_chanse'])
+                        );
+                        foreach ($resourceResults as $resourceResult) {
+                            $resourceId = $resourceResult[0];
+                            if ($resourceId >= 1 && $resourceId <= 9 && mt_rand(0,100) <= $resourceResult[1]) {
+                                $addResource = $pdo->prepare('UPDATE sack SET "'.$resourceId.'" = "'.$resourceId.'" + 1 WHERE "user" = :user_id');
+                                $addResource->execute(array(':user_id' => (int)$bot['user_id']));
+                                $foundResources++;
+                            }
+                        }
+                        $resetCave = $pdo->prepare('UPDATE cave SET dawn = \'0\', gather = 0, time = 0,
+                          res_1 = 0, res_1_chanse = 0, res_2 = 0, res_2_chanse = 0,
+                          res_3 = 0, res_3_chanse = 0 WHERE id = :id AND "user" = :user_id');
+                        $resetCave->execute(array(':id' => (int)$cave['id'], ':user_id' => (int)$bot['user_id']));
+                        if ($foundResources > 0) {
+                            $progressCaveQuest = $pdo->prepare('UPDATE user_q uq SET c = LEAST(uq.c + 1, q.c)
+                              FROM quest q WHERE uq.q = q.id AND uq."user" = :user_id
+                                AND uq.complete = 0 AND uq.c < q.c AND q.place = 5 AND q.type = 1');
+                            $progressCaveQuest->execute(array(':user_id' => (int)$bot['user_id']));
+                        }
+                        $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'cave_finished',
+                          ':details' => 'Добыча завершена; найдено ресурсов: '.$foundResources, ':created_at' => $now));
+                    }
+                }
+            } catch (Throwable $caveError) {
+                error_log('GAME_BOT_CAVE: '.$caveError->getMessage());
+            }
+        }
+
         // Autonomous arena sessions: use the existing arena table and its
         // five-round combat/reward model. Bots only select other managed bots.
         if ($state === 'online' && (int)$bot['level'] >= 4 && (int)$bot['mp'] >= 50
@@ -1345,6 +1428,40 @@ try {
                 if ($pdo->inTransaction()) $pdo->rollBack();
                 error_log('GAME_BOT_COLISEUM: '.$coliseumError->getMessage());
             }
+        }
+
+        // Automatically claim completed quests after the character's actions.
+        // Rewards and cooldowns use the same fields as quest.php; completion
+        // also advances the Sage Hut chain for the next cycle.
+        try {
+            $readyQuestQuery = $pdo->prepare('SELECT uq.q, q._gold, q._plat, q._exp
+              FROM user_q uq JOIN quest q ON q.id = uq.q
+              WHERE uq."user" = :user_id AND uq.complete = 0 AND uq.c >= q.c AND q.c > 0');
+            $readyQuestQuery->execute(array(':user_id' => (int)$bot['user_id']));
+            while ($readyQuest = $readyQuestQuery->fetch(PDO::FETCH_ASSOC)) {
+                $claimQuest = $pdo->prepare('UPDATE user_q SET complete = 1, time = :refresh_at
+                  WHERE "user" = :user_id AND q = :quest_id AND complete = 0 AND c >= :required');
+                $claimQuest->execute(array(
+                  ':refresh_at' => $now + 36000, ':user_id' => (int)$bot['user_id'],
+                  ':quest_id' => (int)$readyQuest['q']
+                ));
+                if ($claimQuest->rowCount() > 0) {
+                    $questReward = $pdo->prepare('UPDATE users SET g = g + :gold, s = s + :silver, exp = exp + :exp WHERE id = :user_id');
+                    $questReward->execute(array(
+                      ':gold' => (int)$readyQuest['_gold'], ':silver' => (int)$readyQuest['_plat'],
+                      ':exp' => (int)$readyQuest['_exp'], ':user_id' => (int)$bot['user_id']
+                    ));
+                    $advanceSage = $pdo->prepare('UPDATE user_q uq SET c = LEAST(uq.c + 1, q.c)
+                      FROM quest q WHERE uq.q = q.id AND uq."user" = :user_id
+                        AND uq.complete = 0 AND uq.c < q.c AND q.place = 2 AND q.type = 0');
+                    $advanceSage->execute(array(':user_id' => (int)$bot['user_id']));
+                    $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'quest_completed',
+                      ':details' => 'Выполнено задание №'.(int)$readyQuest['q'].'; получена награда',
+                      ':created_at' => $now));
+                }
+            }
+        } catch (Throwable $questError) {
+            error_log('GAME_BOT_QUEST: '.$questError->getMessage());
         }
 
         $updateBot->execute(array(
