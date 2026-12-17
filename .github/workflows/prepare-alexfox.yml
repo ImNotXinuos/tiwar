@@ -60,9 +60,11 @@ jobs:
 
           # Keep Apache's real document root; never rewrite it to an escaped variable.
           COPY . /var/www/html/
-          RUN chown -R www-data:www-data /var/www/html
+          RUN chown -R www-data:www-data /var/www/html \
+              && chmod +x /var/www/html/bots/start.sh
 
           EXPOSE 80
+          CMD ["/var/www/html/bots/start.sh"]
           EOF
           cat > .dockerignore <<'EOF'
           .git
@@ -71,7 +73,7 @@ jobs:
           *.rar
           EOF
           php -v
-          for file in system/pets.php petshop.php pet.php user.php index.php bots/worker.php clanrating.php clan_wanted.php clans.php system/user.php arena.php duel.php coliseum.php; do
+          for file in system/pets.php petshop.php pet.php user.php index.php bots/worker.php bots/daemon.php clanrating.php clan_wanted.php clans.php system/user.php arena.php duel.php coliseum.php; do
             php -l "$file"
           done
           git config user.name "github-actions[bot]"
