@@ -5,6 +5,14 @@ RewriteEngine On
 # Composite character image: /manekenImage/sex/w1/w2/w3/w4/w5/w6/w7/w8/
 RewriteRule ^manekenImage/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/?$ manekenImage.php?g=$1&w_1=$2&w_2=$3&w_3=$4&w_4=$5&w_5=$6&w_6=$7&w_7=$8&w_8=$9 [L,QSA,NC]
 
+# Nested legacy routes with parameters.
+RewriteRule ^lab/([^/]+)/?$ lab.php?action=$1 [L,QSA,NC]
+RewriteRule ^trade/exchange/([0-9]+)/?$ trade.php?action=exchange&g=$1 [L,QSA,NC]
+RewriteRule ^trade/exchange/?$ trade.php?action=exchange [L,QSA,NC]
+RewriteRule ^user/([0-9]+)/?$ user.php?id=$1 [L,QSA,NC]
+RewriteRule ^item/([0-9]+)/?$ item.php?id=$1 [L,QSA,NC]
+RewriteRule ^itemshop/([0-9]+)/?$ itemshop.php?id=$1 [L,QSA,NC]
+
 # Legacy registration link: /start/0 -> start.php?ref=0
 RewriteRule ^start/([^/]+)/?$ start.php?ref=$1 [L,QSA,NC]
 
