@@ -469,7 +469,9 @@ $all_bonus += bonus($w_8_item['quality']);
     $petBonus = 25 + max(0, $petLevel - 1);
     echo "<li><a class='white' href='".$petHref."'><img src='".$petBig."' alt='' height='35' width='35' style='margin-right:3px;float:left;'/><img src='".$petIcon."' alt=''/> <span class='yellow'>".$petName."</span><br/>Уровень: ".$petLevel." (<span class='dgreen bold'>+".$petBonus."</span>)<div style='clear:both;'></div></a></li>";
   }
-  echo "<li><a class='white' href='/petshop/'><img src='/images/town/pets.png' alt='*'/> Магазин питомцев</a></li>";
+  if (count($profilePets) === 0) {
+    echo "<li><a class='white' href='/petshop/'><img src='/images/town/pets.png' alt='*'/> Питомцы</a></li>";
+  }
   echo "</div>";
 ?>
 <div class='mini-line'></div>
