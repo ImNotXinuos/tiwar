@@ -20,6 +20,7 @@ RewriteRule ^ability/([0-9]+)/([0-9]+)/?$ ability.php?id=$1&ability=$2 [L,QSA,NC
 RewriteRule ^ability/([0-9]+)/?$ ability.php?id=$1 [L,QSA,NC]
 
 # Pet shop and original-style pet detail pages: /pet/PLAYER_ID/PET_ID/
+RewriteRule ^petshop/([0-9]+)/?$ pet.php?record=$1 [L,QSA,NC]
 RewriteRule ^petshop/?$ petshop.php [L,QSA,NC]
 RewriteRule ^pet/([0-9]+)/([1-6])/?$ pet.php?owner=$1&id=$2 [L,QSA,NC]
 RewriteRule ^pet/([1-6]+)/?$ pet.php?id=$1 [L,QSA,NC]
