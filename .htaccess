@@ -14,6 +14,13 @@ RewriteRule ^inv/unwear/([0-9]+)/?$ inv.php?unwear=$1 [L,QSA,NC]
 # Shop category route: /shop/1/, /shop/2/, etc. -> shop.php?quality=N
 RewriteRule ^shop/([0-9]+)/?$ shop.php?quality=$1 [L,QSA,NC]
 
+# Player ability page: /ability/PLAYER_ID/ and /ability/PLAYER_ID/ABILITY_ID/
+RewriteRule ^ability/([0-9]+)/([0-9]+)/?$ ability.php?id=$1&ability=$2 [L,QSA,NC]
+RewriteRule ^ability/([0-9]+)/?$ ability.php?id=$1 [L,QSA,NC]
+
+# Generic numeric detail pages: /page/ID/ -> page.php?id=ID
+RewriteRule ^([A-Za-z0-9_-]+)/([0-9]+)/?$ $1.php?id=$2 [L,QSA,NC]
+
 # Equipment set details: /complect/39/ -> complect.php?id=39
 RewriteRule ^complect/([0-9]+)/?$ complect.php?id=$1 [L,QSA,NC]
 
