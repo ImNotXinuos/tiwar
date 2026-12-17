@@ -7,3 +7,12 @@ RewriteRule ^start/([^/]+)/?$ start.php?ref=$1 [L,QSA,NC]
 
 # Legacy one-segment game pages: /arena/ -> arena.php
 RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA,NC]
+
+# Prevent stale browser cache from hiding game images and styles.
+<IfModule mod_headers.c>
+    <FilesMatch "\\.(png|jpe?g|gif|webp|svg|css)$">
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+    </FilesMatch>
+</IfModule>
