@@ -179,9 +179,9 @@ $move_id = _string(_num($_GET['id']));
 if ($move !== '' && $move_id !== '') {
   $destination = (int)$move;
   if (($destination === 0 || $destination === 1) && !($destination === 1 && (int)$user['chest'] === 0)) {
-    $moving_item = mysql_fetch_array(mysql_query('SELECT * FROM `inv` WHERE `id` = ''.(int)$move_id.'' AND `user` = ''.(int)$user['id'].'' AND `equip` = \'0\' LIMIT 1'));
+    $moving_item = mysql_fetch_array(mysql_query("SELECT * FROM `inv` WHERE `id` = '".(int)$move_id."' AND `user` = '".(int)$user['id']."' AND `equip` = '0' LIMIT 1"));
     if ($moving_item && (int)$moving_item['place'] !== $destination) {
-      mysql_query('UPDATE `inv` SET `place` = ''.$destination.'' WHERE `id` = ''.(int)$moving_item['id'].'' AND `user` = ''.(int)$user['id'].'' AND `equip` = \'0\'');
+      mysql_query("UPDATE `inv` SET `place` = '".$destination."' WHERE `id` = '".(int)$moving_item['id']."' AND `user` = '".(int)$user['id']."' AND `equip` = '0'");
     }
   }
   header('Location: '.($destination === 1 ? '/inv/chest/' : '/inv/bag/'));
