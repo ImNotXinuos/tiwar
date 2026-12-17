@@ -5,6 +5,14 @@
  include './system/functions.php';
         
       include './system/user.php';
+
+// Temporary fatal-error diagnostics for clan pages.
+register_shutdown_function(function () {
+    $error = error_get_last();
+    if ($error && in_array($error['type'], array(E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR))) {
+        error_log('CLAN_PAGE_FATAL: ' . $error['message'] . ' in ' . $error['file'] . ':' . $error['line']);
+    }
+});
     
 if(!$user) {
 
