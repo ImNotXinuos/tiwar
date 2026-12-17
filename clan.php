@@ -255,7 +255,7 @@ $q = mysql_query('SELECT * FROM `clan_memb` WHERE `clan` = "'.$i['id'].'" ORDER 
 
 <?
   
-if($clan && $clan['id'] == $i['id'] && $row['user'] != $user['id'] && $clan_memb['rank'] == 4 && $_GET['adm'] == true) {
+if($clan && $clan['id'] == $i['id'] && $row['user'] != $user['id'] && ((int)$clan_memb['rank'] === 4 ? $_GET['adm'] == true : ((int)$clan_memb['rank'] >= (int)$clan['rank_for_delete'] && (int)$row['rank'] < (int)$clan_memb['rank']))) {
 
 ?>
 
@@ -652,9 +652,10 @@ include './system/h.php';
   
   if($_GET['delete'] == true) {
   
-    mysql_query('DELETE FROM `clan_memb` WHERE `id` = "'.$memb['id'].'"');
+    mysql_query('DELETE FROM `clan_memb` WHERE `id` = "'.$memb['id'].'" AND `clan` = "'.$clan['id'].'" AND `rank` < "'.$clan_memb['rank'].'"');
   
   header('location: /clan/');
+  exit;
   
   }
   
