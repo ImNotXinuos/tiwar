@@ -453,6 +453,10 @@ $all_bonus += bonus($w_8_item['quality']);
   if($i['id'] == $user['id']) {
 ?>
 <div class='menuList'>
+  <li><a href='/petshop/'><img src='/images/town/pets.png' alt='*'/> Боевые питомцы</a></li>
+</div>
+<div class='mini-line'></div>
+<div class='menuList'>
 <?
   if($user['level'] > 4) {
 ?>
