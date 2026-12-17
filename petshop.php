@@ -7,7 +7,7 @@ require_once __DIR__.'/system/pets.php';
 $title = 'Боевые питомцы';
 pet_ensure_schema();
 $message = '';
-$cost = 250;
+$cost = 500;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['buy_pet'])) {
     $type = (int)($_POST['pet_type'] ?? 0);
     $catalog = pet_catalog();
@@ -62,7 +62,7 @@ include './system/h.php';
 <?php foreach (pet_catalog() as $id=>$pet) { $row=$owned[$id] ?? null; ?>
 <div class='mini-line'></div>
 <div class='block_zero'>
-  <a href='/pet/<?=$id?>/'><img src='<?=pet_escape($pet['big'])?>' alt='<?=pet_escape($pet['name'])?>' style='width:56px;height:56px;object-fit:contain;float:left;margin-right:8px;'/></a>
+  <a href='/pet/<?=!empty($row) ? (int)$user['id'] : 0?>/<?=$id?>/'><img src='<?=pet_escape($pet['big'])?>' alt='<?=pet_escape($pet['name'])?>' style='width:56px;height:56px;object-fit:contain;float:left;margin-right:8px;'/></a>
   <img src='<?=pet_escape($pet['icon'])?>' alt=''/> <b><?=pet_escape($pet['name'])?></b><br/>
   <?php if ($row) { ?>
     Уровень: <b><?=((int)$row['level'])?></b><br/>
