@@ -21,30 +21,15 @@
     }
     
     function n_f($i) {
-
-    if($i >= 10000 && $i < 1000000) {
-    
-      $i = number_format($i, 0, '', '.');
-    
-      $i = round($i,3).'K';
-    
-    }
-elseif($i >= 1000000) {
-
-      $i = number_format($i, 0, '', '.');
-    
-      $i = round($i,3).'M';
-
-    }
-    else
-    {
-      
-      $i = number_format($i, 0, '', '\'');
-     
-    }
-       
-    return $i;
-    
+      $i = (float)$i;
+      if($i >= 10000 && $i < 1000000) {
+        $formatted = number_format($i / 1000, 3, '.', '');
+        return rtrim(rtrim($formatted, '0'), '.').'K';
+      } elseif($i >= 1000000) {
+        $formatted = number_format($i / 1000000, 3, '.', '');
+        return rtrim(rtrim($formatted, '0'), '.').'M';
+      }
+      return number_format($i, 0, '', "'");
     }
 
     function pages($path) {
