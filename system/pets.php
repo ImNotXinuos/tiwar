@@ -75,6 +75,12 @@ function pet_skill_chance(array $pet): float {
     if (!isset($catalog[$type])) return 0.0;
     return round($catalog[$type]['base_chance'] + ($level - 1) * 0.1, 1);
 }
+function pet_roll_skill(?array $pet, string $skill): bool {
+    if (!$pet || ($pet['skill'] ?? '') !== $skill) return false;
+    $chance = (float)($pet['skill_chance'] ?? pet_skill_chance($pet));
+    if ($chance <= 0) return false;
+    return mt_rand(1, 1000) <= (int)round($chance * 10);
+}
 function pet_escape($value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
