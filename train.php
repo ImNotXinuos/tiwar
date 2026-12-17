@@ -18,6 +18,12 @@ exit;
 
 
 include './system/h.php';  
+    function progress($i) {
+        $i = (int)$i;
+        if ($i <= 0) return 0;
+        return min(100, max(0, round(($i / 60) * 100)));
+    }
+
     function cost($i) {
         
         switch($i) {
@@ -540,7 +546,7 @@ if($user['_str'] < 61) {
 
     }
     else
-    if(value($user['_str'] == 'g')) {
+    if(value($user['_str']) == 'g') {
       
       if($user['g'] < cost($user['_str'])) {
       
@@ -590,7 +596,7 @@ if($user['_vit'] < 61) {
 
     }
     else
-    if(value($user['_vit'] == 'g')) {
+    if(value($user['_vit']) == 'g') {
       
       if($user['g'] < cost($user['_vit'])) {
       
@@ -640,7 +646,7 @@ if($user['_agi'] < 61) {
 
     }
     else
-    if(value($user['_agi'] == 'g')) {
+    if(value($user['_agi']) == 'g') {
       
       if($user['g'] < cost($user['_agi'])) {
       
@@ -690,7 +696,7 @@ if($user['_def'] < 61) {
 
     }
     else
-    if(value($user['_def'] == 'g')) {
+    if(value($user['_def']) == 'g') {
       
       if($user['g'] < cost($user['_def'])) {
       
@@ -740,7 +746,7 @@ if($user['_mana'] < 61) {
 
     }
     else
-    if(value($user['_mana'] == 'g')) {
+    if(value($user['_mana']) == 'g') {
       
       if($user['g'] < cost($user['_mana'])) {
       
@@ -774,7 +780,7 @@ if($user['_mana'] < 61) {
 
 <?
 
-  $_str_progress = round(100 / (60 / $user['_str']));
+  $_str_progress = progress($user['_str']);
 
 ?>
 
@@ -808,7 +814,7 @@ if($user['_mana'] < 61) {
 
 <?
 
-  $_vit_progress = round(100 / (60 / $user['_vit']));
+  $_vit_progress = progress($user['_vit']);
 
 ?>
 
@@ -844,7 +850,7 @@ if($user['_mana'] < 61) {
 
 <?
 
-  $_agi_progress = round(100 / (60 / $user['_agi']));
+  $_agi_progress = progress($user['_agi']);
 
 ?>
 
@@ -880,7 +886,7 @@ if($user['_mana'] < 61) {
 
 <?
 
-  $_def_progress = round(100 / (60 / $user['_def']));
+  $_def_progress = progress($user['_def']);
 
 ?>
 
@@ -917,7 +923,7 @@ if($user['_mana'] < 61) {
 
 <?
 
-  $_mana_progress = round(100 / (60 / $user['_mana']));
+  $_mana_progress = progress($user['_mana']);
 
 ?>
 <div style='border:1px solid #000; background: #ffffff; height: 4px;'>
