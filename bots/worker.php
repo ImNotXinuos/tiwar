@@ -551,7 +551,7 @@ try {
                     } elseif (in_array((string)$bot['personality'], array('social', 'balanced'), true)
                         && (int)$bot['g'] >= 1000 && mt_rand(1, 100) <= 2) {
                         $botClanCountQuery = $pdo->query("SELECT COUNT(*) FROM clan_memb cm
-                          JOIN game_bots gb ON gb.user_id = cm."user"
+                          JOIN game_bots gb ON gb.user_id = cm.\"user\"
                           WHERE cm.rank = '4'");
                         $botClanCount = (int)$botClanCountQuery->fetchColumn();
                         if ($botClanCount < 3) {
