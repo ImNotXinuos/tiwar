@@ -135,6 +135,7 @@ try {
 
         // Occasionally replace one equipment slot with a better affordable shop item.
         // Purchases use the same shop inventory and GOLD balance as real accounts.
+        try {
         if ($state === 'online' && (int)$bot['skill'] >= 1 && mt_rand(1, 100) <= 8) {
             $shopQuery = $pdo->prepare("SELECT s.id AS item_id, s.quality, s.bonus, s.cost,
                 s._str, s._vit, s._agi, s._def, i.w AS slot, i.skill AS required_skill
@@ -226,6 +227,10 @@ try {
                     }
                 }
             }
+        }
+
+        } catch (Throwable $equipmentSelectionError) {
+            error_log('GAME_BOT_EQUIPMENT_SELECTION: '.$equipmentSelectionError->getMessage());
         }
 
         $updateBot->execute(array(
