@@ -37,10 +37,33 @@ try {
     if ($populationCount < $populationTarget) {
         $fastCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots WHERE growth_mode IN ('fast', 'complete')")->fetchColumn();
         $growthMode = $fastCount < $fastPopulationTarget ? 'fast' : 'normal';
-        $nameParts = array('Астра','Ворон','Лис','Сакура','Рэй','Нова','Кай','Мира','Тень','Арчи','Луна','Феникс','Ронин','Север','Искра','Шторм','Кира','Орион','Тайга','Эхо');
+        // Build natural-looking player nicknames instead of the obvious
+        // "random word + four digits" pattern. Most names have no digits;
+        // some use a separator, mixed case, or a short suffix like real handles.
+        $nicknames = array(
+          'ТихийДождь','МятныйЧай','СеверныйВетер','КотНаКрыше','НеСплю','СтарыйВолк',
+          'ЛунныйСвет','ЧерныйКофе','ПятыйЭлемент','Сахар','Гром','Космос','Морс',
+          'Панда','КиберКот','Рыжий','Шальной','Бродяга','Меломан','Соня','Лисичка',
+          'Raven','NightFox','MisterFox','Nomad','deadinside','lowkey','Karma',
+          'Nikita','Alex','Maksim','Violet','Rin','Soul','NoName','North','Bender',
+          'Sirius','Maverick','JustMe','RePlay','OldSchool','Frost','Keks','Mango',
+          'Капитан','Холод','Дым','Туман','Рандом','Пиксель','Зефир','Фантом'
+        );
+        $nickPrefixes = array('Тихий','Злой','Сонный','Лютый','Добрый','Вечный','Маленький','Просто','Косой','Лунный','Red','Dark','Silent','Lucky','Real','Only');
+        $nickSuffixes = array('Волк','Кот','Лис','Енот','Барс','Странник','Игрок','Пельмень','Пончик','Fox','Raven','Ghost','Wolf','Player','One');
+        $separators = array('_','.', '');
         $newLogin = '';
-        for ($attempt = 0; $attempt < 12; $attempt++) {
-            $candidate = $nameParts[array_rand($nameParts)].mt_rand(10, 9999);
+        for ($attempt = 0; $attempt < 40; $attempt++) {
+            $candidate = $nicknames[array_rand($nicknames)];
+            if (mt_rand(1, 100) <= 30) {
+                $candidate = $nickPrefixes[array_rand($nickPrefixes)].$separators[array_rand($separators)].$nickSuffixes[array_rand($nickSuffixes)];
+            }
+            if (mt_rand(1, 100) <= 12) {
+                $candidate .= (string)mt_rand(7, 99);
+            }
+            if (function_exists('mb_substr')) $candidate = mb_substr($candidate, 0, 24, 'UTF-8');
+            else $candidate = substr($candidate, 0, 24);
+            if (strlen($candidate) < 3) continue;
             $checkName = $pdo->prepare('SELECT 1 FROM users WHERE lower(login) = lower(:login) LIMIT 1');
             $checkName->execute(array(':login' => $candidate));
             if (!$checkName->fetchColumn()) { $newLogin = $candidate; break; }
