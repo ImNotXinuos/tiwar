@@ -34,7 +34,7 @@ include './system/h.php';
 ?>
   <li><a href='/adm/acc/'><img src='/images/icon/arrow.png' alt='*'/> Управление аккаунтами</a></li>
   <li><a href='/adm.php?action=unitpay'><img src='/images/icon/arrow.png' alt='*'/> UnitPay</a></li>
-  <li><a href='/adm/deposit/'><img src='/images/icon/arrow.png' alt='*'/> Перевод средств</a></li>
+  <li><a href='/adm/deposit/'><img src='/images/icon/arrow.png' alt='*'/> Выдача золота и серебра</a></li>
   <li><a href='/adm/trade/'><img src='/images/icon/arrow.png' alt='*'/> Передача вещей</a></li>
   <li><a href='/adm/training/'><img src='/images/icon/arrow.png' alt='*'/> Выдать полностью прокаченную тренировку</a></li>
   <li><a href='/adm/bots/'><img src='/images/icon/arrow.png' alt='*'/> Управление игровыми персонажами</a></li>
