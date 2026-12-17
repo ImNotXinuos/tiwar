@@ -28,7 +28,65 @@ $online_count = 0;
 $offline_count = 0;
 try {
     $now = time();
+
+    // Maintain a small background population automatically. One character is
+    // created per worker pass until the target is reached, avoiding a burst.
+    $populationTarget = 12;
+    $fastPopulationTarget = 3;
+    $populationCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots")->fetchColumn();
+    if ($populationCount < $populationTarget) {
+        $fastCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots WHERE growth_mode = 'fast'")->fetchColumn();
+        $growthMode = $fastCount < $fastPopulationTarget ? 'fast' : 'normal';
+        $nameParts = array('Астра','Ворон','Лис','Сакура','Рэй','Нова','Кай','Мира','Тень','Арчи','Луна','Феникс','Ронин','Север','Искра','Шторм','Кира','Орион','Тайга','Эхо');
+        $newLogin = '';
+        for ($attempt = 0; $attempt < 12; $attempt++) {
+            $candidate = $nameParts[array_rand($nameParts)].mt_rand(10, 9999);
+            $checkName = $pdo->prepare('SELECT 1 FROM users WHERE lower(login) = lower(:login) LIMIT 1');
+            $checkName->execute(array(':login' => $candidate));
+            if (!$checkName->fetchColumn()) { $newLogin = $candidate; break; }
+        }
+
+        if ($newLogin !== '') {
+            try {
+                $pdo->beginTransaction();
+                $createUser = $pdo->prepare('INSERT INTO users
+                  (login, password, g, s, sex, r, level, hp, mp, mana, str, vit, agi, def, save, last_update, online)
+                  VALUES (:login, :password, 100000000, 100000000, \'0\', \'0\', 1, 20, 1000, 1000, 10, 10, 10, 10, \'1\', :last_update, 0)
+                  RETURNING id');
+                $createUser->execute(array(
+                  ':login' => $newLogin, ':password' => bin2hex(random_bytes(24)), ':last_update' => $now
+                ));
+                $newUserId = (int)$createUser->fetchColumn();
+                $createBot = $pdo->prepare('INSERT INTO game_bots
+                  (user_id, active, personality, activity_level, next_action_at, created_at, growth_mode, auto_created, growth_started_at)
+                  VALUES (:user_id, TRUE, :personality, :activity, :next_action, :created_at, :growth_mode, TRUE, :growth_started_at)
+                  RETURNING id');
+                $personalityList = array('balanced','fighter','social','trader');
+                $newPersonality = $personalityList[array_rand($personalityList)];
+                $newActivity = $growthMode === 'fast' ? 100 : mt_rand(45, 85);
+                $createBot->execute(array(
+                  ':user_id' => $newUserId, ':personality' => $newPersonality,
+                  ':activity' => $newActivity, ':next_action' => $now + 5,
+                  ':created_at' => $now, ':growth_mode' => $growthMode, ':growth_started_at' => $now
+                ));
+                $newBotId = (int)$createBot->fetchColumn();
+                $createLog = $pdo->prepare('INSERT INTO game_bot_logs (bot_id, action, details, created_at)
+                  VALUES (:bot_id, \'created\', :details, :created_at)');
+                $createLog->execute(array(
+                  ':bot_id' => $newBotId,
+                  ':details' => $growthMode === 'fast' ? 'Автоматически создан; ускоренное развитие' : 'Автоматически создан; обычное развитие',
+                  ':created_at' => $now
+                ));
+                $pdo->commit();
+            } catch (Throwable $creationError) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                error_log('GAME_BOT_AUTO_CREATE: '.$creationError->getMessage());
+            }
+        }
+    }
+
     $stmt = $pdo->prepare("SELECT b.id AS bot_id, b.user_id, b.personality, b.activity_level, b.last_action, b.last_action_at,
+        b.growth_mode, b.auto_created, b.growth_started_at,
         u.login, u.hp, u.mp, u.vit, u.mana, u.last_update,
         u.g, u.s, u.str, u.agi, u.def,
         u._str, u._vit, u._agi, u._def, u.skill,
@@ -72,7 +130,7 @@ try {
         if ($stayOnline) {
             $pageSet = $onlinePages[$bot['personality']] ?? $onlinePages['balanced'];
             $page = $pageSet[array_rand($pageSet)];
-            $nextAction = $now + mt_rand(60, 180);
+            $nextAction = ((string)$bot['growth_mode'] === 'fast') ? $now + mt_rand(20, 30) : $now + mt_rand(60, 180);
             $state = 'online';
             $online = $now;
             $online_count++;
@@ -98,7 +156,110 @@ try {
           5600,11200,16800,22400,28000,320,6400,12800,19200,25600,32000,640,
           7200,14400,21600,28800,36000,1280,5000,16000,24000,32000,40000,2560
         );
-        if ($state === 'online' && ((int)$bot['action_count'] < 5 || mt_rand(1, 100) <= 12)) {
+
+        // Fast-track characters reach level 60 and max training in under an
+        // hour through accelerated, logged progression. Currency is spent
+        // using the game's training cost table; only bot accounts qualify.
+        if ((string)$bot['growth_mode'] === 'fast' && $state === 'online') {
+            $growthQuery = $pdo->prepare('SELECT level, exp, g, s, skill, str, vit, agi, def, mana,
+              _str, _vit, _agi, _def, _mana FROM users WHERE id = :user_id');
+            $growthQuery->execute(array(':user_id' => (int)$bot['user_id']));
+            $growthUser = $growthQuery->fetch(PDO::FETCH_ASSOC);
+            if ($growthUser) {
+                $masteryFields = array(
+                  'str' => '_str', 'vit' => '_vit', 'agi' => '_agi', 'def' => '_def', 'mana' => '_mana'
+                );
+                $trainingOrder = array('str','vit','agi','def','mana');
+                $growthPoints = 0;
+                for ($point = 0; $point < 4; $point++) {
+                    $chosenStat = null;
+                    $lowestMastery = 61;
+                    foreach ($trainingOrder as $candidateStat) {
+                        $masteryValue = (int)$growthUser[$masteryFields[$candidateStat]];
+                        if ($masteryValue < 60 && $masteryValue < $lowestMastery) {
+                            $lowestMastery = $masteryValue;
+                            $chosenStat = $candidateStat;
+                        }
+                    }
+                    if ($chosenStat === null) break;
+                    $masteryField = $masteryFields[$chosenStat];
+                    $cost = $trainingCosts[$lowestMastery] ?? 0;
+                    $goldCost = in_array($lowestMastery, array(5,11,17,23,29,35,41,47,53,59), true);
+                    $balanceField = $goldCost ? 'g' : 's';
+                    if ($cost <= 0 || (int)$growthUser[$balanceField] < $cost) break;
+                    $statIncrement = $chosenStat === 'mana' ? 5 : 1;
+                    $upgrade = $pdo->prepare('UPDATE users SET '.$chosenStat.' = '.$chosenStat.' + :increment,
+                      '.$masteryField.' = '.$masteryField.' + 1, skill = skill + 1,
+                      '.$balanceField.' = '.$balanceField.' - :cost
+                      WHERE id = :user_id AND '.$masteryField.' = :mastery AND '.$balanceField.' >= :cost');
+                    $upgrade->execute(array(
+                      ':increment' => $statIncrement, ':cost' => $cost,
+                      ':user_id' => (int)$bot['user_id'], ':mastery' => $lowestMastery
+                    ));
+                    if ($upgrade->rowCount() > 0) {
+                        $growthUser[$masteryField] = $lowestMastery + 1;
+                        $growthUser[$chosenStat] = (int)$growthUser[$chosenStat] + $statIncrement;
+                        $growthUser['skill'] = (int)$growthUser['skill'] + 1;
+                        $growthUser[$balanceField] = (int)$growthUser[$balanceField] - $cost;
+                        $growthPoints++;
+                    }
+                }
+
+                $expThresholds = array(1=>29,2=>55,3=>104,4=>195,5=>298,6=>388,7=>512,8=>881,9=>1282,10=>1632,11=>2287,12=>3045,13=>4756,14=>6390,15=>8927,16=>11960,17=>14515,18=>19023,19=>25966,20=>32553,21=>39951,22=>47205,23=>58995,24=>70894,25=>85995,26=>99192,27=>120172,28=>146240,29=>180991,30=>201027,31=>240016,32=>273061,33=>299979,34=>350000,35=>500000,36=>600000,37=>725000,38=>850000,39=>975000,40=>1100000,41=>1225000,42=>1350000,43=>1475000,44=>1600000,45=>1725000,46=>1850000,47=>1975000,48=>2100000,49=>2225000,50=>2500000,51=>2700000,52=>2900000,53=>3100000,54=>3300000,55=>3500000,56=>3700000,57=>3900000,58=>4100000,59=>4500000);
+                $currentLevel = (int)$growthUser['level'];
+                if ($currentLevel < 60 && isset($expThresholds[$currentLevel])) {
+                    $levelGold = 10 + ($currentLevel * 5) - 5;
+                    $levelUp = $pdo->prepare('UPDATE users SET level = level + 1, exp = 0,
+                      hp = vit * 2, mp = mana, g = g + :gold
+                      WHERE id = :user_id AND level = :level');
+                    $levelUp->execute(array(
+                      ':gold' => $levelGold, ':user_id' => (int)$bot['user_id'], ':level' => $currentLevel
+                    ));
+                    if ($levelUp->rowCount() > 0) {
+                        $growthUser['level'] = $currentLevel + 1;
+                        $growthUser['g'] = (int)$growthUser['g'] + $levelGold;
+                        $log->execute(array(
+                          ':bot_id' => (int)$bot['bot_id'], ':action' => 'fast_level_up',
+                          ':details' => 'Ускоренное развитие: достигнут уровень '.($currentLevel + 1),
+                          ':created_at' => $now
+                        ));
+                    }
+                }
+
+                $bot['level'] = (int)$growthUser['level'];
+                $bot['skill'] = (int)$growthUser['skill'];
+                $bot['g'] = (int)$growthUser['g'];
+                $bot['s'] = (int)$growthUser['s'];
+                foreach (array('str','vit','agi','def','mana','_str','_vit','_agi','_def','_mana') as $growthField) {
+                    $bot[$growthField] = (int)$growthUser[$growthField];
+                }
+                if ($growthPoints > 0) {
+                    $log->execute(array(
+                      ':bot_id' => (int)$bot['bot_id'], ':action' => 'fast_training',
+                      ':details' => 'Ускоренная тренировка: повышено мастерство на '.$growthPoints.' пунктов',
+                      ':created_at' => $now
+                    ));
+                }
+
+                if ((int)$growthUser['level'] >= 60
+                    && (int)$growthUser['_str'] >= 60 && (int)$growthUser['_vit'] >= 60
+                    && (int)$growthUser['_agi'] >= 60 && (int)$growthUser['_def'] >= 60
+                    && (int)$growthUser['_mana'] >= 60) {
+                    $finishGrowth = $pdo->prepare("UPDATE game_bots SET growth_mode = 'complete' WHERE id = :bot_id AND growth_mode = 'fast'");
+                    $finishGrowth->execute(array(':bot_id' => (int)$bot['bot_id']));
+                    if ($finishGrowth->rowCount() > 0) {
+                        $bot['growth_mode'] = 'complete';
+                        $log->execute(array(
+                          ':bot_id' => (int)$bot['bot_id'], ':action' => 'fast_growth_complete',
+                          ':details' => 'Завершено ускоренное развитие: уровень 60 и мастерство 60/60 по всем характеристикам',
+                          ':created_at' => $now
+                        ));
+                    }
+                }
+            }
+        }
+
+        if ((string)$bot['growth_mode'] !== 'fast' && $state === 'online' && ((int)$bot['action_count'] < 5 || mt_rand(1, 100) <= 12)) {
             $stats = array('str' => '_str', 'vit' => '_vit', 'agi' => '_agi', 'def' => '_def');
             $preferred = array(
               'fighter' => array('str', 'agi', 'def', 'vit'),
@@ -141,7 +302,7 @@ try {
         for ($equipmentSlot = 1; $equipmentSlot <= 8; $equipmentSlot++) {
             if ((int)$bot['w_'.$equipmentSlot] <= 0) { $hasEmptyEquipmentSlot = true; break; }
         }
-        $equipmentChance = $hasEmptyEquipmentSlot ? 35 : 5;
+        $equipmentChance = ((string)$bot['growth_mode'] === 'fast') ? 100 : ($hasEmptyEquipmentSlot ? 35 : 5);
         if ($state === 'online' && (int)$bot['skill'] >= 1 && mt_rand(1, 100) <= $equipmentChance) {
             $shopQuery = $pdo->prepare("SELECT s.id AS item_id, s.quality, s.bonus, s.cost,
                 s._str, s._vit, s._agi, s._def, i.w AS slot, i.skill AS required_skill
