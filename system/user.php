@@ -39,7 +39,7 @@ setCookie('password', '');
           $hp = $user['vit'] * 2;
           
           if($user['hp'] < $hp) {
-              $_hp = (((time() - $user['last_update']) / $_time) - 1 );
+              $_hp = (int)floor(((time() - $user['last_update']) / $_time) - 1);
            if($_hp > $hp) {
               $_hp = $hp - $user['hp'];
               }
@@ -50,7 +50,7 @@ setCookie('password', '');
 
           if($user['mp'] < $user['mana']) {
 
-              $_mp = (((time() - $user['last_update']) / $_time) - 1 );
+              $_mp = (int)floor(((time() - $user['last_update']) / $_time) - 1);
            if($_mp > $user['mana']) {
               $_mp = $user['mana'] - $user['mp'];
               }
