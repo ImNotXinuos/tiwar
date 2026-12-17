@@ -10,6 +10,7 @@ RewriteRule ^inv/bag/?$ inv.php?place=0 [L,QSA,NC]
 RewriteRule ^inv/chest/?$ inv.php?place=1 [L,QSA,NC]
 RewriteRule ^inv/wear/([0-9]+)/?$ inv.php?wear=$1 [L,QSA,NC]
 RewriteRule ^inv/unwear/([0-9]+)/?$ inv.php?unwear=$1 [L,QSA,NC]
+RewriteRule ^inv/move/([0-9]+)/([0-9]+)/?$ inv.php?move=$1&id=$2 [L,QSA,NC]
 
 # Shop category route: /shop/1/, /shop/2/, etc. -> shop.php?quality=N
 RewriteRule ^shop/([0-9]+)/?$ shop.php?quality=$1 [L,QSA,NC]
