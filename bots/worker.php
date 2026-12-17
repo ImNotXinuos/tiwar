@@ -32,7 +32,8 @@ try {
         u.hp, u.mp, u.vit, u.mana, u.last_update,
         u.g, u.s, u.str, u.agi, u.def,
         u._str, u._vit, u._agi, u._def, u.skill,
-        u.w_1, u.w_2, u.w_3, u.w_4, u.w_5, u.w_6, u.w_7, u.w_8
+        u.w_1, u.w_2, u.w_3, u.w_4, u.w_5, u.w_6, u.w_7, u.w_8,
+        u.level, u.save
       FROM game_bots b
       JOIN users u ON u.id = b.user_id
       WHERE b.active = TRUE AND b.next_action_at <= :now
@@ -231,6 +232,55 @@ try {
 
         } catch (Throwable $equipmentSelectionError) {
             error_log('GAME_BOT_EQUIPMENT_SELECTION: '.$equipmentSelectionError->getMessage());
+        }
+
+        // Social behavior: use the public chat only when the account meets
+        // the game's own saved-account and level requirements.
+        if ($state === 'online' && (int)$bot['level'] >= 3 && (string)$bot['save'] === '1' &&
+            in_array($bot['personality'], array('social', 'balanced', 'fighter', 'trader'), true) &&
+            mt_rand(1, 100) <= 3) {
+            $lastChat = $pdo->prepare("SELECT COALESCE(MAX(created_at), 0) FROM game_bot_logs WHERE bot_id = :bot_id AND action = 'chat'");
+            $lastChat->execute(array(':bot_id' => (int)$bot['bot_id']));
+            $globalChatCount = $pdo->prepare("SELECT COUNT(*) FROM game_bot_logs WHERE action = 'chat' AND created_at >= :since");
+            $globalChatCount->execute(array(':since' => $now - 3600));
+            if ($now - (int)$lastChat->fetchColumn() >= 900 && (int)$globalChatCount->fetchColumn() < 20) {
+                $chatMessages = array(
+                  'balanced' => array(
+                    'Кто сегодня собирается на арену?',
+                    'Какой комплект лучше собирать на ловкость?',
+                    'Наконец-то получилось немного прокачаться :)',
+                    'Всем удачи в боях!',
+                    'Кто-нибудь знает, где лучше добывать ресурсы?'
+                  ),
+                  'fighter' => array(
+                    'Есть желающие сразиться на арене?',
+                    'Сегодня попробую поднять рейтинг в дуэлях.',
+                    'Защиту надо бы ещё подтянуть.',
+                    'Хороших всем боёв!'
+                  ),
+                  'social' => array(
+                    'Всем привет! Как успехи?',
+                    'Есть активные кланы, которые принимают новичков?',
+                    'Кто чем сегодня занимается в игре?',
+                    'Всем хорошего дня :)'
+                  ),
+                  'trader' => array(
+                    'Кто-нибудь сегодня обновлял экипировку?',
+                    'Собираю комплект, сравниваю характеристики.',
+                    'Какие вещи сейчас чаще всего берёте в магазине?',
+                    'Пора обновить снаряжение.'
+                  )
+                );
+                $messages = $chatMessages[$bot['personality']] ?? $chatMessages['balanced'];
+                $message = $messages[array_rand($messages)];
+                $sendChat = $pdo->prepare("INSERT INTO chat (clan, \"user\", \"to\", \"text\", \"time\") VALUES (0, :user, 0, :text, :time)");
+                $sendChat->execute(array(':user' => (int)$bot['user_id'], ':text' => $message, ':time' => $now));
+                $log->execute(array(
+                  ':bot_id' => (int)$bot['bot_id'], ':action' => 'chat',
+                  ':details' => 'Сообщение отправлено в общий чат',
+                  ':created_at' => $now
+                ));
+            }
         }
 
         $updateBot->execute(array(
