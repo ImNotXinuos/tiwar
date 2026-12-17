@@ -185,7 +185,7 @@ $camp=mysql_fetch_assoc(mysql_query("SELECT * FROM `campaign` WHERE `id_user`='"
 
 
   <li><a href='/petshop/' style='display: block;'><img src='/images/town/pets.png' alt='*'/> Боевые питомцы</a></li>
-  <li><a href='/clans/' style='display: block;'><img src='/images/icon/clan.png' alt='*'/> Кланы</a></li>
+  <li><a href='/clanrating/' style='display: block;'><img src='/images/icon/clan.png' alt='*'/> Кланы</a></li>
 
 </div>
 
