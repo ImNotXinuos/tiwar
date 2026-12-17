@@ -592,6 +592,56 @@ try {
             }
         }
 
+        // Passive silver expedition mirrors farm.php: one hour per
+        // expedition level, with the same 1,000 silver per completed hour.
+        if ($state === 'online' && (int)$bot['level'] >= 3) {
+            try {
+                $farmQuery = $pdo->prepare('SELECT id, "user", h, time FROM farm WHERE "user" = :user_id LIMIT 1');
+                $farmQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                $farm = $farmQuery->fetch(PDO::FETCH_ASSOC);
+
+                if (!$farm) {
+                    $createFarm = $pdo->prepare('INSERT INTO farm ("user", h, time) VALUES (:user_id, 0, 0) RETURNING id');
+                    $createFarm->execute(array(':user_id' => (int)$bot['user_id']));
+                    $farm = array('id' => (int)$createFarm->fetchColumn(), 'user' => (int)$bot['user_id'], 'h' => 0, 'time' => 0);
+                }
+
+                if ($farm) {
+                    if ((int)$farm['h'] > 0 && (int)$farm['time'] > 0 && (int)$farm['time'] <= $now) {
+                        $silverReward = (int)$farm['h'] * 1000;
+                        $pdo->beginTransaction();
+                        $claimFarm = $pdo->prepare('UPDATE farm SET h = 0, time = 0 WHERE id = :id AND "user" = :user_id AND h = :hours AND time <= :now');
+                        $claimFarm->execute(array(
+                          ':id' => (int)$farm['id'], ':user_id' => (int)$bot['user_id'],
+                          ':hours' => (int)$farm['h'], ':now' => $now
+                        ));
+                        if ($claimFarm->rowCount() > 0) {
+                            $grantSilver = $pdo->prepare('UPDATE users SET s = s + :silver WHERE id = :user_id');
+                            $grantSilver->execute(array(':silver' => $silverReward, ':user_id' => (int)$bot['user_id']));
+                            $pdo->commit();
+                            $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'farm_claimed', ':details' => 'Завершён поход на '.$farm['h'].' ч; получено '.$silverReward.' серебра', ':created_at' => $now));
+                        } else {
+                            $pdo->rollBack();
+                        }
+                    } elseif ((int)$farm['h'] <= 0) {
+                        $maxHours = min(5, max(1, (int)floor((int)$bot['level'] / 3)));
+                        $hours = mt_rand(1, $maxHours);
+                        $startFarm = $pdo->prepare('UPDATE farm SET h = :hours, time = :end_time WHERE id = :id AND "user" = :user_id AND h = 0');
+                        $startFarm->execute(array(
+                          ':hours' => $hours, ':end_time' => $now + ($hours * 3600),
+                          ':id' => (int)$farm['id'], ':user_id' => (int)$bot['user_id']
+                        ));
+                        if ($startFarm->rowCount() > 0) {
+                            $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'farm_started', ':details' => 'Отправился в поход на '.$hours.' ч', ':created_at' => $now));
+                        }
+                    }
+                }
+            } catch (Throwable $farmError) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                error_log('GAME_BOT_FARM: '.$farmError->getMessage());
+            }
+        }
+
         $updateBot->execute(array(
           ':next_action' => $nextAction, ':last_action_at' => $now,
           ':last_action' => $state, ':id' => (int)$bot['bot_id']
