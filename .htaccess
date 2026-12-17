@@ -16,6 +16,17 @@ RewriteRule ^user/([0-9]+)/?$ user.php?id=$1 [L,QSA,NC]
 RewriteRule ^item/([0-9]+)/?$ item.php?id=$1 [L,QSA,NC]
 RewriteRule ^itemshop/([0-9]+)/?$ itemshop.php?id=$1 [L,QSA,NC]
 
+# Nested routes for the forge (action, inventory ID, optional rune ID).
+RewriteRule ^smith/([^/]+)/([0-9]+)/([0-9]+)/?$ smith.php?action=$1&id=$2&rune=$3 [L,QSA,NC]
+RewriteRule ^smith/([^/]+)/([0-9]+)/?$ smith.php?action=$1&id=$2 [L,QSA,NC]
+RewriteRule ^smith/([^/]+)/?$ smith.php?action=$1 [L,QSA,NC]
+
+# Admin panel routes.
+RewriteRule ^adm/acc/yes/([0-9]+)/?$ adm.php?action=acc&yes=$1 [L,QSA,NC]
+RewriteRule ^adm/ban/list/?$ adm.php?action=ban&list=1 [L,QSA,NC]
+RewriteRule ^adm/([^/]+)/([^/]+)/?$ adm.php?action=$1&$2=1 [L,QSA,NC]
+RewriteRule ^adm/([^/]+)/?$ adm.php?action=$1 [L,QSA,NC]
+
 # Legacy registration link: /start/0 -> start.php?ref=0
 RewriteRule ^start/([^/]+)/?$ start.php?ref=$1 [L,QSA,NC]
 
