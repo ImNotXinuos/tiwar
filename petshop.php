@@ -71,7 +71,6 @@ include './system/h.php';
       <?=!empty($row['is_main']) ? "<span class='green'>Основной питомец</span>" : "<span class='blue'>Подробнее и выбрать основным</span>"?>
     <?php } else { ?>
       Уровень: 1<br/><span class='dgreen'>+25 к параметрам</span><br/>
-      <span class='blue'>Посмотреть питомца</span>
     <?php } ?>
     <div style='clear:both;'></div>
   </a>
