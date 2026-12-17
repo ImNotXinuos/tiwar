@@ -206,12 +206,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $name !== '') {
 ?>
 
 <div class='block_zero' align='center'>
+  <?php if ($create_error !== '') { ?><div class='error'><?=htmlspecialchars($create_error, ENT_QUOTES, 'UTF-8')?></div><?php } ?>
   <form action='' method='post'>
   Название клана:<br/>
   <input name='name' class='text medium-text' maxlength='20' minlength='5' pattern='[А-Яа-яЁёA-Za-z ]{5,20}' required><br/>
   <span class='btn'><span class='end'><input class='label' type='submit' value='Создать'>Создать</span></span><br/>
   <font color='#999'>Цена: <img src='/images/icon/gold.png' alt='*'/> <?=$cost?> золота</font>
   </form>
+  <div class='grey'>В названии можно использовать от 5 до 20 русских или латинских символов.</div>
 </div>
 </div>
 <?
