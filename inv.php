@@ -53,16 +53,17 @@ if($wear) {
   $query = mysql_query('SELECT * FROM `inv` WHERE `id` = \''.$wear.'\' AND `equip` = \'0\' AND `user` = \''.$user['id'].'\'');
     $inv = mysql_fetch_array($query);    
 
+    $errors = array();
   if($inv) {
     
-    $query = mysql_query('SELECT * FROM `items` WHERE `id` = \' .$inv['item'].'\'');
+    $query = mysql_query("SELECT * FROM `items` WHERE `id` = '".(int)$inv['item']."'");
     $item = mysql_fetch_array($query);
     $slot = $item ? (int)$item['w'] : 0;
     $current_equipment_id = ($slot >= 1 && $slot <= 8) ? (int)$user['w_'.$slot] : 0;
     $current_equipment = false;
 
     if(!$item || $slot < 1 || $slot > 8) $errors[] = 'Не удалось определить слот снаряжения';
-    if($user['skill'] < $item['skill']) $errors[] = 'Не хватает мастерства';
+    if($item && $user['skill'] < $item['skill']) $errors[] = 'Не хватает мастерства';
 
     // When replacing gear, return the currently equipped item to the same
     // inventory section from which the new item is being equipped.
