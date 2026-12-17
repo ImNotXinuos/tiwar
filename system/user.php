@@ -36,14 +36,14 @@ setCookie('password', '');
 
         if($user['self'] != '/coliseum.php') {
 
-          $hp = $user['vit'] * 2;
+          $hp = (int)floor((float)$user['vit'] * 2);
           
           if($user['hp'] < $hp) {
               $_hp = (int)floor(((time() - $user['last_update']) / $_time) - 1);
            if($_hp > $hp) {
               $_hp = $hp - $user['hp'];
               }
-            mysql_query('UPDATE `users` SET `hp` = "'.($user['hp'] + $_hp ).'"  WHERE `id` = "'.$user['id'].'"');
+            mysql_query('UPDATE `users` SET `hp` = "'.((int)$user['hp'] + (int)$_hp).'"  WHERE `id` = "'.$user['id'].'"');
           
           }    
         
@@ -54,7 +54,7 @@ setCookie('password', '');
            if($_mp > $user['mana']) {
               $_mp = $user['mana'] - $user['mp'];
               }
-            mysql_query('UPDATE `users` SET `mp` = "'.($user['mp'] +$_mp ).'" WHERE `id` = "'.$user['id'].'"');
+            mysql_query('UPDATE `users` SET `mp` = "'.((int)$user['mp'] + (int)$_mp).'" WHERE `id` = "'.$user['id'].'"');
           
           }
       
