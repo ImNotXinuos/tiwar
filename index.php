@@ -145,7 +145,7 @@ else
 <div class='mini-line'></div>
 
 <div class='menuList'>
-  <li><a href='/paywk/' style='display: block;'><img src='/images/icon/gold.png' alt='*'/> <span class='dgreen'> Получить золото</span></a></li>
+  <li><a href='/trade/exchange/' style='display: block;'><img src='/images/icon/gold.png' alt='*'/> <span class='dgreen'> Получить золото</span></a></li>
   <li><a href='/shop/' style='display: block;'><img src='/images/icon/equip.png' alt='*'/> Магазин снаряжения</a></li>
 <?
 
