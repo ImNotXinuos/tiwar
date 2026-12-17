@@ -22,6 +22,39 @@ RewriteRule ^ability/([0-9]+)/?$ ability.php?id=$1 [L,QSA,NC]
 # Clan creation form: /clans/create/ -> clans.php?action=create
 RewriteRule ^clans/create/?$ clans.php?action=create [L,QSA,NC]
 
+# Nested routes used by the legacy game pages.
+# Forum sections and topics.
+RewriteRule ^forum/sub/([0-9]+)/?$ forum.php?sub=$1 [L,QSA,NC]
+RewriteRule ^forum/topic/([0-9]+)/?$ forum.php?topic=$1 [L,QSA,NC]
+
+# Clan sections and member management.
+RewriteRule ^clan/memb/([0-9]+)/?$ clan.php?action=memb&memb=$1 [L,QSA,NC]
+RewriteRule ^clan/(money|built)/?$ clan.php?action=$1 [L,QSA,NC]
+
+# Chat, player search, and rating filters.
+RewriteRule ^chat/clan/?$ chat.php?clan=1 [L,QSA,NC]
+RewriteRule ^online/search/?$ online.php?action=search [L,QSA,NC]
+RewriteRule ^rating/(duel|coliseum)/?$ rating.php?sort=$1 [L,QSA,NC]
+
+# Clan expedition battle.
+RewriteRule ^clanland/bitva/?$ clanland.php?go=bitva [L,QSA,NC]
+
+# Campaign actions.
+RewriteRule ^campaign/go/?$ campaign.php?go=1 [L,QSA,NC]
+RewriteRule ^campaign/sent/(stone|grass)/?$ campaign.php?action=sent&$1=1 [L,QSA,NC]
+RewriteRule ^campaign/sent/?$ campaign.php?action=sent [L,QSA,NC]
+RewriteRule ^campaign/find/fight/?$ campaign.php?action=find&fight=1 [L,QSA,NC]
+RewriteRule ^campaign/find/?$ campaign.php?action=find [L,QSA,NC]
+RewriteRule ^campaign/fight/exit/?$ campaign.php?action=exit [L,QSA,NC]
+RewriteRule ^campaign/fight/(win|lose|attack|stone|grass)/?$ campaign.php?action=fight&$1=1 [L,QSA,NC]
+RewriteRule ^campaign/fight/?$ campaign.php?action=fight [L,QSA,NC]
+RewriteRule ^campaign/exit/exit/?$ campaign.php?action=exit&exit=1 [L,QSA,NC]
+RewriteRule ^campaign/exit/?$ campaign.php?action=exit [L,QSA,NC]
+RewriteRule ^campaign/lose/end/?$ campaign.php?action=lose&end=1 [L,QSA,NC]
+RewriteRule ^campaign/lose/?$ campaign.php?action=lose [L,QSA,NC]
+RewriteRule ^campaign/attack/[0-9]+/?$ campaign.php?action=fight&attack=1 [L,QSA,NC]
+RewriteRule ^campaign/end/[0-9]+/?$ campaign.php?action=lose [L,QSA,NC]
+
 # Generic numeric detail pages: /page/ID/ -> page.php?id=ID
 RewriteRule ^([A-Za-z0-9_-]+)/([0-9]+)/?$ $1.php?id=$2 [L,QSA,NC]
 
