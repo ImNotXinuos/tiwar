@@ -33,13 +33,17 @@ else
   else
   {
 
-$text = _string($_POST['text']);
+$errors = array();
+  $_to = false;
+  $to_id = 0;
+  $text = _string($_POST['text']);
   $to = _string(_num($_GET['to']));
 
   if($to) {
 
       $_to = mysql_query('SELECT * FROM `users` WHERE `id` = "'.$to.'"');
       $_to = mysql_fetch_array($_to);
+      if($_to) $to_id = (int)$_to['id'];
   
   if(!$_to OR $_to['id'] == $user['id']) {
   
@@ -80,7 +84,7 @@ $text = _string($_POST['text']);
       
       }
       
-        $text = eregi_replace( "[[:alpha:]]+://[^<>[:space:]]+[[:alnum:]/]", "(~)", $text);
+        $text = preg_replace("~[[:alpha:]]+://[^<>[:space:]]+[[:alnum:]/]~i", "(~)", $text);
         
         $text = str_replace(array('ru',
                                  'net',
@@ -101,12 +105,12 @@ $text = _string($_POST['text']);
                                          `text`,
                                          `time`) VALUES ("'.($_GET['clan'] == true ? $clan['id']:0).'",
                                                          "'.$user['id'].'", 
-                                                          "'.$_to['id'].'",
+                                                          "'.$to_id.'",
                                                                "'.$text.'",
                                                               "'.time().'")');
       
-      header('location: /chat/'.($_GET['clan'] == true ? 'clan/':''));
-  
+      header('Location: /chat/'.($_GET['clan'] == true ? 'clan/':''));
+      exit;
     }
   
   }
