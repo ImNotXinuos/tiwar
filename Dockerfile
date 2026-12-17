@@ -9,6 +9,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Keep Apache's real document root; never rewrite it to an escaped variable.
 COPY . /var/www/html/
-RUN chown -R www-data:www-data /var/www/html
+RUN chown -R www-data:www-data /var/www/html \
+    && chmod +x /var/www/html/bots/start.sh
 
 EXPOSE 80
+CMD ["/var/www/html/bots/start.sh"]
