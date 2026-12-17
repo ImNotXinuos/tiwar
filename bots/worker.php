@@ -96,7 +96,7 @@ try {
           5600,11200,16800,22400,28000,320,6400,12800,19200,25600,32000,640,
           7200,14400,21600,28800,36000,1280,5000,16000,24000,32000,40000,2560
         );
-        if ($state === 'online' && mt_rand(1, 100) <= 12) {
+        if ($state === 'online' && ((int)$bot['action_count'] < 5 || mt_rand(1, 100) <= 12)) {
             $stats = array('str' => '_str', 'vit' => '_vit', 'agi' => '_agi', 'def' => '_def');
             $preferred = array(
               'fighter' => array('str', 'agi', 'def', 'vit'),
