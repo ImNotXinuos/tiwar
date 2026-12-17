@@ -535,7 +535,7 @@ try {
                         $alreadyMember->execute(array(':user_id' => (int)$bot['user_id']));
                         if (!$alreadyMember->fetchColumn()) {
                             $insertMember = $pdo->prepare('INSERT INTO clan_memb (id, clan, "user", rank, time, last_update)
-                              VALUES (nextval(\'clan_memb_id_seq\'), :clan_id, :user_id, 0, :joined_at, :last_update)');
+                              VALUES (nextval(\'clan_memb_id_seq\'), :clan_id, :user_id, \'0\', :joined_at, :last_update)');
                             $insertMember->execute(array(
                               ':clan_id' => (int)$clanInvite['clan'], ':user_id' => (int)$bot['user_id'],
                               ':joined_at' => $now, ':last_update' => $now + 86400
@@ -551,7 +551,7 @@ try {
                     } elseif (in_array((string)$bot['personality'], array('social', 'balanced'), true)
                         && (int)$bot['g'] >= 1000 && mt_rand(1, 100) <= 2) {
                         $botClanCountQuery = $pdo->query("SELECT COUNT(*) FROM clan_memb cm
-                          JOIN game_bots gb ON gb.user_id = cm.\\"user\\"
+                          JOIN game_bots gb ON gb.user_id = cm."user"
                           WHERE cm.rank = '4'");
                         $botClanCount = (int)$botClanCountQuery->fetchColumn();
                         if ($botClanCount < 3) {
@@ -575,7 +575,7 @@ try {
                                     $createClan->execute(array(':name' => $newClanName, ':race' => (string)$bot['r']));
                                     $newClanId = (int)$createClan->fetchColumn();
                                     $makeLeader = $pdo->prepare('INSERT INTO clan_memb (id, clan, "user", rank, time, last_update)
-                                      VALUES (nextval(\'clan_memb_id_seq\'), :clan_id, :user_id, 4, :joined_at, :last_update)');
+                                      VALUES (nextval(\'clan_memb_id_seq\'), :clan_id, :user_id, \'4\', :joined_at, :last_update)');
                                     $makeLeader->execute(array(
                                       ':clan_id' => $newClanId, ':user_id' => (int)$bot['user_id'],
                                       ':joined_at' => $now, ':last_update' => $now + 86400
