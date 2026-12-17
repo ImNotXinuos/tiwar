@@ -872,7 +872,7 @@ exit;
   }
 
 ?>
-
+<?php
 $upgrade_error = '';
 if(isset($_GET['up']) && $_GET['up'] === 'true' && (int)$clan_memb['rank'] === 4) {
   try {
@@ -910,6 +910,7 @@ if(isset($_GET['up']) && $_GET['up'] === 'true' && (int)$clan_memb['rank'] === 4
   }
 }
 include './system/h.php';
+?>
 <div class='main'>
 <div class='block_zero'>
 <?php if($upgrade_error) { ?><div style='color:#ff7777;'><?=htmlspecialchars($upgrade_error, ENT_QUOTES, 'UTF-8')?></div><?php } ?>
