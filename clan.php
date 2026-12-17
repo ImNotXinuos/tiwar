@@ -89,35 +89,7 @@ if($clan && $clan['id'] == $i['id'] && $clan_memb['rank'] == 4 && $_GET['adm'] =
 <table cellpadding='0' cellspacing='0'><tr>
 <td>
 
-<?
-
-  if($clan && $clan['id'] == $i['id'] && $clan_memb['rank'] == 4) {
-
-?>
-
-<a href='/clan/gerb/'>
-
-<?
-
-  }
-
-?>
-
 <img src='/images/icon/clan/gerb/<?=$i['gerb']?>.png' alt='*'/>
-
-<?
-
-  if($clan && $clan['id'] == $i['id'] && $clan_memb['rank'] == 4) {
-
-?>
-
-</a>
-
-<?
-
-  }
-
-?>
 
 </td><td valign='top' style='padding-left: 5px;'><img src='/images/icon/clan/<?=$i['r']?>.png' alt=''*/> <b><?=$i['name']?></b><br/>
 
