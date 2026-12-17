@@ -34,8 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                 $mainCheck = $pdo->prepare('SELECT COUNT(*) FROM player_pets WHERE user_id = :uid AND is_main = TRUE');
                 $mainCheck->execute([':uid'=>(int)$user['id']]);
                 $isMain = ((int)$mainCheck->fetchColumn() === 0);
-                $insert = $pdo->prepare('INSERT INTO player_pets (user_id, pet_type, level, is_main, created_at, updated_at) VALUES (:uid, :type, 1, :main, :now, :now)');
-                $insert->execute([':uid'=>(int)$user['id'], ':type'=>$type, ':main'=>$isMain, ':now'=>time()]);
+                $mainSql = $isMain ? 'TRUE' : 'FALSE';
+                $insert = $pdo->prepare("INSERT INTO player_pets (user_id, pet_type, level, is_main, created_at, updated_at) VALUES (:uid, :type, 1, $mainSql, :now, :now)");
+                $insert->execute([':uid'=>(int)$user['id'], ':type'=>$type, ':now'=>time()]);
                 $pdo->commit();
                 header('Location: /pet/'.(int)$user['id'].'/'.$type.'/'); exit;
             }
