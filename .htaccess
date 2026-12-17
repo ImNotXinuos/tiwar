@@ -1,0 +1,9 @@
+Options -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# Legacy registration link: /start/0 -> start.php?ref=0
+RewriteRule ^start/([^/]+)/?$ start.php?ref=$1 [L,QSA,NC]
+
+# Legacy one-segment game pages: /arena/ -> arena.php
+RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA,NC]
