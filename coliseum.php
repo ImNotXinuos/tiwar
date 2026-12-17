@@ -485,6 +485,11 @@ $dmg -= round(rand(($object['def']/12),($object['def']/7)));
     
 
     
+    if (function_exists('pet_roll_skill') && pet_roll_skill($active_pet ?? null, 'double_strike')) {
+      // The second strike is represented as an additional hit of equal calculated damage.
+      $dmg += $dmg;
+    }
+
     $dmg_time = time() - $member['time'];
     
     if($dmg_time < 2) {
