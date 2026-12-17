@@ -485,6 +485,12 @@ try {
                         $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'sparring', ':details' => 'Тренировочная дуэль с '.$sparringOpponent['login'].': '.$botResultText.', урон '.$botDamage.':'.$opponentDamage, ':created_at' => $now));
                         $log->execute(array(':bot_id' => (int)$sparringOpponent['bot_id'], ':action' => 'sparring', ':details' => 'Тренировочная дуэль с '.$bot['user_id'].': '.$opponentResultText.', урон '.$opponentDamage.':'.$botDamage, ':created_at' => $now));
 
+                        $advanceDuelQuest = $pdo->prepare('UPDATE user_q uq SET c = LEAST(uq.c + 1, q.c)
+                          FROM quest q WHERE uq.q = q.id AND uq."user" = :user_id
+                            AND uq.complete = 0 AND uq.c < q.c AND q.place = 3 AND q.type = 0');
+                        $advanceDuelQuest->execute(array(':user_id' => (int)$bot['user_id']));
+                        $advanceDuelQuest->execute(array(':user_id' => (int)$sparringOpponent['user_id']));
+
                         $expThresholds = array(1 => 29, 2 => 55, 3 => 104, 4 => 195, 5 => 298, 6 => 388, 7 => 512, 8 => 881, 9 => 1282, 10 => 1632, 11 => 2287, 12 => 3045, 13 => 4756, 14 => 6390, 15 => 8927, 16 => 11960, 17 => 14515, 18 => 19023, 19 => 25966, 20 => 32553, 21 => 39951, 22 => 47205, 23 => 58995, 24 => 70894, 25 => 85995, 26 => 99192, 27 => 120172, 28 => 146240, 29 => 180991, 30 => 201027, 31 => 240016, 32 => 273061, 33 => 299979, 34 => 350000, 35 => 500000, 36 => 600000, 37 => 725000, 38 => 850000, 39 => 975000, 40 => 1100000, 41 => 1225000, 42 => 1350000, 43 => 1475000, 44 => 1600000, 45 => 1725000, 46 => 1850000, 47 => 1975000, 48 => 2100000, 49 => 2225000, 50 => 2500000, 51 => 2700000, 52 => 2900000, 53 => 3100000, 54 => 3300000, 55 => 3500000, 56 => 3700000, 57 => 3900000, 58 => 4100000, 59 => 4500000);
                         $applyBotLevel = function($userId, $botId) use ($pdo, $expThresholds, $log, $now) {
                             $levelQuery = $pdo->prepare("SELECT level, exp, vit, mana FROM users WHERE id = :id");
@@ -1279,6 +1285,10 @@ try {
                           ':details' => 'Получено за '.$place.' место: '.$silverPrize.' серебра, '.$expPrize.' опыта и '.(5 * $kills).' к рейтингу',
                           ':created_at' => $now
                         ));
+                        $advanceColiseumQuest = $pdo->prepare('UPDATE user_q uq SET c = LEAST(uq.c + 1, q.c)
+                          FROM quest q WHERE uq.q = q.id AND uq."user" = :user_id
+                            AND uq.complete = 0 AND uq.c < q.c AND q.place = 6 AND q.type = 0');
+                        $advanceColiseumQuest->execute(array(':user_id' => (int)$bot['user_id']));
                     } else {
                         $pdo->rollBack();
                     }
