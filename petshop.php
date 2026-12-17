@@ -55,11 +55,14 @@ include './system/h.php';
 ?>
 <div class='main'>
 <div class='block_zero center'>Боевые питомцы:</div>
+<div class='mini-line'></div>
+<div class='block_zero center'><img src='https://tiwar.ru/images/town/hd/petshop.jpg' alt='' style='display:block;width:100%;height:auto;'/></div>
+<div class='mini-line'></div>
 <?php if ($message !== '') { ?><div class='block_zero center'><?=pet_escape($message)?></div><?php } ?>
 <?php foreach (pet_catalog() as $id=>$pet) { $row=$owned[$id] ?? null; ?>
 <div class='mini-line'></div>
 <div class='block_zero'>
-  <a href='/pet/<?=$id?>/'><img src='<?=pet_escape($pet['big'])?>' alt='<?=pet_escape($pet['name'])?>' style='width:84px;height:84px;object-fit:contain;float:left;margin-right:8px;'/></a>
+  <a href='/pet/<?=$id?>/'><img src='<?=pet_escape($pet['big'])?>' alt='<?=pet_escape($pet['name'])?>' style='width:56px;height:56px;object-fit:contain;float:left;margin-right:8px;'/></a>
   <img src='<?=pet_escape($pet['icon'])?>' alt=''/> <b><?=pet_escape($pet['name'])?></b><br/>
   <?php if ($row) { ?>
     Уровень: <b><?=((int)$row['level'])?></b><br/>
