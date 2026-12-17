@@ -177,13 +177,13 @@ if($unwear) {
 
 
     
-$move = _string(_num($_GET['move']));
-$move_id = _string(_num($_GET['id']));
-
-if ($move !== '' && $move_id !== '') {
-  $destination = (int)$move;
+// Only process a move when both parameters are explicitly present.
+// _num(null) returns 0, so checking normalized values alone causes a self-redirect.
+if (isset($_GET['move'], $_GET['id']) && $_GET['id'] !== '' && (int)$_GET['id'] > 0) {
+  $destination = (int)$_GET['move'];
+  $move_id = (int)$_GET['id'];
   if (($destination === 0 || $destination === 1) && !($destination === 1 && (int)$user['chest'] === 0)) {
-    $moving_item = mysql_fetch_array(mysql_query("SELECT * FROM `inv` WHERE `id` = '".(int)$move_id."' AND `user` = '".(int)$user['id']."' AND `equip` = '0' LIMIT 1"));
+    $moving_item = mysql_fetch_array(mysql_query("SELECT * FROM `inv` WHERE `id` = '".$move_id."' AND `user` = '".(int)$user['id']."' AND `equip` = '0' LIMIT 1"));
     if ($moving_item && (int)$moving_item['place'] !== $destination) {
       mysql_query("UPDATE `inv` SET `place` = '".$destination."' WHERE `id` = '".(int)$moving_item['id']."' AND `user` = '".(int)$user['id']."' AND `equip` = '0'");
     }
