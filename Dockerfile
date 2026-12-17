@@ -13,3 +13,6 @@ RUN echo "short_open_tag=On" > /usr/local/etc/php/conf.d/zz-legacy-game.ini \
     && chown -R www-data:www-data /var/www/html
 
 EXPOSE 80
+
+# Run the bot scheduler alongside Apache; it is guarded by a PostgreSQL advisory lock.
+CMD ["sh", "-c", "php /var/www/html/bots/daemon.php & exec apache2-foreground"]
