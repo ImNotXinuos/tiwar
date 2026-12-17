@@ -460,11 +460,11 @@ $all_bonus += bonus($w_8_item['quality']);
 <?
   }
 ?>
-   <li><a href='/inv/bag/'> <img src='/images/icon/bag.png' alt='*'/> Сумка  (<?=mysql_result(mysql_query('SELECT COUNT(`id`) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "0"'),0)?>/20) <?=(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "0" AND `new` = "0"'),0) > 0 ? '<font color=\'#30c030\'>(+)</font>':'')?></a></li>
+   <li><a href='/inv.php?place=0'> <img src='/images/icon/bag.png' alt='*'/> Сумка  (<?=mysql_result(mysql_query('SELECT COUNT(`id`) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "0"'),0)?>/20) <?=(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "0" AND `new` = "0"'),0) > 0 ? '<font color=\'#30c030\'>(+)</font>':'')?></a></li>
 <?
   if($user['chest'] == 1) {
 ?>
-<li><a href='/inv/chest/'> <img src='/images/icon/bag.png' alt='*'/> Сундук (<?=mysql_result(mysql_query('SELECT COUNT(`id`) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "1"'),0)?>/20) <?=(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "1" AND `new` = "0"'),0) > 0 ? '<font color=\'#30c030\'>(+)</font>':'')?> </a></li>
+<li><a href='/inv.php?place=1'> <img src='/images/icon/bag.png' alt='*'/> Сундук (<?=mysql_result(mysql_query('SELECT COUNT(`id`) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "1"'),0)?>/20) <?=(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `place` = "1" AND `new` = "0"'),0) > 0 ? '<font color=\'#30c030\'>(+)</font>':'')?> </a></li>
 <?
   }
 
