@@ -27,7 +27,7 @@ RewriteRule ^pet/([1-6]+)/?$ pet.php?id=$1 [L,QSA,NC]
 RewriteRule ^clan/create/?$ clans.php?action=create [L,QSA,NC]
 RewriteRule ^clanrating/wantedToClan/?$ clan_wanted.php [L,QSA,NC]
 RewriteRule ^clanrating/rating/?$ clans.php [L,QSA,NC]
-RewriteRule ^clanrating/?$ clans.php [L,QSA,NC]
+RewriteRule ^clanrating/?$ clanrating.php [L,QSA,NC]
 
 # Clan creation form: /clans/create/ -> clans.php?action=create
 RewriteRule ^clans/create/?$ clans.php?action=create [L,QSA,NC]
