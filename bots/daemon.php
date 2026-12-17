@@ -1,7 +1,7 @@
 <?php
 // The web service runs this lightweight scheduler beside Apache.
 // Render's free web service sleeps when idle; the scheduler resumes with the app.
-$interval = 60;
+$interval = 15;
 while (true) {
     $command = escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/worker.php').' 2>&1';
     $output = array();
