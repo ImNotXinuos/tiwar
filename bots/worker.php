@@ -33,7 +33,7 @@ try {
         u.g, u.s, u.str, u.agi, u.def,
         u._str, u._vit, u._agi, u._def, u.skill,
         u.w_1, u.w_2, u.w_3, u.w_4, u.w_5, u.w_6, u.w_7, u.w_8,
-        u.level, u.save, u.exp, u.duel_rating
+        u.level, u.save, u.exp, u.duel_rating, u.coliseum_rating
       FROM game_bots b
       JOIN users u ON u.id = b.user_id
       WHERE b.active = TRUE AND b.next_action_at <= :now
@@ -692,6 +692,104 @@ try {
             } catch (Throwable $farmError) {
                 if ($pdo->inTransaction()) $pdo->rollBack();
                 error_log('GAME_BOT_FARM: '.$farmError->getMessage());
+            }
+        }
+
+        // Autonomous arena sessions: use the existing arena table and its
+        // five-round combat/reward model. Bots only select other managed bots.
+        if ($state === 'online' && (int)$bot['level'] >= 4 && (int)$bot['mp'] >= 50
+            && (int)$bot['hp'] > max(1, (int)round(((int)$bot['vit'] * 2) * 0.10))
+            && mt_rand(1, 100) <= 35) {
+            try {
+                $arenaRowQuery = $pdo->prepare('SELECT id, opponent, time FROM arena WHERE "user" = :user_id LIMIT 1');
+                $arenaRowQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                $arenaRow = $arenaRowQuery->fetch(PDO::FETCH_ASSOC);
+                if (!$arenaRow) {
+                    $createArena = $pdo->prepare('INSERT INTO arena ("user", opponent, time) VALUES (:user_id, 0, 0) RETURNING id');
+                    $createArena->execute(array(':user_id' => (int)$bot['user_id']));
+                    $arenaRow = array('id' => (int)$createArena->fetchColumn(), 'opponent' => 0, 'time' => 0);
+                }
+
+                if ($arenaRow && $now - (int)$arenaRow['time'] >= 60) {
+                    $power = (int)$bot['str'] + (int)$bot['vit'] + (int)$bot['agi'] + (int)$bot['def'];
+                    $arenaOpponentQuery = $pdo->prepare('SELECT u.id, u.login, u.level, u.hp, u.str, u.vit, u.agi, u.def
+                      FROM game_bots b JOIN users u ON u.id = b.user_id
+                      WHERE b.active = TRUE AND b.user_id <> :user_id
+                        AND u.level >= 4 AND u.hp > 0 AND u.online > :online_since
+                        AND (u.str + u.vit + u.agi + u.def) BETWEEN :min_power AND :max_power
+                      ORDER BY RANDOM() LIMIT 1');
+                    $arenaOpponentQuery->execute(array(
+                      ':user_id' => (int)$bot['user_id'], ':online_since' => $now - 300,
+                      ':min_power' => max(1, (int)floor($power / 2)), ':max_power' => max(1, $power)
+                    ));
+                    $arenaOpponent = $arenaOpponentQuery->fetch(PDO::FETCH_ASSOC);
+
+                    if ($arenaOpponent) {
+                        $arenaDamage = 0;
+                        $arenaCounterDamage = 0;
+                        for ($round = 1; $round < 6; $round++) {
+                            $hit = mt_rand(max(1, (int)floor((int)$bot['str'] / 6)), max(1, (int)floor((int)$bot['str'] / 4)));
+                            $hit -= mt_rand(max(0, (int)floor((int)$arenaOpponent['def'] / 12)), max(0, (int)floor((int)$arenaOpponent['def'] / 7)));
+                            if ($hit < 0) $hit = 0;
+                            $critical = (mt_rand(1, 2) * ((int)$bot['agi'] / 100)) - (mt_rand(1, 2) * ((int)$arenaOpponent['agi'] / 100));
+                            if (mt_rand(0, 100) <= $critical) $hit *= 2;
+                            $dodge = (mt_rand(1, 2) * ((int)$arenaOpponent['agi'] / 100)) - (mt_rand(1, 2) * ((int)$bot['agi'] / 100));
+                            if (mt_rand(0, 100) <= $dodge) $hit = 0;
+                            $arenaDamage += $hit;
+
+                            $counter = mt_rand(max(1, (int)floor((int)$arenaOpponent['str'] / 6)), max(1, (int)floor((int)$arenaOpponent['str'] / 4)));
+                            $counter -= mt_rand(max(0, (int)floor((int)$bot['def'] / 12)), max(0, (int)floor((int)$bot['def'] / 7)));
+                            if ($counter < 0) $counter = 0;
+                            $counterCritical = (mt_rand(1, 2) * ((int)$arenaOpponent['agi'] / 100)) - (mt_rand(1, 2) * ((int)$bot['agi'] / 100));
+                            if (mt_rand(0, 100) <= $counterCritical) $counter *= 2;
+                            $counterDodge = (mt_rand(1, 2) * ((int)$bot['agi'] / 100)) - (mt_rand(1, 2) * ((int)$arenaOpponent['agi'] / 100));
+                            if (mt_rand(0, 100) <= $counterDodge) $counter = 0;
+                            $arenaCounterDamage += $counter;
+                        }
+
+                        $arenaDamage = min(max(0, (int)$arenaOpponent['hp']), max(0, (int)$arenaDamage));
+                        $heroHpLoss = ($arenaDamage > $arenaCounterDamage)
+                          ? (int)round($arenaCounterDamage / 4) : (int)round($arenaCounterDamage / 2);
+                        $heroHpLoss = min(max(0, (int)$bot['hp']), max(0, $heroHpLoss));
+                        $arenaWon = $arenaDamage > $arenaCounterDamage;
+
+                        $silverReward = $arenaWon
+                          ? mt_rand(1, 100) + (mt_rand(1, 10) * (int)$arenaOpponent['level'])
+                          : mt_rand(1, 100) + (mt_rand(1, 5) * (int)$arenaOpponent['level']);
+                        $expReward = $arenaWon
+                          ? mt_rand(1, 5) * (int)$arenaOpponent['level']
+                          : mt_rand(1, 2) * (int)$arenaOpponent['level'];
+
+                        $pdo->beginTransaction();
+                        $saveArenaFight = $pdo->prepare('UPDATE arena SET opponent = :opponent, time = :fight_time WHERE "user" = :user_id');
+                        $saveArenaFight->execute(array(
+                          ':opponent' => (int)$arenaOpponent['id'], ':fight_time' => $now, ':user_id' => (int)$bot['user_id']
+                        ));
+                        $damageOpponent = $pdo->prepare('UPDATE users SET hp = GREATEST(0, hp - :damage) WHERE id = :opponent_id');
+                        $damageOpponent->execute(array(':damage' => $arenaDamage, ':opponent_id' => (int)$arenaOpponent['id']));
+                        $rewardArenaBot = $pdo->prepare('UPDATE users SET hp = GREATEST(0, hp - :hp_loss), mp = GREATEST(0, mp - 50),
+                          s = s + :silver, exp = exp + :exp WHERE id = :user_id');
+                        $rewardArenaBot->execute(array(
+                          ':hp_loss' => $heroHpLoss, ':silver' => $silverReward,
+                          ':exp' => $expReward, ':user_id' => (int)$bot['user_id']
+                        ));
+                        $advanceArenaQuest = $pdo->prepare('UPDATE user_q uq SET c = LEAST(uq.c + 1, q.c)
+                          FROM quest q WHERE uq.q = q.id AND uq."user" = :user_id
+                            AND uq.complete = 0 AND uq.c < q.c AND q.place = 1
+                            AND (q.type = 0 OR (q.type = 1 AND :won = TRUE))');
+                        $advanceArenaQuest->execute(array(':user_id' => (int)$bot['user_id'], ':won' => $arenaWon));
+                        $pdo->commit();
+
+                        $log->execute(array(
+                          ':bot_id' => (int)$bot['bot_id'], ':action' => 'arena_fight',
+                          ':details' => ($arenaWon ? 'Победа' : 'Поражение').' на арене против '.$arenaOpponent['login'].': урон '.$arenaDamage.':'.$arenaCounterDamage.'; награда '.$silverReward.' серебра и '.$expReward.' опыта',
+                          ':created_at' => $now
+                        ));
+                    }
+                }
+            } catch (Throwable $arenaError) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                error_log('GAME_BOT_ARENA: '.$arenaError->getMessage());
             }
         }
 
