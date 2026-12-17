@@ -138,7 +138,7 @@ include './system/f.php';
 
 include './system/h.php';  
 
-$cost = 1000;
+$cost = 2500;
 
 ?>
 
@@ -158,34 +158,57 @@ $cost = 1000;
   else
   {
   
-$name = _string($_POST['name']);
-$name = strToLower($name);
-
-  if($name && $user['g'] >= $cost) {
-    $clans = mysql_query('SELECT * FROM `clans` WHERE `name` = "'.$name.'"');
-    $clans = mysql_fetch_array($clans);
-  
-  if(!$clans) {
-    mysql_query('UPDATE `users` SET `g` = "'.($user['g'] - $cost).'" WHERE `id` = "'.$user['id'].'"');
-  
-  mysql_query('INSERT INTO `clans` (`name`,`r`) VALUES ("'.$name.'", "'.$user['r'].'")');
-
-  $clan_id = mysql_insert_id();
-  
-  mysql_query('INSERT INTO `clan_memb` (`clan`,`user`,`rank`, `time`,`last_update`) VALUES ("'.$clan_id.'", "'.$user['id'].'", "4", "'.time().'","'.(time() + ((60 * 60) * 24)).'")');
-  
-  header('location: /clan.php');
-  
+$create_error = '';
+$name = trim((string)($_POST['name'] ?? ''));
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $name !== '') {
+  $name_len = function_exists('mb_strlen') ? mb_strlen($name, 'UTF-8') : strlen($name);
+  if ($name_len < 5 || $name_len > 20 || !preg_match('/^[\\p{Cyrillic}\\p{Latin} ]+$/u', $name)) {
+    $create_error = 'Название должно содержать от 5 до 20 русских или латинских символов.';
+  } else {
+    try {
+      $pdo = _legacy_pg_connect();
+      if (!$pdo) throw new Exception('Database connection unavailable');
+      $pdo->beginTransaction();
+      $wallet = $pdo->prepare('SELECT g FROM users WHERE id = :uid FOR UPDATE');
+      $wallet->execute([':uid'=>(int)$user['id']]);
+      $gold = (int)$wallet->fetchColumn();
+      if ($gold < $cost) {
+        $create_error = 'Недостаточно золота. Для создания клана нужно '.$cost.' золота.';
+        $pdo->rollBack();
+      } else {
+        $duplicate = $pdo->prepare('SELECT id FROM clans WHERE LOWER(name) = LOWER(:name) LIMIT 1');
+        $duplicate->execute([':name'=>$name]);
+        if ($duplicate->fetch(PDO::FETCH_ASSOC)) {
+          $create_error = 'Клан с таким названием уже существует.';
+          $pdo->rollBack();
+        } else {
+          $debit = $pdo->prepare('UPDATE users SET g = g - :cost WHERE id = :uid AND g >= :cost');
+          $debit->execute([':cost'=>$cost, ':uid'=>(int)$user['id']]);
+          if ($debit->rowCount() !== 1) throw new Exception('Gold debit failed');
+          $insert = $pdo->prepare('INSERT INTO clans (name, r) VALUES (:name, :race) RETURNING id');
+          $insert->execute([':name'=>$name, ':race'=>(int)$user['r']]);
+          $clan_id = (int)$insert->fetchColumn();
+          $now = time();
+          $member = $pdo->prepare('INSERT INTO clan_memb (clan, user, rank, time, last_update) VALUES (:clan, :user, 4, :joined, :next_update)');
+          $member->execute([':clan'=>$clan_id, ':user'=>(int)$user['id'], ':joined'=>$now, ':next_update'=>$now + 86400]);
+          $pdo->commit();
+          header('Location: /clan/'); exit;
+        }
+      }
+    } catch (Throwable $e) {
+      if (isset($pdo) && $pdo instanceof PDO && $pdo->inTransaction()) $pdo->rollBack();
+      error_log('CLAN_CREATE_ERROR: '.$e->getMessage());
+      $create_error = 'Не удалось создать клан. Золото не списано.';
+    }
   }
-  
-  }
+}
 
 ?>
 
 <div class='block_zero' align='center'>
   <form action='' method='post'>
   Название клана:<br/>
-  <input name='name' class='text'><br/>
+  <input name='name' class='text medium-text' maxlength='20' minlength='5' pattern='[А-Яа-яЁёA-Za-z ]{5,20}' required><br/>
   <span class='btn'><span class='end'><input class='label' type='submit' value='Создать'>Создать</span></span><br/>
   <font color='#999'>Цена: <img src='/images/icon/gold.png' alt='*'/> <?=$cost?> золота</font>
   </form>
