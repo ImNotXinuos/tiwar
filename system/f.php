@@ -22,10 +22,10 @@ if($user)
 <div style='height:8px;'></div>
 <div class='block center' style='padding:9px 4px;white-space:nowrap;margin-bottom:4px;'>
   <img src='/images/icon/silver.png?v=2' width='16' height='16' alt='Серебро' style='vertical-align:middle;display:inline-block;'/>
-  <b><?=n_f((int)$user['s'])?></b> <span class='grey'>серебра</span>
+  <b><?=number_format((int)$user['s'], 0, ',', ' ')?></b> <span class='grey'>серебра</span>
   &nbsp;|&nbsp;
   <img src='/images/icon/gold.png?v=2' width='16' height='16' alt='Золото' style='vertical-align:middle;display:inline-block;'/>
-  <b><?=n_f((int)$user['g'])?></b> <span class='yellow'>золота</span>
+  <b><?=number_format((int)$user['g'], 0, ',', ' ')?></b> <span class='yellow'>золота</span>
 </div>
 </div>
 <div class='line'></div>
