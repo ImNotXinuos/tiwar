@@ -434,6 +434,164 @@ try {
             }
         }
 
+        // Autonomous PvE campaign. Bots use the same campaign state,
+        // boss scaling, nine-turn limit, five-minute timer and rewards as
+        // regular accounts. This never targets or damages human players.
+        if ($state === 'online' && in_array($bot['personality'], array('fighter', 'balanced', 'social', 'trader'), true)) {
+            try {
+                $campaignQuery = $pdo->prepare('SELECT * FROM campaign WHERE id_user = :user_id LIMIT 1');
+                $campaignQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                $campaign = $campaignQuery->fetch(PDO::FETCH_ASSOC);
+
+                if (!$campaign) {
+                    $createCampaign = $pdo->prepare('INSERT INTO campaign
+                      (id_user, status, kol, grass, grass_stat, stone, stone_stat, udar, boss, boss_stat, boss_hp, agi, def, time, "limit", user_hp)
+                      VALUES (:user_id, 0, 3, 0, 0, 0, 0, 9, 0, 1, 0, 0, 0, 0, 0, 0)');
+                    $createCampaign->execute(array(':user_id' => (int)$bot['user_id']));
+                    $campaignQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                    $campaign = $campaignQuery->fetch(PDO::FETCH_ASSOC);
+                }
+
+                if ($campaign) {
+                    $campaignStatus = (int)$campaign['status'];
+
+                    // The campaign refreshes its three daily expeditions after six hours.
+                    if ($campaignStatus === 4 && (int)$campaign['limit'] <= $now) {
+                        $refreshCampaign = $pdo->prepare('UPDATE campaign SET status = 0, udar = 9, kol = 3 WHERE id_user = :user_id');
+                        $refreshCampaign->execute(array(':user_id' => (int)$bot['user_id']));
+                        $campaignStatus = 0;
+                        $campaign['kol'] = 3;
+                    }
+
+                    // A completed result is collected automatically, then the character returns to the map.
+                    if ($campaignStatus === 3) {
+                        $resetResult = $pdo->prepare('UPDATE campaign SET status = 0, udar = 9 WHERE id_user = :user_id');
+                        $resetResult->execute(array(':user_id' => (int)$bot['user_id']));
+                        $campaignStatus = 0;
+                    }
+
+                    if ($campaignStatus === 4) {
+                        // Waiting for the normal six-hour campaign cooldown.
+                    } elseif ($campaignStatus === 0) {
+                        if ((int)$campaign['kol'] <= 0) {
+                            $cooldown = $pdo->prepare('UPDATE campaign SET status = 4, "limit" = :cooldown_until WHERE id_user = :user_id');
+                            $cooldown->execute(array(':cooldown_until' => $now + 21600, ':user_id' => (int)$bot['user_id']));
+                            $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_cooldown', ':details' => 'Походы закончились; ожидание восстановления шесть часов', ':created_at' => $now));
+                        } else {
+                            $bossId = mt_rand(1, 18);
+                            $bossHp = $bossId * 1000;
+                            $bossAgi = (int)round(($bossId * 1000 / 8) * 0.9);
+                            $bossDef = (int)round(($bossId * 1000 / 8) * 1.1);
+                            $startCampaign = $pdo->prepare('UPDATE campaign SET kol = kol - 1, status = 2,
+                              boss = :boss, boss_stat = 1, boss_hp = :boss_hp, agi = :agi, def = :def,
+                              user_hp = :user_hp, udar = 9, stone_stat = 0, grass_stat = 0, time = :time
+                              WHERE id_user = :user_id AND status = 0 AND kol > 0');
+                            $startCampaign->execute(array(
+                              ':boss' => $bossId, ':boss_hp' => $bossHp, ':agi' => $bossAgi,
+                              ':def' => $bossDef, ':user_hp' => max(1, (int)$bot['vit'] * 2),
+                              ':time' => $now + 300, ':user_id' => (int)$bot['user_id']
+                            ));
+                            if ($startCampaign->rowCount() > 0) {
+                                $campaignStatus = 2;
+                                $campaign = array_merge($campaign, array(
+                                  'boss' => $bossId, 'boss_hp' => $bossHp, 'agi' => $bossAgi, 'def' => $bossDef,
+                                  'user_hp' => max(1, (int)$bot['vit'] * 2), 'udar' => 9, 'time' => $now + 300
+                                ));
+                                $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_started', ':details' => 'Начат поход против монстра №'.$bossId, ':created_at' => $now));
+                                $nextAction = min($nextAction, $now + mt_rand(25, 45));
+                            }
+                        }
+                    }
+
+                    if ($campaignStatus === 2) {
+                        $bossId = (int)$campaign['boss'];
+                        $bossHp = (int)$campaign['boss_hp'];
+                        $heroHp = (int)$campaign['user_hp'];
+                        $turnsLeft = (int)$campaign['udar'];
+
+                        // Match campaign.php: timeout or exhausted turns grants the experience reward.
+                        if (($now >= (int)$campaign['time'] && $heroHp > 0 && $bossHp > 0) || $heroHp <= 0 || $turnsLeft <= 0) {
+                            $experienceReward = $bossId * 10;
+                            $finishLoss = $pdo->prepare('UPDATE campaign SET status = 0, udar = 9, user_hp = 0 WHERE id_user = :user_id');
+                            $finishLoss->execute(array(':user_id' => (int)$bot['user_id']));
+                            $grantLossExp = $pdo->prepare('UPDATE users SET exp = exp + :exp WHERE id = :user_id');
+                            $grantLossExp->execute(array(':exp' => $experienceReward, ':user_id' => (int)$bot['user_id']));
+                            $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_loss', ':details' => 'Поход завершён; получено '.$experienceReward.' опыта', ':created_at' => $now));
+                            $campaignStatus = 0;
+                        } elseif ($bossHp <= 0) {
+                            $finishWin = $pdo->prepare('UPDATE campaign SET status = 0, udar = 9, boss_hp = 0, boss_stat = 4 WHERE id_user = :user_id');
+                            $finishWin->execute(array(':user_id' => (int)$bot['user_id']));
+                            $grantGold = $pdo->prepare('UPDATE users SET g = g + :gold WHERE id = :user_id');
+                            $grantGold->execute(array(':gold' => $bossId, ':user_id' => (int)$bot['user_id']));
+                            $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_win', ':details' => 'Победа в походе против монстра №'.$bossId.'; награда '.$bossId.' золота', ':created_at' => $now));
+                            $campaignStatus = 0;
+                        } else {
+                            // One player strike, then one boss counterattack, as in campaign.php.
+                            $minimumDamage = max(1, (int)round((int)$bot['str'] * 0.9));
+                            $heroDamage = mt_rand($minimumDamage, max($minimumDamage, (int)$bot['str']));
+                            $bossHp = max(0, $bossHp - $heroDamage);
+                            $turnsLeft--;
+
+                            if ($bossHp <= 0) {
+                                $finishWin = $pdo->prepare('UPDATE campaign SET status = 0, udar = 9, boss_hp = 0, boss_stat = 4 WHERE id_user = :user_id');
+                                $finishWin->execute(array(':user_id' => (int)$bot['user_id']));
+                                $grantGold = $pdo->prepare('UPDATE users SET g = g + :gold WHERE id = :user_id');
+                                $grantGold->execute(array(':gold' => $bossId, ':user_id' => (int)$bot['user_id']));
+                                $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_win', ':details' => 'Победа в походе против монстра №'.$bossId.'; награда '.$bossId.' золота', ':created_at' => $now));
+                            } elseif ($turnsLeft <= 0) {
+                                $experienceReward = $bossId * 10;
+                                $finishLoss = $pdo->prepare('UPDATE campaign SET status = 0, udar = 9, boss_hp = :boss_hp, user_hp = 0 WHERE id_user = :user_id');
+                                $finishLoss->execute(array(':boss_hp' => $bossHp, ':user_id' => (int)$bot['user_id']));
+                                $grantLossExp = $pdo->prepare('UPDATE users SET exp = exp + :exp WHERE id = :user_id');
+                                $grantLossExp->execute(array(':exp' => $experienceReward, ':user_id' => (int)$bot['user_id']));
+                                $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_loss', ':details' => 'Не хватило ходов; получено '.$experienceReward.' опыта', ':created_at' => $now));
+                            } else {
+                                $bossDamage = mt_rand(max(1, (int)$campaign['agi']), max(1, (int)$campaign['def']));
+                                $heroHp = max(0, $heroHp - $bossDamage);
+                                $updateCampaignFight = $pdo->prepare('UPDATE campaign SET boss_hp = :boss_hp, user_hp = :user_hp, udar = :turns, boss_stat = :boss_stat WHERE id_user = :user_id AND status = 2');
+                                $bossStat = $bossHp < $bossId * 330 ? 3 : ($bossHp < $bossId * 660 ? 2 : 1);
+                                $updateCampaignFight->execute(array(
+                                  ':boss_hp' => $bossHp, ':user_hp' => $heroHp, ':turns' => $turnsLeft,
+                                  ':boss_stat' => $bossStat, ':user_id' => (int)$bot['user_id']
+                                ));
+                                if ($heroHp <= 0) {
+                                    $experienceReward = $bossId * 10;
+                                    $finishLoss = $pdo->prepare('UPDATE campaign SET status = 0, udar = 9, user_hp = 0 WHERE id_user = :user_id');
+                                    $finishLoss->execute(array(':user_id' => (int)$bot['user_id']));
+                                    $grantLossExp = $pdo->prepare('UPDATE users SET exp = exp + :exp WHERE id = :user_id');
+                                    $grantLossExp->execute(array(':exp' => $experienceReward, ':user_id' => (int)$bot['user_id']));
+                                    $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_loss', ':details' => 'Монстр победил; получено '.$experienceReward.' опыта', ':created_at' => $now));
+                                } else {
+                                    $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'campaign_attack', ':details' => 'Удар по монстру №'.$bossId.': '.$heroDamage.'; ответный урон '.$bossDamage, ':created_at' => $now));
+                                    $nextAction = min($nextAction, $now + mt_rand(25, 45));
+                                }
+                            }
+                        }
+
+                        // Apply the same level thresholds used by the bot duel progression.
+                        $expThresholds = array(1 => 29, 2 => 55, 3 => 104, 4 => 195, 5 => 298, 6 => 388, 7 => 512, 8 => 881, 9 => 1282, 10 => 1632, 11 => 2287, 12 => 3045, 13 => 4756, 14 => 6390, 15 => 8927, 16 => 11960, 17 => 14515, 18 => 19023, 19 => 25966, 20 => 32553, 21 => 39951, 22 => 47205, 23 => 58995, 24 => 70894, 25 => 85995, 26 => 99192, 27 => 120172, 28 => 146240, 29 => 180991, 30 => 201027, 31 => 240016, 32 => 273061, 33 => 299979, 34 => 350000, 35 => 500000, 36 => 600000, 37 => 725000, 38 => 850000, 39 => 975000, 40 => 1100000, 41 => 1225000, 42 => 1350000, 43 => 1475000, 44 => 1600000, 45 => 1725000, 46 => 1850000, 47 => 1975000, 48 => 2100000, 49 => 2225000, 50 => 2500000, 51 => 2700000, 52 => 2900000, 53 => 3100000, 54 => 3300000, 55 => 3500000, 56 => 3700000, 57 => 3900000, 58 => 4100000, 59 => 4500000);
+                        $levelQuery = $pdo->prepare('SELECT level, exp, vit, mana FROM users WHERE id = :user_id');
+                        $levelQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                        $levelData = $levelQuery->fetch(PDO::FETCH_ASSOC);
+                        if ($levelData) {
+                            $currentLevel = (int)$levelData['level'];
+                            $neededExp = $expThresholds[$currentLevel] ?? 0;
+                            if ($currentLevel < 60 && $neededExp > 0 && (int)$levelData['exp'] >= $neededExp) {
+                                $goldReward = 10 + ($currentLevel * 5) - 5;
+                                $levelUp = $pdo->prepare('UPDATE users SET level = level + 1, exp = 0, hp = vit * 2, mp = mana, g = g + :gold WHERE id = :user_id AND level = :level');
+                                $levelUp->execute(array(':gold' => $goldReward, ':user_id' => (int)$bot['user_id'], ':level' => $currentLevel));
+                                if ($levelUp->rowCount() > 0) {
+                                    $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'level_up', ':details' => 'Получен уровень '.($currentLevel + 1).'; награда '.$goldReward.' золота', ':created_at' => $now));
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable $campaignError) {
+                error_log('GAME_BOT_CAMPAIGN: '.$campaignError->getMessage());
+            }
+        }
+
         $updateBot->execute(array(
           ':next_action' => $nextAction, ':last_action_at' => $now,
           ':last_action' => $state, ':id' => (int)$bot['bot_id']
