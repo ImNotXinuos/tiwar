@@ -723,7 +723,7 @@ $id = _string(_num($_GET['id']));
 
 if($id) {
 
-  $inv = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `id` = "'.$id.'" AND `equip` = "0" AND `smith` < 20');
+  $inv = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `id` = "'.$id.'" AND `smith` < 20');
   $inv = mysql_fetch_array($inv);
  
   if(!$inv) {
@@ -919,6 +919,15 @@ mysql_query('UPDATE `inv` SET `smith` = `smith` + 1,
                                `_agi` = "'.($inv['_agi'] + $smith).'",
                                `_def` = "'.($inv['_def'] + $smith).'" WHERE `id` = "'.$inv['id'].'"');
 
+if((int)$inv['equip'] === 1) {
+  mysql_query('UPDATE `users` SET
+    `str` = `str` + '.(int)$smith.',
+    `vit` = `vit` + '.(int)$smith.',
+    `agi` = `agi` + '.(int)$smith.',
+    `def` = `def` + '.(int)$smith.'
+    WHERE `id` = "'.(int)$user['id'].'"');
+}
+
 ?>
 
   <font color='#90c090'><b>Удача!</b></font>
@@ -1017,7 +1026,7 @@ else
 
 <?
 
-    $q = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `smith` < 20');
+    $q = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `smith` < 20');
 $items = mysql_result($q,0);
 
   if($items > 0) {
@@ -1028,7 +1037,7 @@ $items = mysql_result($q,0);
 
 <?
   
-$q = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `equip` = "0" AND `smith` < 20');
+$q = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `smith` < 20');
 
   while($row = mysql_fetch_array($q)) {
 
