@@ -746,7 +746,7 @@ include './system/f.php';
     Сервер самостоятельно поддерживает пул из 12 игровых персонажей. Три из них получают ускоренное развитие до 60 уровня и полного мастерства. Новые персонажи создаются фоновым обработчиком без ручного добавления.
     <br/><br/>
     Всего персонажей: <?=mysql_result(mysql_query('SELECT COUNT(*) FROM game_bots'),0)?> / 12<br/>
-    Ускоренное развитие: <?=mysql_result(mysql_query("SELECT COUNT(*) FROM game_bots WHERE growth_mode = 'fast'"),0)?> активных<br/>
+    Ускоренное развитие: <?=mysql_result(mysql_query("SELECT COUNT(*) FROM game_bots WHERE growth_mode = 'fast' AND active = TRUE"),0)?> активных<br/>
     Уже достигли максимума: <?=mysql_result(mysql_query("SELECT COUNT(*) FROM game_bots WHERE growth_mode = 'complete'"),0)?>
   </div>
   <div class='mini-line'></div>
