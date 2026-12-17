@@ -11,6 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # The previous sed replacement escaped the variable and wrote the literal
 # "$APACHE_DOCUMENT_ROOT" into Apache config, causing every request to return 403.
 COPY . /var/www/html/
-RUN chown -R www-data:www-data /var/www/html
+RUN echo "short_open_tag=On" > /usr/local/etc/php/conf.d/zz-legacy-game.ini \
+    && chown -R www-data:www-data /var/www/html
 
 EXPOSE 80
