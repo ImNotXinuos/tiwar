@@ -53,7 +53,7 @@ $id = _string(_num($_GET['id']));
 
 if($id) {
 
-  $inv = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.$user['id'].'" AND `id` = "'.$id.'" AND `equip` = "0" AND `rune` = "0"');
+  $inv = mysql_query('SELECT * FROM `inv` WHERE `user` = "'.(int)$user['id'].'" AND `id` = "'.(int)$id.'"');
   $inv = mysql_fetch_array($inv);
  
   if(!$inv) {
@@ -64,8 +64,13 @@ if($id) {
 
   }
  
-  $item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$inv['item'].'"');    
+  $item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.(int)$inv['item'].'"');
   $item = mysql_fetch_array($item);
+
+  if(!$item) {
+    header('location: /smith/bonus/');
+    exit;
+  }
 
     switch($item['w']) {
     
@@ -370,7 +375,7 @@ if($id) {
  
   if(!$inv) {
 
-    header('location: /');
+    header('location: /smith/bonus/');
     
   exit;
 
@@ -530,11 +535,22 @@ $_bonus = 0;
       }
 
   mysql_query('UPDATE `users` SET `g` = "'.($user['g'] - $cost).'" WHERE `id` = "'.$user['id'].'"');
+
+   // Keep character stats synchronized when the upgraded item is equipped.
+   if((int)$inv['equip'] === 1) {
+     mysql_query('UPDATE `users` SET
+       `str` = `str` + '.$_bonus.',
+       `vit` = `vit` + '.$_bonus.',
+       `agi` = `agi` + '.$_bonus.',
+       `def` = `def` + '.$_bonus.'
+       WHERE `id` = "'.(int)$user['id'].'"');
+   }
+
 mysql_query('UPDATE `inv` SET `bonus` = `bonus` + 1,
                                `_str` = "'.($inv['_str'] + $_bonus).'",
                                `_vit` = "'.($inv['_vit'] + $_bonus).'",
                                `_agi` = "'.($inv['_agi'] + $_bonus).'",
-                               `_def` = "'.($inv['_def'] + $_bonus).'" WHERE `id` = "'.$inv['id'].'"');
+                               `_def` = "'.($inv['_def'] + $_bonus).'" WHERE `id` = "'.(int)$inv['id'].'" AND `user` = "'.(int)$user['id'].'"');
 
   header('location: /smith/bonus/'.$inv['id'].'/');
 
