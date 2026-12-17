@@ -204,7 +204,7 @@ if($sell) {
 
     mysql_query('DELETE FROM `inv` WHERE `id` = \''.$inv['id'].'\'');
 
-    header('location: /inv/'.($place == 0 ? 'bag':'chest').'/');
+    header('Location: /inv.php?place='.(int)$place);
 
   }
 
