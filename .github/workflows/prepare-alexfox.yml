@@ -1,4 +1,5 @@
 name: Prepare AlexFox archive for Render
+# PHP lint includes the pet and clan feature files.
 
 on:
   push:
