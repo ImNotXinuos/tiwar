@@ -66,11 +66,7 @@ if($_GET['potion'] == true) {
   {
 
 
-    $potion_bought = mysql_query('UPDATE `users` SET `g` = `g` - 15,
-                                      `hp` = \' .((int)$user['vit'] * 2).'\',
-                                      `mp` = \' .(int)$user['mana'].'\'
-                                  WHERE `id` = \' . $user['id'].'\'
-                                    AND `g` >= 15');
+    $potion_bought = mysql_query('UPDATE users SET g = g - 15, hp = '.((int)$user['vit'] * 2).', mp = '.(int)$user['mana'].' WHERE id = '.(int)$user['id'].' AND g >= 15');
     if(!$potion_bought || mysql_affected_rows() < 1) {
       header('location: /lab/wiz/');
       exit;
