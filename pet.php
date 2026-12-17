@@ -119,7 +119,9 @@ include './system/h.php';
 <?php if ($message !== '') { ?><div class='block_zero center'><?=pet_escape($message)?></div><?php } ?>
 <div class='mini-line'></div>
 <div class='block_zero center'>
-<?php if (!$owned) { ?>
+<?php if (!$canManage) { ?>
+  <span class='grey'>Питомец игрока</span>
+<?php } elseif (!$owned) { ?>
   <?php if ($petInfo['price'] !== null) { ?><form method='post'><button class='btn' type='submit' name='pet_action' value='buy'><span class='end'><span class='label'>Купить</span></span></button></form><br/><div class='grey'>Цена: <img src='/images/icon/gold.png' alt=''/> <?=n_f((int)$petInfo['price'])?> золота</div><?php } else { ?><div class='grey'>Цена покупки не указана в предоставленном HTML.</div><?php } ?>
 <?php } else { ?>
   <?php if (!empty($owned['is_main'])) { ?><span class='green'>Основной питомец</span><br/><?php } else { ?>
