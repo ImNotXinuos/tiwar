@@ -17,8 +17,13 @@ if (!$pdo) {
     exit;
 }
 
-$lock = $pdo->query("SELECT pg_try_advisory_lock(7281946201)")->fetchColumn();
-if (!$lock) {
+// Use a local process lock instead of a PostgreSQL session advisory lock.
+// Neon pooled connections can be reassigned between transactions, leaving a
+// session lock attached to a pooled backend and blocking every later worker run.
+$lockPath = sys_get_temp_dir().'/tiwar-game-bot-worker.lock';
+$lockHandle = @fopen($lockPath, 'c');
+if (!$lockHandle || !flock($lockHandle, LOCK_EX | LOCK_NB)) {
+    if (is_resource($lockHandle)) fclose($lockHandle);
     echo json_encode(array('ok' => true, 'skipped' => 'worker_locked'));
     exit;
 }
@@ -1500,5 +1505,8 @@ try {
     http_response_code(500);
     echo json_encode(array('ok' => false, 'error' => 'worker_failed'));
 } finally {
-    $pdo->query("SELECT pg_advisory_unlock(7281946201)");
+    if (isset($lockHandle) && is_resource($lockHandle)) {
+        flock($lockHandle, LOCK_UN);
+        fclose($lockHandle);
+    }
 }
