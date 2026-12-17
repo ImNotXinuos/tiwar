@@ -1,14 +1,12 @@
 <?php
-// The web service runs this lightweight scheduler beside Apache.
-// Render's free web service sleeps when idle; the scheduler resumes with the app.
+// Keep the game-bot scheduler alive beside Apache in the Render container.
 $interval = 15;
+error_log('GAME_BOT_DAEMON: started; interval='.$interval.'s');
 while (true) {
-    $command = escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/worker.php').' 2>&1';
+    $command = 'timeout 60 '.escapeshellarg(PHP_BINARY).' '.escapeshellarg(__DIR__.'/worker.php').' 2>&1';
     $output = array();
     $status = 0;
     exec($command, $output, $status);
-    if ($status !== 0) {
-        error_log('GAME_BOT_DAEMON: worker exit '.$status.' '.implode(' ', $output));
-    }
+    error_log('GAME_BOT_DAEMON: worker exit='.$status.' '.implode(' ', $output));
     sleep($interval);
 }
