@@ -29,7 +29,7 @@ $offline_count = 0;
 try {
     $now = time();
     $stmt = $pdo->prepare("SELECT b.id AS bot_id, b.user_id, b.personality, b.activity_level, b.last_action, b.last_action_at,
-        u.hp, u.mp, u.vit, u.mana, u.last_update,
+        u.login, u.hp, u.mp, u.vit, u.mana, u.last_update,
         u.g, u.s, u.str, u.agi, u.def,
         u._str, u._vit, u._agi, u._def, u.skill,
         u.w_1, u.w_2, u.w_3, u.w_4, u.w_5, u.w_6, u.w_7, u.w_8,
