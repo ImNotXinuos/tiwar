@@ -109,8 +109,12 @@ $errors = array();
                                                                "'.$text.'",
                                                               "'.time().'")');
       
-      header('Location: /chat/'.($_GET['clan'] == true ? 'clan/':''));
-      exit;
+      if($chat_saved) {
+        header('Location: /chat/'.($_GET['clan'] == true ? 'clan/':''));
+        exit;
+      } else {
+        echo '<div class="block" align="center">Не удалось отправить сообщение. Попробуйте ещё раз.</div>';
+      }
     }
   
   }
