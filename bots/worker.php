@@ -910,7 +910,7 @@ try {
                         } else {
                             $targetQuery = $pdo->prepare("SELECT cm.id AS member_id, cm.\"user\" AS user_id, u.login, u.r, u.hp, u.str, u.agi, u.def
                               FROM coliseum_member cm JOIN users u ON u.id = cm.\"user\"
-                              WHERE cm.battle = :battle_id AND cm."dead" = '0' AND cm.\"exit\" = '0' AND cm.id <> :member_id
+                              WHERE cm.battle = :battle_id AND cm.\"dead\" = '0' AND cm.\"exit\" = '0' AND cm.id <> :member_id
                               ORDER BY RANDOM() LIMIT 1");
                             $targetQuery->execute(array(':battle_id' => $battleId, ':member_id' => (int)$colMember['id']));
                             $target = $targetQuery->fetch(PDO::FETCH_ASSOC);
