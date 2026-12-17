@@ -61,10 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && $canManage) {
             $pdo->commit();
             header('Location: /pet/'.(int)$user['id'].'/'.$type.'/'); exit;
         } elseif ($action === 'train') {
-            $level = (int)$owned['level'];
+            $level = min(80, max(1, (int)$owned['level']));
             $cost = pet_training_cost($level);
             if ($cost === null) {
-                $message = 'Стоимость следующей тренировки пока не определена.';
+                $message = 'Питомец достиг максимального 80 уровня.';
                 $pdo->rollBack();
             } else {
                 $wallet = $pdo->prepare('SELECT s FROM users WHERE id = :uid FOR UPDATE');
@@ -95,7 +95,7 @@ try {
     $stmt->execute([':uid'=>$displayOwnerId, ':type'=>$type]);
     $owned = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
 } catch (Throwable $e) { $owned = null; }
-$level = $owned ? max(1,(int)$owned['level']) : 1;
+$level = $owned ? min(80, max(1,(int)$owned['level'])) : 1;
 $chance = round($petInfo['base_chance'] + ($level - 1) * 0.1, 1);
 $bonus = 25 + max(0,$level - 1);
 $nextCost = $owned ? pet_training_cost($level) : null;
@@ -127,7 +127,9 @@ include './system/h.php';
   <?php if (!empty($owned['is_main'])) { ?><span class='green'>Основной питомец</span><br/><?php } else { ?>
   <form method='post'><button class='btn' type='submit' name='pet_action' value='main'><span class='end'><span class='label'>Выбрать основным</span></span></button></form>
   <?php } ?>
-  <?php if ($nextCost !== null) { ?>
+  <?php if ($level >= 80) { ?>
+  <span class='green'>Максимальный уровень питомца — 80</span>
+  <?php } elseif ($nextCost !== null) { ?>
   <form method='post'><button class='btn' type='submit' name='pet_action' value='train'><span class='end'><span class='label'>Тренировать за <?=n_f($nextCost)?> серебра</span></span></button></form>
   <?php } else { ?>
   <span class='grey'>Стоимость следующей тренировки ещё не установлена.</span>
