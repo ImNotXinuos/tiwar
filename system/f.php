@@ -14,26 +14,24 @@ if ($footer_user)
 {
 ?>
 <div class='line'></div>
-<div class='main'>
-  <div class='foot' style='padding:5px 5px 0;margin:0;'>
+<div class='player menuList'>
+  <li class='original' style='padding:5px 5px 3px;border:0;'>
     <span style='float:right;'><?=((int)$footer_user['save'] === 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span>
     <img src='/images/icon/race/<?=$footer_user['r'].($footer_user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
     <b><?=$footer_user['login']?></b>
-  </div>
-  <div class='menuList'>
-    <li><a href='/user/' style='padding-top:0;'><img src='/images/icon/user.png' alt='*'/> Мой герой</a></li>
-    <?php if (!empty($clan)) { ?><li><a href='/clan/'><img src='/images/icon/clan.png' alt='*'/> Мой клан</a></li><?php } ?>
-    <li><a href='/'><img src='/images/icon/arrow.png' alt='*'/> На главную</a></li>
-    <?php if ((int)$footer_user['access'] > 0) { ?><li><a href='/adm/'><img src='/images/icon/arrow.png' alt='*'/> Админ-панель</a></li><?php } ?>
-  </div>
-  <div style='height:8px;'></div>
-  <div class='block center' style='padding:9px 4px;white-space:normal;margin-bottom:4px;'>
-    <img src='/images/icon/silver.png' width='16' height='16' alt='Серебро' style='vertical-align:middle;'/>
-    <span style='font-size:14px;font-weight:400;'><?=number_format((int)$footer_user['s'],0,',',' ')?></span> <span class='grey'>серебра</span>
-    &nbsp;|&nbsp;
-    <img src='/images/icon/gold.png' width='16' height='16' alt='Золото' style='vertical-align:middle;'/>
-    <span style='font-size:14px;font-weight:400;'><?=number_format((int)$footer_user['g'],0,',',' ')?></span> <span class='yellow'>золота</span>
-  </div>
+  </li>
+  <li style='border:0;padding:3px 0 5px;white-space:normal;'>
+    <a class='inline' href='/user/'><img src='/images/icon/user.png' alt='*'/>Мой герой</a>
+    <?php if (!empty($clan)) { ?><a class='inline' href='/clan/'><img src='/images/icon/clan.png' alt='*'/>Мой клан</a><?php } ?>
+    <a class='inline' href='/'><img src='/images/icon/arrow.png' alt='*'/>На главную</a>
+    <?php if ((int)$footer_user['access'] > 0) { ?><a class='inline' href='/adm/'><img src='/images/icon/arrow.png' alt='*'/>Админ-панель</a><?php } ?>
+  </li>
+</div>
+<div class='center' style='padding:5px 0;'>
+  <img src='/images/icon/level.png' alt='lvl'/> <?=((int)$footer_user['level'])?>
+  | <img src='/images/icon/gold.png' alt='g'/> <?=number_format((int)$footer_user['g'],0,',',' ')?>
+  | <img src='/images/icon/silver.png' alt='s'/> <?=number_format((int)$footer_user['s'],0,',',' ')?>
+</div>
 </div>
 <div class='line'></div>
 <br/>
