@@ -7,11 +7,11 @@ require_once __DIR__.'/system/pets.php';
 $title = 'Боевые питомцы';
 pet_ensure_schema();
 $message = '';
-$cost = 500;
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['buy_pet'])) {
     $type = (int)($_POST['pet_type'] ?? 0);
     $catalog = pet_catalog();
-    if (!isset($catalog[$type])) {
+    if (!isset($catalog[$type]) || $catalog[$type]['price'] === null) {
         $message = 'Неизвестный питомец.';
     } else {
         $pdo = _legacy_pg_connect();
@@ -26,12 +26,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['buy_pet'])) {
                 $wallet = $pdo->prepare('SELECT g FROM users WHERE id = :uid FOR UPDATE');
                 $wallet->execute([':uid'=>(int)$user['id']]);
                 $balance = (int)$wallet->fetchColumn();
-                if ($balance < $cost) {
+                if ($balance < (int)$catalog[$type]['price']) {
                     $message = 'Недостаточно золота для покупки питомца.';
                     $pdo->rollBack();
                 } else {
                     $debit = $pdo->prepare('UPDATE users SET g = g - :cost WHERE id = :uid AND g >= :cost');
-                    $debit->execute([':cost'=>$cost, ':uid'=>(int)$user['id']]);
+                    $debit->execute([':cost'=>(int)$catalog[$type]['price'], ':uid'=>(int)$user['id']]);
                     $mainCheck = $pdo->prepare('SELECT COUNT(*) FROM player_pets WHERE user_id = :uid AND is_main = TRUE');
                     $mainCheck->execute([':uid'=>(int)$user['id']]);
                     $isMain = ((int)$mainCheck->fetchColumn() === 0);
@@ -70,7 +70,7 @@ include './system/h.php';
     <?=!empty($row['is_main']) ? "<span class='green'>Основной питомец</span>" : "<a href='/pet/".$id."/'>Подробнее и выбрать основным</a>"?>
   <?php } else { ?>
     Уровень: 1<br/><span class='dgreen'>+25 к параметрам</span><br/>
-    <form method='post' action='/petshop/'><input type='hidden' name='pet_type' value='<?=$id?>'/><button type='submit' name='buy_pet' value='1'>Купить за <?=$cost?> золота</button></form>
+    <?php if ($pet['price'] !== null) { ?><form method='post' action='/petshop/'><input type='hidden' name='pet_type' value='<?=$id?>'/><button type='submit' name='buy_pet' value='1'>Купить за <?=n_f((int)$pet['price'])?> золота</button></form><?php } else { ?><a href='/pet/0/<?=$id?>/'>Посмотреть питомца</a><?php } ?>
   <?php } ?>
   <div style='clear:both;'></div>
 </div>
