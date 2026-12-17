@@ -2,6 +2,9 @@
 
     ob_start();
 
+  // Сохраняем ID вошедшего игрока до выполнения содержимого страницы.
+  $footer_user_id = !empty($user['id']) ? (int)$user['id'] : 0;
+
   list($msec,$sec)
              = explode(chr(32), microtime()); 
   $gtime     = $sec+$msec; 
