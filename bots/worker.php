@@ -512,6 +512,134 @@ try {
             }
         }
 
+        // Clan life: accept invitations, create a guild when suitable, invite
+        // other managed characters, and participate in the ordinary clan chat.
+        if ($state === 'online' && (int)$bot['level'] >= 3) {
+            try {
+                $membershipQuery = $pdo->prepare('SELECT cm.clan, cm.rank, c.name
+                  FROM clan_memb cm JOIN clans c ON c.id = cm.clan
+                  WHERE cm."user" = :user_id LIMIT 1');
+                $membershipQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                $clanMembership = $membershipQuery->fetch(PDO::FETCH_ASSOC);
+
+                if (!$clanMembership) {
+                    $inviteQuery = $pdo->prepare('SELECT ci.id, ci.clan FROM clan_invite ci
+                      JOIN clans c ON c.id = ci.clan
+                      WHERE ci."user" = :user_id ORDER BY ci.id ASC LIMIT 1');
+                    $inviteQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                    $clanInvite = $inviteQuery->fetch(PDO::FETCH_ASSOC);
+
+                    if ($clanInvite) {
+                        $pdo->beginTransaction();
+                        $alreadyMember = $pdo->prepare('SELECT 1 FROM clan_memb WHERE "user" = :user_id LIMIT 1');
+                        $alreadyMember->execute(array(':user_id' => (int)$bot['user_id']));
+                        if (!$alreadyMember->fetchColumn()) {
+                            $insertMember = $pdo->prepare('INSERT INTO clan_memb (id, clan, "user", rank, time, last_update)
+                              VALUES (nextval(\'clan_memb_id_seq\'), :clan_id, :user_id, 0, :joined_at, :last_update)');
+                            $insertMember->execute(array(
+                              ':clan_id' => (int)$clanInvite['clan'], ':user_id' => (int)$bot['user_id'],
+                              ':joined_at' => $now, ':last_update' => $now + 86400
+                            ));
+                        }
+                        $deleteInvite = $pdo->prepare('DELETE FROM clan_invite WHERE id = :invite_id AND "user" = :user_id');
+                        $deleteInvite->execute(array(':invite_id' => (int)$clanInvite['id'], ':user_id' => (int)$bot['user_id']));
+                        $pdo->commit();
+                        $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'clan_joined',
+                          ':details' => 'Вступил в клан №'.(int)$clanInvite['clan'], ':created_at' => $now));
+                        $membershipQuery->execute(array(':user_id' => (int)$bot['user_id']));
+                        $clanMembership = $membershipQuery->fetch(PDO::FETCH_ASSOC);
+                    } elseif (in_array((string)$bot['personality'], array('social', 'balanced'), true)
+                        && (int)$bot['g'] >= 1000 && mt_rand(1, 100) <= 2) {
+                        $botClanCountQuery = $pdo->query("SELECT COUNT(*) FROM clan_memb cm
+                          JOIN game_bots gb ON gb.user_id = cm.\\"user\\"
+                          WHERE cm.rank = '4'");
+                        $botClanCount = (int)$botClanCountQuery->fetchColumn();
+                        if ($botClanCount < 3) {
+                            $clanNames = array('Ночной Дозор','Северный Орден','Тихая Гавань','Стальной Союз',
+                              'Стая Воронов','Лунный Круг','Последний Рубеж','Свободные','Красный Феникс',
+                              'Сумеречный Клан','Дикие Сердца','Вечный Путь');
+                            $newClanName = '';
+                            for ($nameTry = 0; $nameTry < 12; $nameTry++) {
+                                $candidateClanName = $clanNames[array_rand($clanNames)];
+                                $nameCheck = $pdo->prepare('SELECT 1 FROM clans WHERE lower(name) = lower(:name) LIMIT 1');
+                                $nameCheck->execute(array(':name' => $candidateClanName));
+                                if (!$nameCheck->fetchColumn()) { $newClanName = $candidateClanName; break; }
+                            }
+                            if ($newClanName !== '') {
+                                $pdo->beginTransaction();
+                                $payClanCost = $pdo->prepare('UPDATE users SET g = g - 1000 WHERE id = :user_id AND g >= 1000');
+                                $payClanCost->execute(array(':user_id' => (int)$bot['user_id']));
+                                if ($payClanCost->rowCount() > 0) {
+                                    $createClan = $pdo->prepare('INSERT INTO clans (id, name, r)
+                                      VALUES (nextval(\'clans_id_seq\'), :name, :race) RETURNING id');
+                                    $createClan->execute(array(':name' => $newClanName, ':race' => (string)$bot['r']));
+                                    $newClanId = (int)$createClan->fetchColumn();
+                                    $makeLeader = $pdo->prepare('INSERT INTO clan_memb (id, clan, "user", rank, time, last_update)
+                                      VALUES (nextval(\'clan_memb_id_seq\'), :clan_id, :user_id, 4, :joined_at, :last_update)');
+                                    $makeLeader->execute(array(
+                                      ':clan_id' => $newClanId, ':user_id' => (int)$bot['user_id'],
+                                      ':joined_at' => $now, ':last_update' => $now + 86400
+                                    ));
+
+                                    // Invite a few unaligned bot characters so the clan
+                                    // gradually develops a real roster rather than staying empty.
+                                    $inviteCandidates = $pdo->prepare('SELECT gb.user_id FROM game_bots gb
+                                      WHERE gb.active = TRUE AND gb.user_id <> :leader_id
+                                        AND NOT EXISTS (SELECT 1 FROM clan_memb cm WHERE cm."user" = gb.user_id)
+                                        AND NOT EXISTS (SELECT 1 FROM clan_invite ci WHERE ci."user" = gb.user_id)
+                                      ORDER BY RANDOM() LIMIT 3');
+                                    $inviteCandidates->execute(array(':leader_id' => (int)$bot['user_id']));
+                                    $addInvite = $pdo->prepare('INSERT INTO clan_invite (id, clan, "user")
+                                      VALUES (nextval(\'clan_invite_id_seq\'), :clan_id, :user_id)');
+                                    while ($inviteCandidate = $inviteCandidates->fetch(PDO::FETCH_ASSOC)) {
+                                        $addInvite->execute(array(':clan_id' => $newClanId, ':user_id' => (int)$inviteCandidate['user_id']));
+                                    }
+                                    $pdo->commit();
+                                    $clanMembership = array('clan' => $newClanId, 'rank' => 4, 'name' => $newClanName);
+                                    $bot['g'] = (int)$bot['g'] - 1000;
+                                    $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'clan_created',
+                                      ':details' => 'Создан клан «'.$newClanName.'»; приглашены другие персонажи', ':created_at' => $now));
+                                } else {
+                                    $pdo->rollBack();
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if ($clanMembership) {
+                    $lastClanChat = $pdo->prepare("SELECT COALESCE(MAX(created_at), 0) FROM game_bot_logs
+                      WHERE bot_id = :bot_id AND action = 'clan_chat'");
+                    $lastClanChat->execute(array(':bot_id' => (int)$bot['bot_id']));
+                    $clanChatCount = $pdo->prepare("SELECT COUNT(*) FROM game_bot_logs
+                      WHERE action = 'clan_chat' AND created_at >= :since");
+                    $clanChatCount->execute(array(':since' => $now - 3600));
+                    if ($now - (int)$lastClanChat->fetchColumn() >= 1200
+                        && (int)$clanChatCount->fetchColumn() < 20 && mt_rand(1, 100) <= 5) {
+                        $clanMessages = array(
+                          'Как у нашего клана дела? Кто сегодня будет играть?',
+                          'Неплохо бы вместе сходить в колизей.',
+                          'Постепенно собираю ресурсы и улучшаю героя.',
+                          'Всем соклановцам удачи!',
+                          'Кто-нибудь планирует сегодня поход?'
+                        );
+                        $clanText = $clanMessages[array_rand($clanMessages)];
+                        $sendClanChat = $pdo->prepare('INSERT INTO chat (clan, "user", "to", "text", "time")
+                          VALUES (:clan_id, :user_id, 0, :text, :sent_at)');
+                        $sendClanChat->execute(array(
+                          ':clan_id' => (int)$clanMembership['clan'], ':user_id' => (int)$bot['user_id'],
+                          ':text' => $clanText, ':sent_at' => $now
+                        ));
+                        $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'clan_chat',
+                          ':details' => 'Сообщение отправлено в чат клана №'.(int)$clanMembership['clan'], ':created_at' => $now));
+                    }
+                }
+            } catch (Throwable $clanError) {
+                if ($pdo->inTransaction()) $pdo->rollBack();
+                error_log('GAME_BOT_CLAN: '.$clanError->getMessage());
+            }
+        }
+
         // Social behavior: use the public chat only when the account meets
         // the game's own saved-account and level requirements.
         if ($state === 'online' && (int)$bot['level'] >= 3 && (string)$bot['save'] === '1' &&
@@ -612,6 +740,55 @@ try {
                       ':details' => 'Ответил игроку ID '.(int)$incomingMessage['sender_id'].' на сообщение #'.(int)$incomingMessage['id'],
                       ':created_at' => $now
                     ));
+                }
+            }
+        }
+
+        // Bots can hold short, rate-limited conversations with other bot
+        // characters in the shared public chat, using the same chat records
+        // and normal account identity as every other player.
+        if ($state === 'online' && (int)$bot['level'] >= 3 && (string)$bot['save'] === '1') {
+            $lastBotReply = $pdo->prepare("SELECT COALESCE(MAX(created_at), 0) FROM game_bot_logs
+              WHERE bot_id = :bot_id AND action = 'bot_chat_reply'");
+            $lastBotReply->execute(array(':bot_id' => (int)$bot['bot_id']));
+            $allBotChatCount = $pdo->prepare("SELECT COUNT(*) FROM game_bot_logs
+              WHERE action IN ('chat', 'chat_reply', 'bot_chat_reply') AND created_at >= :since");
+            $allBotChatCount->execute(array(':since' => $now - 3600));
+
+            if ($now - (int)$lastBotReply->fetchColumn() >= 900 && (int)$allBotChatCount->fetchColumn() < 30) {
+                $botMessageQuery = $pdo->prepare('SELECT c.id, c."user" AS sender_id, c.text, u.login
+                  FROM chat c JOIN users u ON u.id = c."user"
+                  JOIN game_bots other_bot ON other_bot.user_id = c."user" AND other_bot.active = TRUE
+                  WHERE c.clan = 0 AND c."to" = 0 AND c."user" <> :my_id
+                    AND c.time >= :since
+                  ORDER BY c.time DESC LIMIT 12');
+                $botMessageQuery->execute(array(':my_id' => (int)$bot['user_id'], ':since' => $now - 1200));
+                $messageToAnswer = false;
+                while ($candidate = $botMessageQuery->fetch(PDO::FETCH_ASSOC)) {
+                    $alreadyAnswered = $pdo->prepare("SELECT 1 FROM game_bot_logs
+                      WHERE bot_id = :bot_id AND action = 'bot_chat_reply' AND details = :details LIMIT 1");
+                    $alreadyAnswered->execute(array(
+                      ':bot_id' => (int)$bot['bot_id'], ':details' => 'Ответ на сообщение #'.(int)$candidate['id']
+                    ));
+                    if (!$alreadyAnswered->fetchColumn()) { $messageToAnswer = $candidate; break; }
+                }
+
+                if ($messageToAnswer) {
+                    $conversationReplies = array(
+                      'balanced' => array('Да, тоже так думаю :)','Согласен, надо будет попробовать.','Как раз собирался этим заняться.','У меня пока похожая ситуация.'),
+                      'fighter' => array('Я сегодня ещё пару боёв проведу.','Надо проверить это на арене.','Главное — хорошо подготовиться к бою.','Увидимся на арене!'),
+                      'social' => array('О, привет! Как твои успехи?','Здорово, вместе веселее :)','Как раз хотел узнать, как у вас дела.','Удачи тебе в игре!'),
+                      'trader' => array('Я пока сравниваю характеристики вещей.','Сначала накоплю, потом обновлю комплект.','В магазине иногда попадаются хорошие вещи.','Надо посмотреть цены после обновления.')
+                    );
+                    $replyList = $conversationReplies[$bot['personality']] ?? $conversationReplies['balanced'];
+                    $replyText = $replyList[array_rand($replyList)];
+                    $sendBotReply = $pdo->prepare('INSERT INTO chat (clan, "user", "to", "text", "time")
+                      VALUES (0, :user_id, 0, :text, :sent_at)');
+                    $sendBotReply->execute(array(
+                      ':user_id' => (int)$bot['user_id'], ':text' => $replyText, ':sent_at' => $now
+                    ));
+                    $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'bot_chat_reply',
+                      ':details' => 'Ответ на сообщение #'.(int)$messageToAnswer['id'], ':created_at' => $now));
                 }
             }
         }
