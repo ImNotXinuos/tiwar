@@ -1,139 +1,218 @@
 <?php
-
 session_start();
 error_reporting(E_ALL & ~E_NOTICE & ~E_WARNING);
 ini_set('display_errors', '0');
 
 /*
- * Compatibility layer for this legacy game.
- * The original mysql_* extension was removed from PHP 7.
- * These wrappers preserve the old API while using mysqli.
+ * Legacy mysql_* compatibility layer backed by Neon PostgreSQL.
+ * Configure DATABASE_URL in the hosting environment.
  */
-$GLOBALS['_legacy_mysql_link'] = null;
-$GLOBALS['_legacy_mysql_error'] = '';
+if (!defined('MYSQL_ASSOC')) define('MYSQL_ASSOC', 1);
+if (!defined('MYSQL_NUM')) define('MYSQL_NUM', 2);
+if (!defined('MYSQL_BOTH')) define('MYSQL_BOTH', 3);
 
-if (!function_exists('mysql_connect')) {
-    function mysql_connect($server = null, $username = null, $password = null, $new_link = false, $client_flags = 0) {
-        $host = getenv('DB_HOST') ?: ($server ?: 'localhost');
-        $user = getenv('DB_USERNAME');
-        $pass = getenv('DB_PASSWORD');
+$GLOBALS['_legacy_pg_link'] = null;
+$GLOBALS['_legacy_pg_error'] = '';
+$GLOBALS['_legacy_pg_last_result'] = null;
 
-        if ($user === false || $user === '') $user = $username ?? '';
-        if ($pass === false) $pass = $password ?? '';
-
-        mysqli_report(MYSQLI_REPORT_OFF);
-        $link = @mysqli_connect($host, $user, $pass);
-        if (!$link) {
-            $GLOBALS['_legacy_mysql_error'] = mysqli_connect_error();
+if (!function_exists('_legacy_pg_connect')) {
+    function _legacy_pg_connect() {
+        if ($GLOBALS['_legacy_pg_link'] instanceof PDO) return $GLOBALS['_legacy_pg_link'];
+        $url = getenv('DATABASE_URL');
+        if (!$url) {
+            $GLOBALS['_legacy_pg_error'] = 'DATABASE_URL is not configured';
             return false;
         }
-        $GLOBALS['_legacy_mysql_link'] = $link;
-        return $link;
+        $parts = parse_url($url);
+        if (!$parts || empty($parts['host']) || empty($parts['path'])) {
+            $GLOBALS['_legacy_pg_error'] = 'DATABASE_URL is invalid';
+            return false;
+        }
+        $dsn = 'pgsql:host=' . $parts['host'] .
+            ';port=' . ($parts['port'] ?? 5432) .
+            ';dbname=' . ltrim($parts['path'], '/') .
+            ';sslmode=require';
+        try {
+            $pdo = new PDO($dsn, rawurldecode($parts['user'] ?? ''), rawurldecode($parts['pass'] ?? ''), [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_BOTH,
+                PDO::ATTR_EMULATE_PREPARES => true,
+                PDO::ATTR_STRINGIFY_FETCHES => true
+            ]);
+            $pdo->exec("SET client_encoding TO 'UTF8'");
+            $GLOBALS['_legacy_pg_link'] = $pdo;
+            return $pdo;
+        } catch (Throwable $e) {
+            $GLOBALS['_legacy_pg_error'] = $e->getMessage();
+            return false;
+        }
+    }
+
+    function _legacy_pg_translate($sql) {
+        $out = '';
+        $len = strlen($sql);
+        for ($i = 0; $i < $len; $i++) {
+            $c = $sql[$i];
+            if ($c === '`') {
+                $ident = '';
+                $i++;
+                while ($i < $len && $sql[$i] !== '`') $ident .= $sql[$i++];
+                $out .= '"' . str_replace('"', '""', $ident) . '"';
+                continue;
+            }
+            if ($c === "'") {
+                $out .= "'";
+                for ($i++; $i < $len; $i++) {
+                    $v = $sql[$i];
+                    if ($v === "\\" && $i + 1 < $len) {
+                        $n = $sql[++$i];
+                        if ($n === "'") $out .= "''";
+                        elseif ($n === '"') $out .= '"';
+                        elseif ($n === "\\") $out .= "\\";
+                        elseif ($n === 'n') $out .= "\\n";
+                        elseif ($n === 'r') $out .= "\\r";
+                        elseif ($n === 't') $out .= "\\t";
+                        else $out .= $n;
+                        continue;
+                    }
+                    $out .= $v;
+                    if ($v === "'") {
+                        if (($sql[$i + 1] ?? '') === "'") { $out .= "'"; $i++; continue; }
+                        break;
+                    }
+                }
+                continue;
+            }
+            if ($c === '"') {
+                $value = '';
+                for ($i++; $i < $len; $i++) {
+                    $v = $sql[$i];
+                    if ($v === "\\" && $i + 1 < $len) {
+                        $n = $sql[++$i];
+                        if ($n === '"') $value .= '"';
+                        elseif ($n === "'") $value .= "'";
+                        elseif ($n === "\\") $value .= "\\";
+                        elseif ($n === 'n') $value .= "\\n";
+                        elseif ($n === 'r') $value .= "\\r";
+                        elseif ($n === 't') $value .= "\\t";
+                        else $value .= $n;
+                        continue;
+                    }
+                    if ($v === '"') break;
+                    $value .= $v;
+                }
+                $out .= "'" . str_replace("'", "''", $value) . "'";
+                continue;
+            }
+            $out .= $c;
+        }
+
+        $sql = $out;
+        $sql = preg_replace('/\bLIMIT\s+(\d+)\s*,\s*(\d+)/i', 'LIMIT $2 OFFSET $1', $sql);
+        $sql = preg_replace('/\bIFNULL\s*\(/i', 'COALESCE(', $sql);
+        $sql = preg_replace('/\bNOW\s*\(\s*\)/i', 'CURRENT_TIMESTAMP', $sql);
+        $sql = preg_replace('/\bRAND\s*\(\s*\)/i', 'RANDOM()', $sql);
+        $sql = preg_replace('/\bUNIX_TIMESTAMP\s*\(\s*\)/i', "EXTRACT(EPOCH FROM CURRENT_TIMESTAMP)::bigint", $sql);
+        $sql = preg_replace('/\bUNIX_TIMESTAMP\s*\(([^()]*)\)/i', 'EXTRACT(EPOCH FROM $1)::bigint', $sql);
+        $sql = preg_replace('/\bFROM_UNIXTIME\s*\(([^()]*)\)/i', 'TO_TIMESTAMP($1)', $sql);
+        $sql = preg_replace('/\bSQL_CALC_FOUND_ROWS\s+/i', '', $sql);
+        return $sql;
+    }
+
+    function mysql_connect($server = null, $username = null, $password = null, $new_link = false, $client_flags = 0) {
+        return _legacy_pg_connect();
     }
 
     function mysql_select_db($database_name, $link_identifier = null) {
-        $link = $link_identifier ?: ($GLOBALS['_legacy_mysql_link'] ?? null);
-        $database = getenv('DB_DATABASE') ?: $database_name;
-        if (!$link || !$database || !@mysqli_select_db($link, $database)) {
-            $GLOBALS['_legacy_mysql_error'] = $link ? mysqli_error($link) : 'Database connection is not configured';
-            return false;
-        }
-        return true;
+        return _legacy_pg_connect() !== false;
     }
 
     function mysql_query($query, $link_identifier = null) {
-        $link = $link_identifier ?: ($GLOBALS['_legacy_mysql_link'] ?? null);
-        if (!$link) {
-            $GLOBALS['_legacy_mysql_error'] = 'Database connection is not configured. Set DB_HOST, DB_DATABASE, DB_USERNAME and DB_PASSWORD in Render.';
+        $pdo = _legacy_pg_connect();
+        if (!$pdo) return false;
+        try {
+            $translated = _legacy_pg_translate($query);
+            $stmt = $pdo->query($translated);
+            $GLOBALS['_legacy_pg_last_result'] = $stmt;
+            $GLOBALS['_legacy_pg_error'] = '';
+            return $stmt;
+        } catch (Throwable $e) {
+            $GLOBALS['_legacy_pg_error'] = $e->getMessage();
             return false;
         }
-        $result = @mysqli_query($link, $query);
-        if ($result === false) $GLOBALS['_legacy_mysql_error'] = mysqli_error($link);
-        return $result;
     }
 
-    function mysql_fetch_array($result, $result_type = MYSQLI_BOTH) {
-        if (!$result instanceof mysqli_result) return false;
-        return mysqli_fetch_array($result, $result_type);
+    function mysql_fetch_array($result, $result_type = MYSQL_BOTH) {
+        if (!$result instanceof PDOStatement) return false;
+        $mode = $result_type === MYSQL_ASSOC ? PDO::FETCH_ASSOC : ($result_type === MYSQL_NUM ? PDO::FETCH_NUM : PDO::FETCH_BOTH);
+        $row = $result->fetch($mode);
+        return $row === false ? false : $row;
     }
 
     function mysql_fetch_assoc($result) {
-        if (!$result instanceof mysqli_result) return false;
-        return mysqli_fetch_assoc($result);
+        return $result instanceof PDOStatement ? (($row = $result->fetch(PDO::FETCH_ASSOC)) === false ? false : $row) : false;
     }
 
     function mysql_fetch_row($result) {
-        if (!$result instanceof mysqli_result) return false;
-        return mysqli_fetch_row($result);
+        return $result instanceof PDOStatement ? (($row = $result->fetch(PDO::FETCH_NUM)) === false ? false : $row) : false;
     }
 
     function mysql_num_rows($result) {
-        return $result instanceof mysqli_result ? mysqli_num_rows($result) : false;
+        if (!$result instanceof PDOStatement) return false;
+        try { return $result->rowCount(); } catch (Throwable $e) { return 0; }
     }
 
     function mysql_result($result, $row, $field = 0) {
-        if (!$result instanceof mysqli_result || !mysqli_data_seek($result, (int)$row)) return false;
-        $data = mysqli_fetch_array($result, MYSQLI_BOTH);
-        if ($data === false) return false;
-        return $data[$field] ?? false;
+        if (!$result instanceof PDOStatement) return false;
+        $rows = $result->fetchAll(PDO::FETCH_BOTH);
+        if (!isset($rows[(int)$row])) return false;
+        return $rows[(int)$row][$field] ?? false;
     }
 
     function mysql_insert_id($link_identifier = null) {
-        $link = $link_identifier ?: ($GLOBALS['_legacy_mysql_link'] ?? null);
-        return $link ? mysqli_insert_id($link) : false;
+        $pdo = _legacy_pg_connect();
+        if (!$pdo) return false;
+        try { return $pdo->query('SELECT LASTVAL()')->fetchColumn(); }
+        catch (Throwable $e) { return false; }
     }
 
     function mysql_affected_rows($link_identifier = null) {
-        $link = $link_identifier ?: ($GLOBALS['_legacy_mysql_link'] ?? null);
-        return $link ? mysqli_affected_rows($link) : false;
+        $r = $GLOBALS['_legacy_pg_last_result'] ?? null;
+        return $r instanceof PDOStatement ? $r->rowCount() : false;
     }
 
     function mysql_escape_string($unescaped_string) {
-        $link = $GLOBALS['_legacy_mysql_link'] ?? null;
-        return $link ? mysqli_real_escape_string($link, $unescaped_string) : addslashes($unescaped_string);
+        $pdo = _legacy_pg_connect();
+        if (!$pdo) return str_replace("'", "''", $unescaped_string);
+        $quoted = $pdo->quote((string)$unescaped_string);
+        return substr($quoted, 1, -1);
     }
 
     function mysql_real_escape_string($unescaped_string, $link_identifier = null) {
-        $link = $link_identifier ?: ($GLOBALS['_legacy_mysql_link'] ?? null);
-        return $link ? mysqli_real_escape_string($link, $unescaped_string) : addslashes($unescaped_string);
+        return mysql_escape_string($unescaped_string);
     }
 
     function mysql_error($link_identifier = null) {
-        $link = $link_identifier ?: ($GLOBALS['_legacy_mysql_link'] ?? null);
-        return $link ? mysqli_error($link) : ($GLOBALS['_legacy_mysql_error'] ?? '');
+        return $GLOBALS['_legacy_pg_error'] ?? '';
     }
 
     function mysql_close($link_identifier = null) {
-        $link = $link_identifier ?: ($GLOBALS['_legacy_mysql_link'] ?? null);
-        if (!$link) return false;
-        $closed = mysqli_close($link);
-        if ($link === ($GLOBALS['_legacy_mysql_link'] ?? null)) $GLOBALS['_legacy_mysql_link'] = null;
-        return $closed;
+        $GLOBALS['_legacy_pg_link'] = null;
+        return true;
     }
 
     function mysql_data_seek($result, $row_number) {
-        return $result instanceof mysqli_result ? mysqli_data_seek($result, (int)$row_number) : false;
+        return false;
     }
 
     function mysql_free_result($result) {
-        if (!$result instanceof mysqli_result) return false;
-        mysqli_free_result($result);
-        return true;
+        if ($result instanceof PDOStatement) { $result->closeCursor(); return true; }
+        return false;
     }
 }
 
-$dbHost = getenv('DB_HOST') ?: 'localhost';
-$dbUser = getenv('DB_USERNAME');
-$dbPass = getenv('DB_PASSWORD');
-$dbName = getenv('DB_DATABASE');
-
-if ($dbUser !== false && $dbUser !== '' && $dbName !== false && $dbName !== '') {
-    $dbLink = mysql_connect($dbHost, $dbUser, $dbPass === false ? '' : $dbPass);
-    if ($dbLink) {
-        mysql_select_db($dbName, $dbLink);
-        if ($GLOBALS['_legacy_mysql_link']) {
-            mysqli_set_charset($GLOBALS['_legacy_mysql_link'], 'utf8');
-        }
-    }
+$dbLink = mysql_connect();
+if (!$dbLink) {
+    error_log('Neon database connection failed: ' . mysql_error());
 }
 ?>
