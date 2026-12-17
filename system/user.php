@@ -285,6 +285,19 @@ setCookie('password', '');
 
 
 
+    // Apply the selected main pet's permanent parameter bonus without changing base user stats.
+    require_once __DIR__.'/pets.php';
+    $active_pet = pet_active((int)$user['id']);
+    if ($active_pet) {
+      $pet_parameter_bonus = (int)$active_pet['parameter_bonus'];
+      $user['str'] = (int)$user['str'] + $pet_parameter_bonus;
+      $user['vit'] = (int)$user['vit'] + $pet_parameter_bonus;
+      $user['agi'] = (int)$user['agi'] + $pet_parameter_bonus;
+      $user['def'] = (int)$user['def'] + $pet_parameter_bonus;
+    } else {
+      $active_pet = null;
+    }
+
     $ban = mysql_fetch_array(mysql_query('SELECT * FROM `ban` WHERE `user` = "'.$user['id'].'"'));
 if($ban) {
   if($ban['time'] <=time()) {
