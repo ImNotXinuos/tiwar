@@ -14,14 +14,12 @@ if ($footer_user)
 {
 ?>
 <div class='line'></div>
-<div class='foot'>
-  <span style='float:right;'><?=((int)$footer_user['save'] === 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span>
-  <img src='/images/icon/race/<?=$footer_user['r'].($footer_user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
-  <b><?=$footer_user['login']?></b>
-</div>
-<br/>
-<div class='line'></div>
 <div class='main'>
+  <div class='foot' style='margin-bottom:8px;'>
+    <span style='float:right;'><?=((int)$footer_user['save'] === 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span>
+    <img src='/images/icon/race/<?=$footer_user['r'].($footer_user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
+    <b><?=$footer_user['login']?></b>
+  </div>
   <div class='menuList'>
     <li><a href='/user/'><img src='/images/icon/user.png' alt='*'/> Мой герой</a></li>
     <?php if (!empty($clan)) { ?><li><a href='/clan/'><img src='/images/icon/clan.png' alt='*'/> Мой клан</a></li><?php } ?>
