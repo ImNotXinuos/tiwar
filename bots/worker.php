@@ -607,6 +607,19 @@ try {
                 }
 
                 if ($farm) {
+                    // Keep the character's quest board populated like quest.php.
+                    $ensureQuests = $pdo->prepare('INSERT INTO user_q ("user", q)
+                      SELECT :user_id, q.id FROM quest q
+                      WHERE NOT EXISTS (
+                        SELECT 1 FROM user_q uq WHERE uq."user" = :existing_user AND uq.q = q.id
+                      )');
+                    $ensureQuests->execute(array(
+                      ':user_id' => (int)$bot['user_id'],
+                      ':existing_user' => (int)$bot['user_id']
+                    ));
+                    $refreshQuests = $pdo->prepare('UPDATE user_q SET complete = 0 WHERE "user" = :user_id AND complete = 1 AND time <= :now');
+                    $refreshQuests->execute(array(':user_id' => (int)$bot['user_id'], ':now' => $now));
+
                     if ((int)$farm['h'] > 0 && (int)$farm['time'] > 0 && (int)$farm['time'] <= $now) {
                         $silverReward = (int)$farm['h'] * 1000;
                         $pdo->beginTransaction();
@@ -618,6 +631,46 @@ try {
                         if ($claimFarm->rowCount() > 0) {
                             $grantSilver = $pdo->prepare('UPDATE users SET s = s + :silver WHERE id = :user_id');
                             $grantSilver->execute(array(':silver' => $silverReward, ':user_id' => (int)$bot['user_id']));
+
+                            // The one-hour farm quest progresses only after the hour has actually elapsed.
+                            if ((int)$farm['h'] === 1) {
+                                $progressFarmQuest = $pdo->prepare('UPDATE user_q uq SET c = LEAST(uq.c + 1, q.c)
+                                  FROM quest q
+                                  WHERE uq.q = q.id AND uq."user" = :user_id AND uq.complete = 0
+                                    AND uq.c < q.c AND q.place = 4 AND q.type = 1');
+                                $progressFarmQuest->execute(array(':user_id' => (int)$bot['user_id']));
+
+                                $readyQuests = $pdo->prepare('SELECT uq.q, q._gold, q._plat, q._exp
+                                  FROM user_q uq JOIN quest q ON q.id = uq.q
+                                  WHERE uq."user" = :user_id AND uq.complete = 0 AND uq.c >= q.c');
+                                $readyQuests->execute(array(':user_id' => (int)$bot['user_id']));
+                                while ($readyQuest = $readyQuests->fetch(PDO::FETCH_ASSOC)) {
+                                    $completeQuest = $pdo->prepare('UPDATE user_q SET complete = 1, time = :refresh_at
+                                      WHERE "user" = :user_id AND q = :quest_id AND complete = 0');
+                                    $completeQuest->execute(array(
+                                      ':refresh_at' => $now + 36000, ':user_id' => (int)$bot['user_id'],
+                                      ':quest_id' => (int)$readyQuest['q']
+                                    ));
+                                    if ($completeQuest->rowCount() > 0) {
+                                        $questReward = $pdo->prepare('UPDATE users SET g = g + :gold, s = s + :silver, exp = exp + :exp WHERE id = :user_id');
+                                        $questReward->execute(array(
+                                          ':gold' => (int)$readyQuest['_gold'], ':silver' => (int)$readyQuest['_plat'],
+                                          ':exp' => (int)$readyQuest['_exp'], ':user_id' => (int)$bot['user_id']
+                                        ));
+                                        $advanceSageQuests = $pdo->prepare('UPDATE user_q uq SET c = LEAST(uq.c + 1, q.c)
+                                          FROM quest q
+                                          WHERE uq.q = q.id AND uq."user" = :user_id AND uq.complete = 0
+                                            AND uq.c < q.c AND q.place = 2 AND q.type = 0');
+                                        $advanceSageQuests->execute(array(':user_id' => (int)$bot['user_id']));
+                                        $log->execute(array(
+                                          ':bot_id' => (int)$bot['bot_id'], ':action' => 'quest_completed',
+                                          ':details' => 'Выполнено задание №'.(int)$readyQuest['q'].'; награда: '.$readyQuest['_gold'].' золота, '.$readyQuest['_plat'].' серебра, '.$readyQuest['_exp'].' опыта',
+                                          ':created_at' => $now
+                                        ));
+                                    }
+                                }
+                            }
+
                             $pdo->commit();
                             $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'farm_claimed', ':details' => 'Завершён поход на '.$farm['h'].' ч; получено '.$silverReward.' серебра', ':created_at' => $now));
                         } else {
