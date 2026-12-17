@@ -35,7 +35,7 @@ try {
     $fastPopulationTarget = 3;
     $populationCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots")->fetchColumn();
     if ($populationCount < $populationTarget) {
-        $fastCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots WHERE growth_mode = 'fast'")->fetchColumn();
+        $fastCount = (int)$pdo->query("SELECT COUNT(*) FROM game_bots WHERE growth_mode IN ('fast', 'complete')")->fetchColumn();
         $growthMode = $fastCount < $fastPopulationTarget ? 'fast' : 'normal';
         $nameParts = array('Астра','Ворон','Лис','Сакура','Рэй','Нова','Кай','Мира','Тень','Арчи','Луна','Феникс','Ронин','Север','Искра','Шторм','Кира','Орион','Тайга','Эхо');
         $newLogin = '';
