@@ -5,13 +5,17 @@
     
  include './system/functions.php';
         
-      include './system/user.php';    
+      include './system/user.php';
+
+// Inventory authentication diagnostics; never log passwords or cookie contents.
+error_log('INV_AUTH_DIAG: cookie_id='.(isset($_COOKIE['id']) ? 'present' : 'missing').
+    ' user_id='.(isset($user['id']) ? (int)$user['id'] : 0).
+    ' request_uri='.($_SERVER['REQUEST_URI'] ?? ''));
+
 if(!$user) {
-
-  header('location: /');
-    
-exit;
-
+    http_response_code(401);
+    echo '<div class="main"><div class="block" align="center">Сессия игрока не найдена. Вернитесь на главную и войдите в аккаунт.</div></div>';
+    exit;
 }
 
 $place = _string(_num($_GET['place']));
