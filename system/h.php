@@ -271,7 +271,8 @@
 
     }
         
-        $exp_progress = round(100/($exp/$user['exp']));
+        $exp_progress = ($exp > 0 && (int)$user['exp'] > 0) ? round(100 / ($exp / (int)$user['exp'])) : 0;
+    if ($exp_progress < 0) $exp_progress = 0;
 
     
     if($exp_progress > 100) {
