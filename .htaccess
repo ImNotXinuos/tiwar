@@ -10,7 +10,6 @@ RewriteRule ^inv/bag/?$ inv.php?place=0 [L,QSA,NC]
 RewriteRule ^inv/chest/?$ inv.php?place=1 [L,QSA,NC]
 RewriteRule ^inv/wear/([0-9]+)/?$ inv.php?wear=$1 [L,QSA,NC]
 RewriteRule ^inv/unwear/([0-9]+)/?$ inv.php?unwear=$1 [L,QSA,NC]
-RewriteRule ^inv/move/([0-9]+)/([0-9]+)/?$ inv.php?place=$1&move=$2 [L,QSA,NC]
 
 # Nested legacy routes with parameters.
 # Equipment page for a specific player.
