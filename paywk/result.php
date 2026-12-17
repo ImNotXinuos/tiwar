@@ -3,6 +3,7 @@ if (isset($_POST['WK_PAY_AMOUNT']) && isset($_POST['WK_PAY_TIME']) && isset($_PO
 {
 include '../system/common.php';
 include ('sett.php');
+if (wk_code === '') exit('PAYMENT_DISABLED');
 
 $common_string = wk_id.$_POST['WK_PAY_AMOUNT'].$_POST['WK_PAY_TIME'].wk_code;
 $hash = strtoupper(hash("sha256",$common_string));
