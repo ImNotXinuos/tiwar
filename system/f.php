@@ -1,7 +1,6 @@
 <?
 list($msec, $sec) = explode(chr(32), microtime());
 
-// Получаем актуальные данные игрока в самом конце страницы.
 $footer_user = false;
 if (!empty($footer_user_id)) {
     $footer_user = mysql_fetch_array(mysql_query('SELECT * FROM `users` WHERE `id` = "'.(int)$footer_user_id.'" LIMIT 1'));
@@ -24,11 +23,11 @@ if ($footer_user)
     <?php if (!empty($clan)) { ?><a class='inline' href='/clan/'><img src='/images/icon/clan.png' alt='*'/>Мой клан</a><br/><?php } ?>
     <a class='inline' href='/'><img src='/images/icon/arrow.png' alt='*'/>На главную</a>
   </li>
-</div>
-<div class='center' style='padding:5px 0;'>
-  <img src='/images/icon/level.png' alt='lvl'/> <?=((int)$footer_user['level'])?>
-  | <img src='/images/icon/gold.png' alt='g'/> <?=number_format((int)$footer_user['g'],0,',',' ')?>
-  | <img src='/images/icon/silver.png' alt='s'/> <?=number_format((int)$footer_user['s'],0,',',' ')?>
+  <div class='center' style='padding:5px 0;'>
+    <img src='/images/icon/level.png' alt='lvl'/> <?=((int)$footer_user['level'])?>
+    | <img src='/images/icon/gold.png' alt='g'/> <?=number_format((int)$footer_user['g'],0,',',' ')?>
+    | <img src='/images/icon/silver.png' alt='s'/> <?=number_format((int)$footer_user['s'],0,',',' ')?>
+  </div>
 </div>
 <div class='line'></div>
 <br/>
