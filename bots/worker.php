@@ -33,7 +33,7 @@ try {
         u.g, u.s, u.str, u.agi, u.def,
         u._str, u._vit, u._agi, u._def, u.skill,
         u.w_1, u.w_2, u.w_3, u.w_4, u.w_5, u.w_6, u.w_7, u.w_8,
-        u.level, u.save
+        u.level, u.save, u.exp, u.duel_rating
       FROM game_bots b
       JOIN users u ON u.id = b.user_id
       WHERE b.active = TRUE AND b.next_action_at <= :now
@@ -232,6 +232,97 @@ try {
 
         } catch (Throwable $equipmentSelectionError) {
             error_log('GAME_BOT_EQUIPMENT_SELECTION: '.$equipmentSelectionError->getMessage());
+        }
+
+        // Bots occasionally spar with another active online bot. The combat
+        // uses the same five-round base damage, critical and dodge calculations
+        // as the duel page; rewards and level thresholds mirror the game.
+        if ($state === 'online' && in_array($bot['personality'], array('fighter', 'balanced'), true) && mt_rand(1, 100) <= 3) {
+            $sparringOpponentQuery = $pdo->prepare("SELECT b.id AS bot_id, b.user_id, u.login, u.level, u.hp, u.str, u.agi, u.def, u.exp, u.duel_rating
+              FROM game_bots b JOIN users u ON u.id = b.user_id
+              WHERE b.active = TRUE AND b.user_id <> :user_id AND u.online > :online_since AND u.hp > 0
+              ORDER BY RANDOM() LIMIT 1");
+            $sparringOpponentQuery->execute(array(':user_id' => (int)$bot['user_id'], ':online_since' => $now - 300));
+            $sparringOpponent = $sparringOpponentQuery->fetch(PDO::FETCH_ASSOC);
+
+            if ($sparringOpponent) {
+                $sparringCooldown = $pdo->prepare("SELECT COALESCE(MAX(created_at), 0) FROM game_bot_logs WHERE action = 'sparring' AND bot_id IN (:bot_id, :opponent_bot_id)");
+                $sparringCooldown->execute(array(':bot_id' => (int)$bot['bot_id'], ':opponent_bot_id' => (int)$sparringOpponent['bot_id']));
+                $lastSparringAt = (int)$sparringCooldown->fetchColumn();
+                $sparringHourly = $pdo->prepare("SELECT COUNT(*) FROM game_bot_logs WHERE action = 'sparring' AND created_at >= :since");
+                $sparringHourly->execute(array(':since' => $now - 3600));
+
+                if ($now - $lastSparringAt >= 1800 && (int)$sparringHourly->fetchColumn() < 10) {
+                    $botDamage = 0;
+                    $opponentDamage = 0;
+                    for ($round = 1; $round < 6; $round++) {
+                        $hit = mt_rand(max(0, (int)floor((int)$bot['str'] / 6)), max(0, (int)floor((int)$bot['str'] / 4)));
+                        $hit -= mt_rand(max(0, (int)floor((int)$sparringOpponent['def'] / 12)), max(0, (int)floor((int)$sparringOpponent['def'] / 7)));
+                        if ($hit < 0) $hit = 0;
+                        $critical = (mt_rand(1, 2) * ((int)$bot['agi'] / 100)) - (mt_rand(1, 2) * ((int)$sparringOpponent['agi'] / 100));
+                        if (mt_rand(0, 100) <= $critical) $hit *= 2;
+                        $dodge = (mt_rand(1, 2) * ((int)$sparringOpponent['agi'] / 100)) - (mt_rand(1, 2) * ((int)$bot['agi'] / 100));
+                        if (mt_rand(0, 100) <= $dodge) $hit = 0;
+                        $botDamage += $hit;
+
+                        $counter = mt_rand(max(0, (int)floor((int)$sparringOpponent['str'] / 6)), max(0, (int)floor((int)$sparringOpponent['str'] / 4)));
+                        $counter -= mt_rand(max(0, (int)floor((int)$bot['def'] / 12)), max(0, (int)floor((int)$bot['def'] / 7)));
+                        if ($counter < 0) $counter = 0;
+                        $counterCritical = (mt_rand(1, 2) * ((int)$sparringOpponent['agi'] / 100)) - (mt_rand(1, 2) * ((int)$bot['agi'] / 100));
+                        if (mt_rand(0, 100) <= $counterCritical) $counter *= 2;
+                        $counterDodge = (mt_rand(1, 2) * ((int)$bot['agi'] / 100)) - (mt_rand(1, 2) * ((int)$sparringOpponent['agi'] / 100));
+                        if (mt_rand(0, 100) <= $counterDodge) $counter = 0;
+                        $opponentDamage += $counter;
+                    }
+
+                    $botWon = $botDamage > $opponentDamage;
+                    $botHpLoss = min($hp, (int)round($opponentDamage / ($botWon ? 4 : 2)));
+                    $opponentHpLoss = min((int)$sparringOpponent['hp'], (int)round($botDamage / ($botWon ? 2 : 4)));
+                    $botSilver = mt_rand(1, $botWon ? 50 : 25) * max(1, (int)$sparringOpponent['level']);
+                    $botExp = mt_rand(1, $botWon ? 20 : 10) * max(1, (int)$sparringOpponent['level']);
+                    $opponentSilver = mt_rand(1, $botWon ? 25 : 50) * max(1, (int)$bot['level']);
+                    $opponentExp = mt_rand(1, $botWon ? 10 : 20) * max(1, (int)$bot['level']);
+                    $botRating = $botWon ? mt_rand(1, max(1, (int)$sparringOpponent['level'])) : -min((int)$bot['duel_rating'], mt_rand(1, max(1, (int)$sparringOpponent['level'] * 2)));
+                    $opponentRating = $botWon ? -min((int)$sparringOpponent['duel_rating'], mt_rand(1, max(1, (int)$bot['level'] * 2))) : mt_rand(1, max(1, (int)$bot['level']));
+
+                    try {
+                        $pdo->beginTransaction();
+                        $updateSparringBot = $pdo->prepare("UPDATE users SET hp = GREATEST(0, hp - :hp_loss), exp = exp + :exp, s = s + :silver, duel_rating = GREATEST(0, duel_rating + :rating) WHERE id = :id");
+                        $updateSparringBot->execute(array(':hp_loss' => $botHpLoss, ':exp' => $botExp, ':silver' => $botSilver, ':rating' => $botRating, ':id' => (int)$bot['user_id']));
+                        $updateSparringOpponent = $pdo->prepare("UPDATE users SET hp = GREATEST(0, hp - :hp_loss), exp = exp + :exp, s = s + :silver, duel_rating = GREATEST(0, duel_rating + :rating) WHERE id = :id");
+                        $updateSparringOpponent->execute(array(':hp_loss' => $opponentHpLoss, ':exp' => $opponentExp, ':silver' => $opponentSilver, ':rating' => $opponentRating, ':id' => (int)$sparringOpponent['user_id']));
+                        $pdo->commit();
+
+                        $botResultText = $botWon ? 'победа' : 'поражение';
+                        $opponentResultText = $botWon ? 'поражение' : 'победа';
+                        $log->execute(array(':bot_id' => (int)$bot['bot_id'], ':action' => 'sparring', ':details' => 'Тренировочная дуэль с '.$sparringOpponent['login'].': '.$botResultText.', урон '.$botDamage.':'.$opponentDamage, ':created_at' => $now));
+                        $log->execute(array(':bot_id' => (int)$sparringOpponent['bot_id'], ':action' => 'sparring', ':details' => 'Тренировочная дуэль с '.$bot['user_id'].': '.$opponentResultText.', урон '.$opponentDamage.':'.$botDamage, ':created_at' => $now));
+
+                        $expThresholds = {"1":29,"2":55,"3":104,"4":195,"5":298,"6":388,"7":512,"8":881,"9":1282,"10":1632,"11":2287,"12":3045,"13":4756,"14":6390,"15":8927,"16":11960,"17":14515,"18":19023,"19":25966,"20":32553,"21":39951,"22":47205,"23":58995,"24":70894,"25":85995,"26":99192,"27":120172,"28":146240,"29":180991,"30":201027,"31":240016,"32":273061,"33":299979,"34":350000,"35":500000,"36":600000,"37":725000,"38":850000,"39":975000,"40":1100000,"41":1225000,"42":1350000,"43":1475000,"44":1600000,"45":1725000,"46":1850000,"47":1975000,"48":2100000,"49":2225000,"50":2500000,"51":2700000,"52":2900000,"53":3100000,"54":3300000,"55":3500000,"56":3700000,"57":3900000,"58":4100000,"59":4500000};
+                        $applyBotLevel = function($userId, $botId) use ($pdo, $expThresholds, $log, $now) {
+                            $levelQuery = $pdo->prepare("SELECT level, exp, vit, mana FROM users WHERE id = :id");
+                            $levelQuery->execute(array(':id' => (int)$userId));
+                            $levelData = $levelQuery->fetch(PDO::FETCH_ASSOC);
+                            if (!$levelData) return;
+                            $currentLevel = (int)$levelData['level'];
+                            $neededExp = $expThresholds[$currentLevel] ?? 0;
+                            if ($currentLevel < 60 && $neededExp > 0 && (int)$levelData['exp'] >= $neededExp) {
+                                $goldReward = 10 + ($currentLevel * 5) - 5;
+                                $levelUp = $pdo->prepare("UPDATE users SET level = level + 1, exp = 0, hp = vit * 2, mp = mana, g = g + :gold WHERE id = :id AND level = :level");
+                                $levelUp->execute(array(':gold' => $goldReward, ':id' => (int)$userId, ':level' => $currentLevel));
+                                if ($levelUp->rowCount() > 0) {
+                                    $log->execute(array(':bot_id' => (int)$botId, ':action' => 'level_up', ':details' => 'Получен уровень '.($currentLevel + 1).'; награда '.$goldReward.' золота', ':created_at' => $now));
+                                }
+                            }
+                        };
+                        $applyBotLevel((int)$bot['user_id'], (int)$bot['bot_id']);
+                        $applyBotLevel((int)$sparringOpponent['user_id'], (int)$sparringOpponent['bot_id']);
+                    } catch (Throwable $sparringError) {
+                        if ($pdo->inTransaction()) $pdo->rollBack();
+                        error_log('GAME_BOT_SPARRING: '.$sparringError->getMessage());
+                    }
+                }
+            }
         }
 
         // Social behavior: use the public chat only when the account meets
