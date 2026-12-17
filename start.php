@@ -39,11 +39,8 @@ if($ref) {
   $user = mysql_query('SELECT * FROM `users` WHERE `id` = "'.$id.'"');
   $user = mysql_fetch_array($user);
   
-    $_g = 100000000;
-    $_s = 100000000;
-    
-
-
+     mysql_query('UPDATE `users` SET `hp` = "'.($user['vit'] * 2).'",
+                                     `mp` = "'.$user['mana'].'" WHERE `id` = "'.$id.'"');
 
 
             setCookie('id', $user['id'], time() + 86400, '/');
