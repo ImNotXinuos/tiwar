@@ -55,48 +55,55 @@ if($wear) {
 
   if($inv) {
     
-    $query = mysql_query('SELECT * FROM `items` WHERE `id` = \''.$inv['item'].'\'');
-     $item = mysql_fetch_array($query);
-    
-    if($user['w_'.$item['w']]) $errors[] = 'На вас уже что-то одето';
-      
+    $query = mysql_query('SELECT * FROM `items` WHERE `id` = \' .$inv['item'].'\'');
+    $item = mysql_fetch_array($query);
+    $slot = $item ? (int)$item['w'] : 0;
+    $current_equipment_id = ($slot >= 1 && $slot <= 8) ? (int)$user['w_'.$slot] : 0;
+    $current_equipment = false;
+
+    if(!$item || $slot < 1 || $slot > 8) $errors[] = 'Не удалось определить слот снаряжения';
     if($user['skill'] < $item['skill']) $errors[] = 'Не хватает мастерства';
-      
-    if($errors) {
-      
-      echo '<div class=\'block\' align=\'center\'>';
-        
-      foreach($errors as $error) {
-          
-        echo $error.'<br/>';
-          
-      }
-      
-      echo '</div>
-<div class=\'mini-line\'></div>';
-      
+
+    // When replacing gear, return the currently equipped item to the same
+    // inventory section from which the new item is being equipped.
+    if($current_equipment_id) {
+      $current_equipment = mysql_fetch_array(mysql_query(
+        "SELECT * FROM `inv` WHERE `id` = '".$current_equipment_id."' AND `user` = '".(int)$user['id']."' AND `equip` = '1' LIMIT 1"
+      ));
+      if(!$current_equipment) $errors[] = 'Текущая экипировка не найдена. Обновите страницу героя';
     }
-    else
-    {
-    
-      mysql_query('UPDATE `users` SET `str` = `str` + '.$inv['_str'].',
-        
-                                      `vit` = `vit` + '.$inv['_vit'].',
-        
-                                      `agi` = `agi` + '.$inv['_agi'].',
-        
-                                      `def` = `def` + '.$inv['_def'].',
-      
-                         `w_'.$item['w'].'` = \''.$inv['id'].'\' WHERE `id` = \''.$user['id'].'\'');
-      
-      
-      mysql_query('UPDATE `inv` SET `equip` = \'1\' WHERE `id` = \''.$inv['id'].'\'');
 
-    
-      header('Location: /inv.php?place='.(int)$inv['place']);
+    if($errors) {
+      echo '<div class=\'block\' align=\'center\'>';
+      foreach($errors as $error) echo $error.'<br/>';
+      echo '</div><div class=\'mini-line\'></div>';
+    }
+    else {
+      $old_str = $current_equipment ? (int)$current_equipment['_str'] : 0;
+      $old_vit = $current_equipment ? (int)$current_equipment['_vit'] : 0;
+      $old_agi = $current_equipment ? (int)$current_equipment['_agi'] : 0;
+      $old_def = $current_equipment ? (int)$current_equipment['_def'] : 0;
 
-   }
-  
+      $updated = mysql_query("UPDATE `users` SET
+        `str` = `str` + ".((int)$inv['_str'] - $old_str).",
+        `vit` = `vit` + ".((int)$inv['_vit'] - $old_vit).",
+        `agi` = `agi` + ".((int)$inv['_agi'] - $old_agi).",
+        `def` = `def` + ".((int)$inv['_def'] - $old_def).",
+        `w_".$slot."` = '".(int)$inv['id']."'
+        WHERE `id` = '".(int)$user['id']."'");
+
+      if($updated) {
+        if($current_equipment) {
+          mysql_query("UPDATE `inv` SET `equip` = '0', `place` = '".(int)$inv['place']."' WHERE `id` = '".$current_equipment_id."' AND `user` = '".(int)$user['id']."'");
+        }
+        mysql_query("UPDATE `inv` SET `equip` = '1' WHERE `id` = '".(int)$inv['id']."' AND `user` = '".(int)$user['id']."'");
+        header('Location: /inv.php?place='.(int)$inv['place']);
+        exit;
+      }
+      else {
+        echo '<div class=\'block\' align=\'center\'>Не удалось заменить снаряжение. Попробуйте ещё раз.</div>';
+      }
+    }
   }
         
 }
@@ -415,7 +422,7 @@ if(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `user` = \''.$user
 </tr></table>
 <div align=\'center\'>';
 
-    if(!$user['w_'.$item['w']]) echo ' <a class=\'btn\' href=\'/inv.php?wear='.$row['id'].'\'><span class=\'end\'><span class=\'label\'>Надеть</a></span></span>';
+    echo ' <a class=\'btn\' href=\'/inv.php?wear='.$row['id'].'\'><span class=\'end\'><span class=\'label\'>'.($user['w_'.$item['w']] ? 'Заменить' : 'Надеть').'</a></span></span>';
 
              if($user['chest']) echo ' <a class=\'btn\' href=\'/inv.php?move='.($place == 0 ? 1:0).'&id='.$row['id'].'\'><span class=\'end\'><span class=\'label\'>В '.($place == 0 ? 'сундук':'сумку').'</a></span></span>';
  
