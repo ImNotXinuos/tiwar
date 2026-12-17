@@ -184,6 +184,7 @@ $camp=mysql_fetch_assoc(mysql_query("SELECT * FROM `campaign` WHERE `id_user`='"
   <li><a href='/lab/' style='display: block;'><img src='/images/icon/lab.png' alt='*'/> Лаборатория<br><small><font color='#fff'>Эффекты, элексиры, премиум</small></font></a></li>
 
 
+  <li><a href='/petshop/' style='display: block;'><img src='/images/town/pets.png' alt='*'/> Боевые питомцы</a></li>
   <li><a href='/clans/' style='display: block;'><img src='/images/icon/clan.png' alt='*'/> Кланы</a></li>
 
 </div>
