@@ -37,6 +37,7 @@ include './system/h.php';
   <li><a href='/adm/deposit/'><img src='/images/icon/arrow.png' alt='*'/> Перевод средств</a></li>
   <li><a href='/adm/trade/'><img src='/images/icon/arrow.png' alt='*'/> Передача вещей</a></li>
   <li><a href='/adm/training/'><img src='/images/icon/arrow.png' alt='*'/> Выдать полностью прокаченную тренировку</a></li>
+  <li><a href='/adm/bots/'><img src='/images/icon/arrow.png' alt='*'/> Управление игровыми персонажами</a></li>
 
 <?
 
@@ -715,6 +716,108 @@ while($row = mysql_fetch_array($q)) {
 include './system/f.php';
 
   break;
+  case 'bots':
+
+    if ((int)$user['access'] < 2) {
+      header('location: /adm/');
+      exit;
+    }
+
+    $title = 'Управление игровыми персонажами';
+    include './system/h.php';
+    $message = '';
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_bot'])) {
+      $bot_id = (int)_num($_POST['bot_id'] ?? 0);
+      $bot = mysql_fetch_array(mysql_query('SELECT * FROM game_bots WHERE id = '.$bot_id.' LIMIT 1'));
+      if ($bot) {
+        $active = ((string)$bot['active'] === 't' || (string)$bot['active'] === '1') ? 0 : 1;
+        mysql_query('UPDATE game_bots SET active = '.($active ? 'TRUE' : 'FALSE').', next_action_at = '.time().' WHERE id = '.$bot_id);
+        $message = $active ? 'Персонаж снова активен.' : 'Персонаж приостановлен.';
+      }
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['create_bot'])) {
+      $login = trim((string)($_POST['login'] ?? ''));
+      $personality = (string)($_POST['personality'] ?? 'balanced');
+      $activity = max(1, min(100, (int)_num($_POST['activity'] ?? 50)));
+      $allowed_personalities = array('balanced', 'fighter', 'social', 'trader');
+      if (!in_array($personality, $allowed_personalities, true)) $personality = 'balanced';
+
+      if (!preg_match('/^[\p{L}\p{N}_ -]{3,24}$/u', $login)) {
+        $message = 'Ник должен содержать от 3 до 24 букв, цифр, пробелов, дефисов или подчёркиваний.';
+      } else {
+        $exists = mysql_fetch_array(mysql_query('SELECT id FROM users WHERE lower(login) = lower("'.mysql_escape_string($login).'") LIMIT 1'));
+        if ($exists) {
+          $message = 'Такой ник уже занят.';
+        } else {
+          $password = bin2hex(random_bytes(24));
+          $created = mysql_query('INSERT INTO users (login, password, g, s, sex, r, level, hp, mp, mana, str, vit, agi, def, save, last_update, online)
+            VALUES ("'.mysql_escape_string($login).'", "'.$password.'", 0, 0, "0", "0", 1, 20, 1000, 1000, 10, 10, 10, 10, "1", '.time().', 0)');
+          if ($created) {
+            $new_user_id = (int)mysql_insert_id();
+            $created_bot = mysql_query('INSERT INTO game_bots (user_id, active, personality, activity_level, next_action_at, created_at)
+              VALUES ('.$new_user_id.', TRUE, "'.$personality.'", '.$activity.', '.(time() + mt_rand(10, 60)).', '.time().')');
+            if ($created_bot) {
+              mysql_query('INSERT INTO game_bot_logs (bot_id, action, details, created_at)
+                SELECT id, "created", "Создан через админ-панель", '.time().' FROM game_bots WHERE user_id = '.$new_user_id);
+              $message = 'Игровой персонаж создан. ID: '.$new_user_id.'.';
+            } else {
+              mysql_query('DELETE FROM users WHERE id = '.$new_user_id);
+              $message = 'Не удалось зарегистрировать персонажа в системе управления.';
+            }
+          } else {
+            $message = 'Не удалось создать персонажа. Проверьте журнал сервера.';
+          }
+        }
+      }
+    }
+?>
+<div class='main'>
+  <div class='block_zero'>
+    <? if ($message !== '') { ?><div align='center'><?=htmlspecialchars($message, ENT_QUOTES, 'UTF-8')?></div><div class='mini-line'></div><? } ?>
+    <b>Создать игрового персонажа</b><br/>
+    Такой аккаунт будет храниться в общей таблице игроков и использовать обычный профиль игры.
+    <form action='/adm/bots/' method='post'>
+      Ник персонажа:<br/><input name='login' maxlength='24' required/><br/>
+      Стиль поведения:<br/>
+      <select name='personality'>
+        <option value='balanced'>Сбалансированный</option>
+        <option value='fighter'>Боец</option>
+        <option value='social'>Общительный</option>
+        <option value='trader'>Торговец</option>
+      </select><br/>
+      Активность: <span class='small grey'>1–100</span><br/>
+      <input type='number' name='activity' min='1' max='100' value='50' required/><br/><br/>
+      <input type='submit' name='create_bot' value='Создать персонажа'/>
+    </form>
+  </div>
+  <div class='mini-line'></div>
+  <div class='block_zero'>
+    <b>Созданные персонажи</b><br/>
+    <?php
+      $bots = mysql_query('SELECT b.id AS bot_id, b.active, b.personality, b.activity_level, b.action_count, b.last_action, b.last_action_at, u.id AS user_id, u.login, u.level, u.online
+        FROM game_bots b JOIN users u ON u.id = b.user_id ORDER BY b.id DESC LIMIT 100');
+      $found_bots = false;
+      while ($bot_row = mysql_fetch_array($bots)) {
+        $found_bots = true;
+        $is_active = ((string)$bot_row['active'] === 't' || (string)$bot_row['active'] === '1');
+        $is_online = (int)$bot_row['online'] > time() - 300;
+        $personality_names = array('balanced' => 'Сбалансированный', 'fighter' => 'Боец', 'social' => 'Общительный', 'trader' => 'Торговец');
+        echo '<div class="mini-line"></div>';
+        echo '<img src="/images/icon/race/0.png" alt=""/> <a href="/user/'.(int)$bot_row['user_id'].'/">'.htmlspecialchars($bot_row['login'], ENT_QUOTES, 'UTF-8').'</a> ';
+        echo '<span class="small grey">ID '.(int)$bot_row['user_id'].' · '.$personality_names[$bot_row['personality']].' · активность '.(int)$bot_row['activity_level'].'%</span><br/>';
+        echo '<span class="small">'.($is_online ? '<font color="#30c030">В игре</font>' : '<font color="#999">Не в игре</font>').' · '.($is_active ? 'Работает' : 'Приостановлен').' · действий: '.(int)$bot_row['action_count'].'</span><br/>';
+        echo '<form action="/adm/bots/" method="post"><input type="hidden" name="bot_id" value="'.(int)$bot_row['bot_id'].'"/><input type="submit" name="toggle_bot" value="'.($is_active ? 'Приостановить' : 'Включить').'"/></form>';
+      }
+      if (!$found_bots) echo '<span class="small grey">Пока ни одного персонажа нет.</span>';
+    ?>
+  </div>
+</div>
+<?
+    include './system/f.php';
+    break;
+
   case 'training':
 
     if($user['access'] < 2) {
