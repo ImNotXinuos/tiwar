@@ -480,7 +480,7 @@ if($mail > 0) {
 
 <?
 
-    if($user['level'] < 60 && $user['exp'] >= $exp) {
+    if($user['level'] < 250 && $exp > 0 && $user['exp'] >= $exp) {
         
         $g = 10 + ($user['level'] * 5) - 5;
     
