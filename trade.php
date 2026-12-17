@@ -68,7 +68,11 @@ $g = _string(_num($_GET['g']));
     
     }
   
-  mysql_query('UPDATE `users` SET `g` = "'.($user['g'] + $g).'", `s` = "'.($user['s'] - $course * $g).'" WHERE `id` = "'.$user['id'].'"');
+  $changed = mysql_query('UPDATE `users` SET `g` = `g` + '.$g.', `s` = `s` - '.($course * $g).' WHERE `id` = "'.$user['id'].'" AND `s` >= '.($course * $g));
+    if(!$changed || mysql_affected_rows() < 1) {
+      header('location: /trade/exchange/');
+      exit;
+    }
     
   }
   else
@@ -82,7 +86,11 @@ $g = _string(_num($_GET['g']));
     
     }
     
-  mysql_query('UPDATE `users` SET `g` = "'.($user['g'] - $g).'", `s` = "'.($user['s'] + $course * $g).'" WHERE `id` = "'.$user['id'].'"');
+  $changed = mysql_query('UPDATE `users` SET `g` = `g` - '.$g.', `s` = `s` + '.($course * $g).' WHERE `id` = "'.$user['id'].'" AND `g` >= '.$g);
+    if(!$changed || mysql_affected_rows() < 1) {
+      header('location: /trade/exchange/');
+      exit;
+    }
   
   }
   
