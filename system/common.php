@@ -138,6 +138,7 @@ if (!function_exists('_legacy_pg_connect')) {
             return $stmt;
         } catch (Throwable $e) {
             $GLOBALS['_legacy_pg_error'] = $e->getMessage();
+            error_log('Legacy PostgreSQL query failed: ' . $e->getMessage());
             return false;
         }
     }
