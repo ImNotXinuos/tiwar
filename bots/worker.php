@@ -137,7 +137,12 @@ try {
         // Occasionally replace one equipment slot with a better affordable shop item.
         // Purchases use the same shop inventory and GOLD balance as real accounts.
         try {
-        if ($state === 'online' && (int)$bot['skill'] >= 1 && mt_rand(1, 100) <= 8) {
+        $hasEmptyEquipmentSlot = false;
+        for ($equipmentSlot = 1; $equipmentSlot <= 8; $equipmentSlot++) {
+            if ((int)$bot['w_'.$equipmentSlot] <= 0) { $hasEmptyEquipmentSlot = true; break; }
+        }
+        $equipmentChance = $hasEmptyEquipmentSlot ? 35 : 5;
+        if ($state === 'online' && (int)$bot['skill'] >= 1 && mt_rand(1, 100) <= $equipmentChance) {
             $shopQuery = $pdo->prepare("SELECT s.id AS item_id, s.quality, s.bonus, s.cost,
                 s._str, s._vit, s._agi, s._def, i.w AS slot, i.skill AS required_skill
               FROM shop s JOIN items i ON i.id = s.id
@@ -237,7 +242,7 @@ try {
         // Bots occasionally spar with another active online bot. The combat
         // uses the same five-round base damage, critical and dodge calculations
         // as the duel page; rewards and level thresholds mirror the game.
-        if ($state === 'online' && in_array($bot['personality'], array('fighter', 'balanced'), true) && mt_rand(1, 100) <= 3) {
+        if ($state === 'online' && in_array($bot['personality'], array('fighter', 'balanced'), true) && mt_rand(1, 100) <= 12) {
             $sparringOpponentQuery = $pdo->prepare("SELECT b.id AS bot_id, b.user_id, u.login, u.level, u.hp, u.str, u.agi, u.def, u.exp, u.duel_rating
               FROM game_bots b JOIN users u ON u.id = b.user_id
               WHERE b.active = TRUE AND b.user_id <> :user_id AND u.online > :online_since AND u.hp > 0
