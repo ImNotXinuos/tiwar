@@ -2,7 +2,6 @@
 list($msec, $sec) = explode(chr(32), microtime());
 
 // Получаем актуальные данные игрока в самом конце страницы.
-// Это не зависит от того, переиспользовал ли конкретный раздел переменную $user.
 $footer_user = false;
 if (!empty($footer_user_id)) {
     $footer_user = mysql_fetch_array(mysql_query('SELECT * FROM `users` WHERE `id` = "'.(int)$footer_user_id.'" LIMIT 1'));
@@ -23,8 +22,8 @@ if ($footer_user)
   <li style='border:0;padding:3px 0 5px;white-space:normal;'>
     <a class='inline' href='/user/'><img src='/images/icon/user.png' alt='*'/>Мой герой</a>
     <?php if (!empty($clan)) { ?><a class='inline' href='/clan/'><img src='/images/icon/clan.png' alt='*'/>Мой клан</a><?php } ?>
+    <br/>
     <a class='inline' href='/'><img src='/images/icon/arrow.png' alt='*'/>На главную</a>
-    <?php if ((int)$footer_user['access'] > 0) { ?><a class='inline' href='/adm/'><img src='/images/icon/arrow.png' alt='*'/>Админ-панель</a><?php } ?>
   </li>
 </div>
 <div class='center' style='padding:5px 0;'>
@@ -35,7 +34,7 @@ if ($footer_user)
 <div class='line'></div>
 <br/>
 <div align='center'>
-  <a href='/forum/'>Форум</a> | <a href='/chat/'>Чат</a> | <a href='/rating/'>Рейтинг</a>
+  <a href='/forum/'>Форум</a> | <a href='/chat/'>Чат</a> | <a href='/rating/'>Рейтинг</a><?php if ((int)$footer_user['access'] > 0) { ?> | <a href='/adm/'>Админ-панель</a><?php } ?>
   <br/><span class='small grey'>ID игрока: <?=((int)$footer_user['id'])?></span>
   <br/><div class='mb10'></div>
   <span class='medium grey'><a class='grey' href='/common/'>Общее</a> | <a class='grey' href='http://tiwar.ru'>Overmobile</a></span><br/>
