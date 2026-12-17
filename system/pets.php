@@ -57,17 +57,23 @@ function pet_active(int $userId): ?array {
         $catalog = pet_catalog();
         $type = (int)$row['pet_type'];
         if (!isset($catalog[$type])) return null;
+        $level = min(80, max(1, (int)$row['level']));
         return array_merge($row, $catalog[$type], [
-            'skill_chance'=>round($catalog[$type]['base_chance'] + max(0, ((int)$row['level'] - 1)) * 0.1, 1),
-            'parameter_bonus'=>25 + max(0, (int)$row['level'] - 1)
+            'level'=>$level,
+            'skill_chance'=>round($catalog[$type]['base_chance'] + ($level - 1) * 0.1, 1),
+            'parameter_bonus'=>25 + ($level - 1)
         ]);
     } catch (Throwable $e) {
         return null;
     }
 }
 function pet_training_cost(int $level): ?int {
+    $level = max(1, (int)$level);
     $costs = [1=>625000, 2=>1250000, 3=>5625000, 4=>10000000];
-    return $costs[$level] ?? null;
+    if (isset($costs[$level])) return $costs[$level];
+    if ($level >= 80) return null;
+    // From level 5 onward, training cost rises by 2.5M silver per level.
+    return 10000000 + (($level - 4) * 2500000);
 }
 function pet_skill_chance(array $pet): float {
     $catalog = pet_catalog();
