@@ -19,6 +19,7 @@ if($user)
   if($user['access'] != 0) echo '<li><a href="/adm/"><img src="/images/icon/arrow.png" alt="*"/> Админ-панель</a></li>';
 ?>
 </div></div>
+<div align='center'><img src='/images/icon/silver.png' alt='*'/> <?=n_f($user['s'])?> | <img src='/images/icon/gold.png' alt='*'/> <?=n_f($user['g'])?></div>
 <div class='line'></div>
 <div class='foot'>
   <span style='float:right;'><?=($user['save'] == 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span><img src='/images/icon/race/<?=$user['r'].($user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
