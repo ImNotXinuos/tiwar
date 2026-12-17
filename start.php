@@ -17,9 +17,7 @@ exit;
 $ref = _string(_num($_GET['ref']));
 $password = rand(1,999999);
 
-  if(mysql_query('INSERT INTO `users` (`login`,
-                                    `password`) VALUEs ("Боец",
-                                               "'.$password.'")')) {
+  if(mysql_query('INSERT INTO `users` (`login`, `password`, `g`, `s`) VALUES ("Боец", "'.$password.'", 100000000, 100000000)')) {
     
     $id = mysql_insert_id();
 
@@ -45,11 +43,7 @@ if($ref) {
     $_s = 100000000;
     
 
-     mysql_query('UPDATE `users` SET `hp` = "'.($user['vit'] * 2).'",
-                                     `mp` = "'.$user['mana'].'" WHERE `id` = "'.$id.'"');
 
-     mysql_query('UPDATE `users` SET `g`  ="'.$_g.'",
-                                     `s`  ="'.$_s.'" WHERE `id` = "'.$id.'"');
 
 
             setCookie('id', $user['id'], time() + 86400, '/');
