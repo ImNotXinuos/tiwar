@@ -55,9 +55,6 @@ RewriteRule ^campaign/lose/?$ campaign.php?action=lose [L,QSA,NC]
 RewriteRule ^campaign/attack/[0-9]+/?$ campaign.php?action=fight&attack=1 [L,QSA,NC]
 RewriteRule ^campaign/end/[0-9]+/?$ campaign.php?action=lose [L,QSA,NC]
 
-# Generic numeric detail pages: /page/ID/ -> page.php?id=ID
-RewriteRule ^([A-Za-z0-9_-]+)/([0-9]+)/?$ $1.php?id=$2 [L,QSA,NC]
-
 # Equipment set details: /complect/39/ -> complect.php?id=39
 RewriteRule ^complect/([0-9]+)/?$ complect.php?id=$1 [L,QSA,NC]
 
@@ -86,7 +83,14 @@ RewriteRule ^adm/([^/]+)/?$ adm.php?action=$1 [L,QSA,NC]
 # Legacy registration link: /start/0 -> start.php?ref=0
 RewriteRule ^start/([^/]+)/?$ start.php?ref=$1 [L,QSA,NC]
 
-# Legacy one-segment game pages: /arena/ -> arena.php
+# Generic numeric detail pages; do not shadow real files/directories or special routes.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([A-Za-z0-9_-]+)/([0-9]+)/?$ $1.php?id=$2 [L,QSA,NC]
+
+# Legacy one-segment game pages; leave existing files and folders untouched.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA,NC]
 
 # Prevent stale browser cache from hiding game images and styles.
