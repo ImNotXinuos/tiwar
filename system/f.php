@@ -15,13 +15,13 @@ if ($footer_user)
 ?>
 <div class='line'></div>
 <div class='main'>
-  <div class='foot' style='margin-bottom:8px;'>
+  <div class='foot' style='padding:5px 5px 0;margin:0;'>
     <span style='float:right;'><?=((int)$footer_user['save'] === 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span>
     <img src='/images/icon/race/<?=$footer_user['r'].($footer_user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
     <b><?=$footer_user['login']?></b>
   </div>
   <div class='menuList'>
-    <li><a href='/user/'><img src='/images/icon/user.png' alt='*'/> Мой герой</a></li>
+    <li><a href='/user/' style='padding-top:0;'><img src='/images/icon/user.png' alt='*'/> Мой герой</a></li>
     <?php if (!empty($clan)) { ?><li><a href='/clan/'><img src='/images/icon/clan.png' alt='*'/> Мой клан</a></li><?php } ?>
     <li><a href='/'><img src='/images/icon/arrow.png' alt='*'/> На главную</a></li>
     <?php if ((int)$footer_user['access'] > 0) { ?><li><a href='/adm/'><img src='/images/icon/arrow.png' alt='*'/> Админ-панель</a></li><?php } ?>
