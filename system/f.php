@@ -23,7 +23,6 @@ if($user)
 <div class='foot'>
   <span style='float:right;'><?=($user['save'] == 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span><img src='/images/icon/race/<?=$user['r'].($user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
  <?=$user['login']?></b>
-  <div align='center'><img src='/images/icon/level.png' alt='*'/> <?=$user['level']?> | <img src='/images/icon/silver.png' alt='*'/> <?=n_f($user['s'])?> серебра | <img src='/images/icon/gold.png' alt='*'/> <?=n_f($user['g'])?> золота</div>
 </div>
 <br/>
 <div align='center'>
