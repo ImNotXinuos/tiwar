@@ -53,16 +53,19 @@ if($login && $password) {
   else
   {
   
-    mysql_query('UPDATE `users` SET `login` = \''.$login.'\', 
-                                 `password` = \''.$password.'\',
-                                     `save` = \'1\',
-                                     `g` = `g` + 100 WHERE `id` = \''.$user['id'].'\'');
-
-    setCookie('password', $password, time() + 86400, '/');
-  
-    header('location: /');
-  
-  }
+    $saved = mysql_query('UPDATE \`users\` SET \`login\` = \''.$login.'\',
+                                      \`password\` = \''.$password.'\',
+                                      \`save\` = \'1\',
+                                      \`g\` = \`g\` + 100
+                                  WHERE \`id\` = \''.$user['id'].'\'
+                                    AND \`save\` = \'0\'');
+    if($saved && mysql_affected_rows() > 0) {
+      setCookie('password', $password, time() + 86400, '/');
+      header('location: /');
+      exit;
+    }
+    $errors[] = 'Не удалось сохранить персонажа. Попробуйте ещё раз.';
+}
   
 }
 
