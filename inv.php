@@ -184,7 +184,7 @@ if ($move !== '' && $move_id !== '') {
       mysql_query("UPDATE `inv` SET `place` = '".$destination."' WHERE `id` = '".(int)$moving_item['id']."' AND `user` = '".(int)$user['id']."' AND `equip` = '0'");
     }
   }
-  header('Location: '.($destination === 1 ? '/inv/chest/' : '/inv/bag/'));
+  header('Location: '.($destination === 1 ? '/inv.php?place=1' : '/inv.php?place=0'));
   exit;
 }
 
@@ -251,7 +251,7 @@ if($place == 0) {
 
 echo '
 <div class=\'menuList\'>
-  <li><a href=\''.($place == 0 ? ( ($user['chest'] == 0) ? '/inv/bag/?buy_chest=true':'/inv/chest/'):'/inv/bag/').'\'><img src=\'/images/icon/bag.png\' alt=\'*\'/> '.($place == 0 ? ( ($user['chest'] == 0) ? 'Купить cундук за <img src=\'/images/icon/gold.png\' alt=\'*\'/> 100 золота':'Открыть cундук'):'Открыть cумку').'</a></li>
+  <li><a href=\''.($place == 0 ? ( ($user['chest'] == 0) ? '/inv.php?place=0&buy_chest=true':'/inv.php?place=1'):'/inv.php?place=0').'\'><img src=\'/images/icon/bag.png\' alt=\'*\'/> '.($place == 0 ? ( ($user['chest'] == 0) ? 'Купить cундук за <img src=\'/images/icon/gold.png\' alt=\'*\'/> 100 золота':'Открыть cундук'):'Открыть cумку').'</a></li>
 </div>';
 
 if(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `user` = \''.$user['id'].'\' AND `equip` = \'0\' AND `place` = \''.$place.'\''),0) > 0) {
