@@ -1,8 +1,7 @@
 <?
-
 list($msec, $sec) = explode(chr(32), microtime());
 
-$online = mysql_num_rows(mysql_query('SELECT * FROM `users` WHERE `online` > \''.(time() - 300).\''));
+$online = mysql_num_rows(mysql_query('SELECT * FROM `users` WHERE `online` > ''.(time() - 300).''));
 
 if($user)
 {
@@ -18,25 +17,11 @@ if($user)
 <br/><div class='mb10'></div><span class='medium grey'><a class='grey' href='/common/'>Общее</a> | <a class='grey' href='http://tiwar.ru'>Overmobile</a></span><br/>
         <span class='small grey'><?=round((($sec+$msec)-$gtime),3)?> сек,<!-- 100 --> <?=date('H:i:s')?> | <a href='/online'><font color='#999'>В игре: <?=n_f($online)?></a></font><br/>Битва титанов © 2015, 16+</span></div><span style='text-shadow:none;'></span></div>
 
-<?php
-}
-else
-{
-?>
-<br/><div class='center'><div class='mb10'></div><span class='medium grey'><a class='grey' href='/common/'>Общее</a> | <a class='grey' href='http://tiwar.ru'>Overmobile</a></span><br/>
-        <span class='small grey'><?=round((($sec+$msec)-$gtime),3)?> сек,<!-- 100 --> <?=date('H:i:s')?> | Онлайн: <?=n_f($online)?><br/>Битва титанов © 2015, 16+</span></div><br/><span style='text-shadow:none;'></span></div>
-<?php if($user) { ?>
 <div class='line'></div>
 <div class='main'>
 <div class='menuList'>
   <li><a href='/user/'><img src='/images/icon/user.png' alt='*'/> Мой герой</a></li>
 <?php if($clan) { ?><li><a href='/clan/'><img src='/images/icon/clan.png' alt='*'/> Мой клан</a></li><?php } ?>
-</body>
-</html>
-<?php
-}
-?>
-
   <li><a href='/'><img src='/images/icon/arrow.png' alt='*'/> На главную</a></li>
 <?php if((int)$user['access'] !== 0) { ?><li><a href='/adm/'><img src='/images/icon/arrow.png' alt='*'/> Админ-панель</a></li><?php } ?>
 </div>
@@ -50,8 +35,18 @@ else
 </div>
 </div>
 <div class='line'></div>
-<?php } ?>
-</body></html>
-<?php
+<?
+}
+else
+{
+?>
+<br/><div class='center'><div class='mb10'></div><span class='medium grey'><a class='grey' href='/common/'>Общее</a> | <a class='grey' href='http://tiwar.ru'>Overmobile</a></span><br/>
+        <span class='small grey'><?=round((($sec+$msec)-$gtime),3)?> сек,<!-- 100 --> <?=date('H:i:s')?> | Онлайн: <?=n_f($online)?><br/>Битва титанов © 2015, 16+</span></div><br/><span style='text-shadow:none;'></span></div>
+<?
+}
+?>
+</body>
+</html>
+<?
 ob_end_flush();
 ?>
