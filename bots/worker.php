@@ -31,7 +31,8 @@ try {
     $stmt = $pdo->prepare("SELECT b.id AS bot_id, b.user_id, b.personality, b.activity_level, b.last_action,
         u.hp, u.mp, u.vit, u.mana, u.last_update,
         u.g, u.s, u.str, u.agi, u.def,
-        u._str, u._vit, u._agi, u._def, u.skill
+        u._str, u._vit, u._agi, u._def, u.skill,
+        u.w_1, u.w_2, u.w_3, u.w_4, u.w_5, u.w_6, u.w_7, u.w_8
       FROM game_bots b
       JOIN users u ON u.id = b.user_id
       WHERE b.active = TRUE AND b.next_action_at <= :now
@@ -128,6 +129,101 @@ try {
                       ':created_at' => $now
                     ));
                     break;
+                }
+            }
+        }
+
+        // Occasionally replace one equipment slot with a better affordable shop item.
+        // Purchases use the same shop inventory and GOLD balance as real accounts.
+        if ($state === 'online' && (int)$bot['skill'] >= 1 && mt_rand(1, 100) <= 8) {
+            $shopQuery = $pdo->prepare("SELECT s.id AS item_id, s.quality, s.bonus, s.cost,
+                s._str, s._vit, s._agi, s._def, i.w AS slot, i.skill AS required_skill
+              FROM shop s JOIN items i ON i.id = s.id
+              WHERE i.skill <= :skill AND s.cost <= :gold
+              ORDER BY i.skill DESC, s.cost DESC LIMIT 40");
+            $shopQuery->execute(array(':skill' => (int)$bot['skill'], ':gold' => (int)$bot['g']));
+            $shopItems = $shopQuery->fetchAll(PDO::FETCH_ASSOC);
+            $bestItem = null;
+            $bestGain = 0;
+            foreach ($shopItems as $candidate) {
+                $slot = (int)$candidate['slot'];
+                if ($slot < 1 || $slot > 8) continue;
+                $oldId = (int)$bot['w_'.$slot];
+                $oldStats = array('_str' => 0, '_vit' => 0, '_agi' => 0, '_def' => 0);
+                if ($oldId > 0) {
+                    $oldQuery = $pdo->prepare("SELECT _str, _vit, _agi, _def FROM inv WHERE id = :id AND user = :user AND equip = '1' LIMIT 1");
+                    $oldQuery->execute(array(':id' => $oldId, ':user' => (int)$bot['user_id']));
+                    $oldRow = $oldQuery->fetch(PDO::FETCH_ASSOC);
+                    if ($oldRow) $oldStats = $oldRow;
+                }
+                $gain = ((int)$candidate['_str'] - (int)$oldStats['_str'])
+                      + ((int)$candidate['_vit'] - (int)$oldStats['_vit'])
+                      + ((int)$candidate['_agi'] - (int)$oldStats['_agi'])
+                      + ((int)$candidate['_def'] - (int)$oldStats['_def']);
+                if ($gain > $bestGain) {
+                    $bestGain = $gain;
+                    $bestItem = $candidate;
+                }
+            }
+
+            if ($bestItem) {
+                $slot = (int)$bestItem['slot'];
+                $slotField = 'w_'.$slot;
+                $oldId = (int)$bot[$slotField];
+                $oldStats = array('_str' => 0, '_vit' => 0, '_agi' => 0, '_def' => 0);
+                if ($oldId > 0) {
+                    $oldQuery = $pdo->prepare("SELECT _str, _vit, _agi, _def FROM inv WHERE id = :id AND user = :user AND equip = '1' LIMIT 1");
+                    $oldQuery->execute(array(':id' => $oldId, ':user' => (int)$bot['user_id']));
+                    $oldRow = $oldQuery->fetch(PDO::FETCH_ASSOC);
+                    if ($oldRow) $oldStats = $oldRow;
+                }
+
+                $bagCount = $pdo->prepare("SELECT COUNT(*) FROM inv WHERE user = :user AND place = '0' AND equip = '0'");
+                $bagCount->execute(array(':user' => (int)$bot['user_id']));
+                $canReturnOld = $oldId <= 0 || (int)$bagCount->fetchColumn() < 20;
+
+                if ($canReturnOld) {
+                    try {
+                        $pdo->beginTransaction();
+                        if ($oldId > 0) {
+                            $returnOld = $pdo->prepare("UPDATE inv SET equip = '0', place = '0' WHERE id = :id AND user = :user AND equip = '1'");
+                            $returnOld->execute(array(':id' => $oldId, ':user' => (int)$bot['user_id']));
+                        }
+                        $insertItem = $pdo->prepare("INSERT INTO inv
+                            (user, item, quality, bonus, _str, _vit, _agi, _def, place, equip)
+                            VALUES (:user, :item, :quality, :bonus, :str, :vit, :agi, :def, '0', '1')
+                            RETURNING id");
+                        $insertItem->execute(array(
+                          ':user' => (int)$bot['user_id'], ':item' => (int)$bestItem['item_id'],
+                          ':quality' => (string)$bestItem['quality'], ':bonus' => (int)$bestItem['bonus'],
+                          ':str' => (int)$bestItem['_str'], ':vit' => (int)$bestItem['_vit'],
+                          ':agi' => (int)$bestItem['_agi'], ':def' => (int)$bestItem['_def']
+                        ));
+                        $newInventoryId = (int)$insertItem->fetchColumn();
+                        $updateStats = $pdo->prepare("UPDATE users SET
+                            str = str + :str_delta, vit = vit + :vit_delta,
+                            agi = agi + :agi_delta, def = def + :def_delta,
+                            ".$slotField." = :inventory_id, g = g - :cost
+                            WHERE id = :user AND g >= :cost");
+                        $updateStats->execute(array(
+                          ':str_delta' => (int)$bestItem['_str'] - (int)$oldStats['_str'],
+                          ':vit_delta' => (int)$bestItem['_vit'] - (int)$oldStats['_vit'],
+                          ':agi_delta' => (int)$bestItem['_agi'] - (int)$oldStats['_agi'],
+                          ':def_delta' => (int)$bestItem['_def'] - (int)$oldStats['_def'],
+                          ':inventory_id' => $newInventoryId, ':cost' => (int)$bestItem['cost'],
+                          ':user' => (int)$bot['user_id']
+                        ));
+                        if ($updateStats->rowCount() !== 1) throw new RuntimeException('bot equipment update failed');
+                        $pdo->commit();
+                        $log->execute(array(
+                          ':bot_id' => (int)$bot['bot_id'], ':action' => 'equipment',
+                          ':details' => 'Куплен и надет предмет ID '.(int)$bestItem['item_id'].' в слот '.$slot.' за '.(int)$bestItem['cost'].' золота',
+                          ':created_at' => $now
+                        ));
+                    } catch (Throwable $equipmentError) {
+                        if ($pdo->inTransaction()) $pdo->rollBack();
+                        error_log('GAME_BOT_EQUIPMENT: '.$equipmentError->getMessage());
+                    }
                 }
             }
         }
