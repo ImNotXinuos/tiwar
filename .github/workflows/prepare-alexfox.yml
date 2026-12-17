@@ -1,0 +1,75 @@
+name: Prepare AlexFox archive for Render
+
+on:
+  push:
+    branches: [render-alexfox]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract-and-prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-alexfox
+      - name: Extract only AlexFox archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/alexfox
+          unzip -q "75031__BTbyAlexFox.zip" -d /tmp/alexfox
+          APP_ROOT="$(python3 - <<'PY'
+          from pathlib import Path
+          base = Path("/tmp/alexfox")
+          composer = list(base.rglob("composer.json"))
+          if composer:
+              print(str(min(composer, key=lambda p: len(p.parts)).parent))
+          else:
+              indexes = list(base.rglob("index.php"))
+              if indexes:
+                  print(str(min(indexes, key=lambda p: len(p.parts)).parent))
+              else:
+                  children = [p for p in base.iterdir()]
+                  print(str(children[0]) if len(children) == 1 and children[0].is_dir() else str(base))
+          PY
+          )"
+          echo "Selected application directory: $APP_ROOT"
+          if [ ! -d "$APP_ROOT" ]; then
+            echo "Could not locate extracted application directory"
+            exit 1
+          fi
+          cp -a "$APP_ROOT"/. .
+          rm -f "75031__BTbyAlexFox.zip"
+          cat > Dockerfile <<'EOF'
+          FROM php:8.4-apache
+          RUN apt-get update && apt-get install -y --no-install-recommends \
+              libzip-dev libpng-dev libjpeg62-turbo-dev libfreetype6-dev \
+              && docker-php-ext-configure gd --with-freetype --with-jpeg \
+              && docker-php-ext-install -j"$(nproc)" mysqli pdo_mysql gd zip opcache \
+              && a2enmod rewrite headers \
+              && rm -rf /var/lib/apt/lists/*
+          ENV APACHE_DOCUMENT_ROOT=/var/www/html
+          RUN sed -ri 's!/var/www/html!\$APACHE_DOCUMENT_ROOT!g' /etc/apache2/sites-available/*.conf \
+              && sed -ri 's!/var/www/!\$APACHE_DOCUMENT_ROOT!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf
+          COPY . /var/www/html/
+          RUN chown -R www-data:www-data /var/www/html
+          EXPOSE 80
+          EOF
+          cat > .dockerignore <<'EOF'
+          .git
+          .github
+          *.zip
+          *.rar
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted source changes to commit."
+          else
+            git commit -m "Extract AlexFox PHP game source for Render"
+            git push origin HEAD:render-alexfox
+          fi
