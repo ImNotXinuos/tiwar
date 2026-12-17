@@ -32,7 +32,6 @@ if ($footer_user)
   | <img src='/images/icon/gold.png' alt='g'/> <?=number_format((int)$footer_user['g'],0,',',' ')?>
   | <img src='/images/icon/silver.png' alt='s'/> <?=number_format((int)$footer_user['s'],0,',',' ')?>
 </div>
-</div>
 <div class='line'></div>
 <br/>
 <div align='center'>
