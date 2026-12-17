@@ -694,15 +694,17 @@ $a_3_crit_chanse = 17;
   }
 
 
-  $a_1_progress = round(100 / (24 / $i['ability_1'] ));
+  // Safe progress calculation: level 0 must display 0%, not trigger division by zero.
+  function ability_progress($level) {
+    $level = (int)$level;
+    return min(100, max(0, (int)round(($level / 24) * 100)));
+  }
 
-  $a_2_progress = round(100 / (24 / $i['ability_2'] ));
-
-  $a_3_progress = round(100 / (24 / $i['ability_3'] ));
-
-  $a_4_progress = round(100 / (24 / $i['ability_4'] ));
-
-  $a_5_progress = round(100 / (24 / $i['ability_5'] ));
+  $a_1_progress = ability_progress($i['ability_1']);
+  $a_2_progress = ability_progress($i['ability_2']);
+  $a_3_progress = ability_progress($i['ability_3']);
+  $a_4_progress = ability_progress($i['ability_4']);
+  $a_5_progress = ability_progress(isset($i['ability_5']) ? $i['ability_5'] : 0);
 
 
 $ability = _string(_num($_GET['ability']));
