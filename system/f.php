@@ -39,6 +39,7 @@ if ($footer_user)
 <br/>
 <div align='center'>
   <a href='/forum/'>Форум</a> | <a href='/chat/'>Чат</a> | <a href='/rating/'>Рейтинг</a>
+  <br/><span class='small grey'>ID игрока: <?=((int)$footer_user['id'])?></span>
   <br/><div class='mb10'></div>
   <span class='medium grey'><a class='grey' href='/common/'>Общее</a> | <a class='grey' href='http://tiwar.ru'>Overmobile</a></span><br/>
   <span class='small grey'><?=round((($sec+$msec)-$gtime),3)?> сек, <?=date('H:i:s')?> | <a href='/online'><font color='#999'>В игре: <?=n_f($online)?></font></a><br/>Битва титанов © 2015, 16+</span>
