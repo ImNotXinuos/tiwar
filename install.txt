@@ -1,0 +1,50 @@
+﻿Установка модуля ПОХОД для БТ
+
+1. Добавить в конец файла .htaccess в корневой директрии следующие строки
+
+# ПОХОД © Вилы Выкидные, 2016
+RewriteRule ^campaign/?$ campaign.php [L,QSA]
+RewriteRule ^campaign/sent/?$ campaign.php?action=sent [L,QSA]
+RewriteRule ^campaign/lose/end/?$ campaign.php?action=lose&end [L,QSA]
+RewriteRule ^campaign/go/?$ campaign.php?go [L,QSA]
+RewriteRule ^campaign/find/?$ campaign.php?action=find [L,QSA]
+RewriteRule ^campaign/lose/?$ campaign.php?action=lose [L,QSA]
+RewriteRule ^campaign/find/fight/?$ campaign.php?action=find&fight [L,QSA]
+RewriteRule ^campaign/fight/exit/?$ campaign.php?action=exit [L,QSA]
+RewriteRule ^campaign/exit/exit/?$ campaign.php?action=exit&exit [L,QSA]
+RewriteRule ^campaign/fight/?$ campaign.php?action=fight [L,QSA]
+RewriteRule ^campaign/fight/attack/?$ campaign.php?action=fight&attack [L,QSA]
+RewriteRule ^campaign/fight/stone/?$ campaign.php?action=fight&stone [L,QSA]
+RewriteRule ^campaign/fight/grass/?$ campaign.php?action=fight&grass [L,QSA]
+RewriteRule ^campaign/fight/win/?$ campaign.php?action=fight&win [L,QSA]
+RewriteRule ^campaign/fight/lose/?$ campaign.php?action=fight&lose [L,QSA]
+RewriteRule ^campaign/sent/stone/?$ campaign.php?action=sent&stone [L,QSA]
+RewriteRule ^campaign/sent/grass/?$ campaign.php?action=sent&grass [L,QSA]
+
+2. Залить таблицы Vily_Vykidnye_pohod.sql
+
+3. Добавить в файл index.php в корневой директории (ну например после кода меню Пещера) следующий код
+
+<? // © Вилы Выкидные, 2016
+    $camp=mysql_fetch_assoc(mysql_query("SELECT * FROM `campaign` WHERE `id_user`='".$user['id']."' LIMIT 1"));
+               if($camp['limit']<=time() AND $camp['status']=='4'){
+    mysql_query("UPDATE `campaign` SET `status`='0', `udar`='9', `kol`='3' WHERE `id_user`='".$user['id']."' LIMIT 1");
+               }
+               if($camp){
+    if($camp['kol']>0){
+        $metka='<span class="small green">[готов]</span>';
+    }else{
+        $metka='<span class="small grey">['._time($camp['limit']-time()).']</span>';
+    }
+               }else{
+                   $matka=FALSE;
+               }
+    ?><li><a href='/campaign/'><img src='/images/icon/farm.png' alt='*'/> Поход <span style='float: right;'><?=$metka?></span></a></li>
+    
+4. Скопировать папку campaign (графика) в папку images на сайте
+
+5. Скопировать файл campaign.php в корневую директорию сайта
+
+Ну а дальше по совести
+
+© Вилы Выкидные, 2016
