@@ -6,9 +6,6 @@ $online = mysql_num_rows(mysql_query('SELECT * FROM `users` WHERE `online` > \''
 
 if($user)
 {
-    // Read balances directly from the database so the footer never relies on a stale player array.
-    $footer_user = mysql_fetch_array(mysql_query('SELECT `s`, `g`, `level` FROM `users` WHERE `id` = "'.(int)$user['id'].'" LIMIT 1'));
-    if(!$footer_user) $footer_user = $user;
 ?>
 <div class='line'></div>
 <div class='main'>
@@ -26,13 +23,7 @@ if($user)
 <div class='foot'>
   <span style='float:right;'><?=($user['save'] == 1 ? '<a href="/settings/">Настройки</a>':'<a href="/save/">Сохранить</a>')?></span><img src='/images/icon/race/<?=$user['r'].($user['online'] > (time() - 300) ? '':'-off')?>.png' alt='*'/>
  <?=$user['login']?></b>
-  <div style='display:block!important;visibility:visible!important;opacity:1!important;text-align:center;padding:7px 2px 3px;color:#fff;font-size:13px;font-weight:bold;background:#201b1b;border-top:1px solid #5c5853;margin-top:5px;'>
-    <span style='white-space:nowrap;'><img src='/images/icon/level.png' alt='Уровень'/> Уровень: <?=n_f($footer_user['level'] ?? $user['level'] ?? 0)?></span>
-    <span style='display:inline-block;margin:0 7px;color:#777;'>|</span>
-    <span style='white-space:nowrap;'><img src='/images/icon/silver.png' alt='Серебро'/> Серебро: <?=n_f($footer_user['s'] ?? $user['s'] ?? 0)?></span>
-    <span style='display:inline-block;margin:0 7px;color:#777;'>|</span>
-    <span style='white-space:nowrap;'><img src='/images/icon/gold.png' alt='Золото'/> Золото: <?=n_f($footer_user['g'] ?? $user['g'] ?? 0)?></span>
-  </div>
+  <div align='center'><img src='/images/icon/level.png' alt='*'/> <?=$user['level']?> | <img src='/images/icon/silver.png' alt='*'/> <?=n_f($user['s'])?> серебра | <img src='/images/icon/gold.png' alt='*'/> <?=n_f($user['g'])?> золота</div>
 </div>
 <br/>
 <div align='center'>
