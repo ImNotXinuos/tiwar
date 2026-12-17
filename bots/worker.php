@@ -1234,7 +1234,7 @@ try {
                           FROM quest q WHERE uq.q = q.id AND uq."user" = :user_id
                             AND uq.complete = 0 AND uq.c < q.c AND q.place = 1
                             AND (q.type = 0 OR (q.type = 1 AND :won = TRUE))');
-                        $advanceArenaQuest->execute(array(':user_id' => (int)$bot['user_id'], ':won' => $arenaWon));
+                        $advanceArenaQuest->execute(array(':user_id' => (int)$bot['user_id'], ':won' => $arenaWon ? 'TRUE' : 'FALSE'));
                         $pdo->commit();
 
                         $log->execute(array(
@@ -1453,7 +1453,7 @@ try {
         // Rewards and cooldowns use the same fields as quest.php; completion
         // also advances the Sage Hut chain for the next cycle.
         try {
-            $readyQuestQuery = $pdo->prepare('SELECT uq.q, q._gold, q._plat, q._exp
+            $readyQuestQuery = $pdo->prepare('SELECT uq.q, q.c AS required_count, q._gold, q._plat, q._exp
               FROM user_q uq JOIN quest q ON q.id = uq.q
               WHERE uq."user" = :user_id AND uq.complete = 0 AND uq.c >= q.c AND q.c > 0');
             $readyQuestQuery->execute(array(':user_id' => (int)$bot['user_id']));
@@ -1462,7 +1462,7 @@ try {
                   WHERE "user" = :user_id AND q = :quest_id AND complete = 0 AND c >= :required');
                 $claimQuest->execute(array(
                   ':refresh_at' => $now + 36000, ':user_id' => (int)$bot['user_id'],
-                  ':quest_id' => (int)$readyQuest['q']
+                  ':quest_id' => (int)$readyQuest['q'], ':required' => (int)$readyQuest['required_count']
                 ));
                 if ($claimQuest->rowCount() > 0) {
                     $questReward = $pdo->prepare('UPDATE users SET g = g + :gold, s = s + :silver, exp = exp + :exp WHERE id = :user_id');
