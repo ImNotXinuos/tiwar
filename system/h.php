@@ -483,7 +483,7 @@ if($mail > 0) {
     
     mysql_query('UPDATE `users` SET `level` = `level` + 1,
                                       `exp` = "0",
-                                       `hp` = "'.($user['vit'] * 2).'",
+                                       `hp` = "'.(int)round($user['vit'] * 2).'",
                                        `mp` = "'.$user['mana'].'",
                                         `g` = "'.($user['g'] + $g).'" WHERE `id` = "'.$user['id'].'"');
 
