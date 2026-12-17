@@ -77,7 +77,7 @@ include './system/h.php';
   </a>
   <?php if (!$row) { ?>
   <div class='center'>
-    <div class='button-href'><a href='<?=pet_escape($detailUrl)?>'><span class='left'><span class='right'><p>Купить</p></span></span></a></div>
+    <a class='btn' href='<?=pet_escape($detailUrl)?>'><span class='end'><span class='label'>Посмотреть</span></span></a>
   </div>
   <?php } ?>
 </div>
