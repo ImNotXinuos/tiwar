@@ -2,3 +2,71 @@ body{max-width:550px;font-family:Verdana,Arial,sans-serif;font-size:14px;color:#
 
 /* Quest buttons: prevent menu link padding from distorting the sprite */
 .menuList a.btn.inline{padding:0;vertical-align:middle}
+
+
+/* Original Tiwar career frame, attack button, tournament table and daily pennants.
+   Extracted from the supplied original main.css; image assets load from tiwar.ru. */
+.nbtn1{display:inline-block;height:54px;max-width:240px;min-width:100px;text-decoration:none!important;text-transform:uppercase;text-align:center;color:#fff!important;text-shadow:none;font-size:12px;white-space:nowrap;overflow:hidden;background-image:url("https://tiwar.ru/images/icon/bg-nbtn.png");background-repeat:no-repeat}
+.nbtn1 .lbl{display:block;height:34px;padding-top:20px;background-image:url("https://tiwar.ru/images/icon/bg-nbtn.png");background-repeat:no-repeat}
+.nbtn1 .ico{height:38px;padding:9px 0 7px 10px;text-transform:none}
+.nbtn1 .ico .txt{display:block;padding-top:3px;margin-left:43px}
+.nbtn1 .ico .txt.smpl{padding-top:12px}
+.nbtn1.b_gray{background-position:0 0}
+.nbtn1.b_gray .lbl{background-position:100% -162px}
+.nbtn1.b_green{background-position:0 -54px}
+.nbtn1.b_green .lbl{background-position:100% -216px}
+.nbtn1.b_green2{background-position:0 -324px}
+.nbtn1.b_green2 .lbl{background-position:100% -378px}
+.nbtn1.b_red{background-position:0 -108px}
+.nbtn1.b_red .lbl{background-position:100% -270px}
+.nbtn1 .glow{text-shadow:0 1px 4px rgba(251,247,194,.3),0 -1px 4px rgba(251,247,194,.3),1px 0 4px rgba(251,247,194,.3),-1px 0 4px rgba(251,247,194,.3)}
+.frame{background:url("https://tiwar.ru/images/frame/bg-frame-top.png") 50% 0 no-repeat}
+.frame .wr1{background:url("https://tiwar.ru/images/frame/bg-frame-down.png") 50% 100% no-repeat}
+.frame .wr2{background:url("https://tiwar.ru/images/frame/bg-frame-left.png") 0 0 repeat-y}
+.frame .wr3{background:url("https://tiwar.ru/images/frame/bg-frame-right.png") 100% 0 repeat-y}
+.frame .wr4{background:url("https://tiwar.ru/images/frame/bg-frame-top_left.png") 0 0 no-repeat}
+.frame .wr5{background:url("https://tiwar.ru/images/frame/bg-frame-top_right.png") 100% 0 no-repeat}
+.frame .wr6{background:url("https://tiwar.ru/images/frame/bg-frame-btm_left.png") 0 100% no-repeat}
+.frame .wr7{background:url("https://tiwar.ru/images/frame/bg-frame-btm_right.png") 100% 100% no-repeat}
+.frame .f_sep{background:url("https://tiwar.ru/images/frame/bg-frame-sep.png") 50% 0 no-repeat}
+.frame .swr1{background:url("https://tiwar.ru/images/frame/bg-frame-sep_left.png") 0 0 no-repeat}
+.frame .swr2{background:url("https://tiwar.ru/images/frame/bg-frame-sep_right.png") 100% 0 no-repeat}
+.frame .f_ttl{padding:15px 20px 0;text-align:right}
+.frame .f_pic_l{background:url("https://tiwar.ru/images/frame/bg-frame-pic_left.png") 0 12px no-repeat}
+.frame .f_pic_r{background:url("https://tiwar.ru/images/frame/bg-frame-pic_right.png") 100% 12px no-repeat}
+.frame .f_pic_r_king{background:url("https://tiwar.ru/images/frame/bg-frame-pic_right_king.png") 100% 12px no-repeat}
+.frame .p_sep{padding:15px 20px 10px}
+.tlist{width:100%;padding:0;margin:5px 0;border-spacing:0;background:url("https://tiwar.ru/images/pennon/bg-table-sep.png") 50% 0 no-repeat;background-size:contain}
+.tlist.sep tr{background:url("https://tiwar.ru/images/pennon/bg-table-sep.png") 50% 100% no-repeat;background-size:contain}
+.tlist.sep td{padding:0 5px 3px}
+.pennants{margin:-6px 15px 0;font-size:0;text-align:center}
+.pennon{width:67px;margin:0 auto}
+.pennon .p_ttl{height:16px;padding-top:6px;overflow:hidden;font-size:10px;text-shadow:none}
+.pennon .p_ttl.line2{height:19px!important;padding-top:6px!important;line-height:9px}
+.pennon .p_text{padding-top:2px;overflow:hidden;font-size:10px;text-shadow:none}
+.pennon.p_green .p_text,.pennon.p_green .p_ttl{color:#68cd06}
+.pennon.p_blue .p_text,.pennon.p_blue .p_ttl{color:#7636fc}
+.pennon.p_red .p_text,.pennon.p_red .p_ttl{color:#d05606}
+.pennon .p_open{height:90px}
+.pennon.p_green .p_open{background:url("https://tiwar.ru/images/pennon/bg-pennon_small_green2.png") no-repeat}
+.pennon.p_blue .p_open{background:url("https://tiwar.ru/images/pennon/bg-pennon_small_blue2.png") no-repeat}
+.pennon.p_red .p_open{background:url("https://tiwar.ru/images/pennon/bg-pennon_small_red2.png") no-repeat}
+.pennon .p_close{height:26px}
+.pennon.p_green .p_close{background:url("https://tiwar.ru/images/pennon/bg-pennon_small_green.jpg") no-repeat}
+.pennon.p_blue .p_close{background:url("https://tiwar.ru/images/pennon/bg-pennon_small_blue.jpg") no-repeat}
+.pennon.p_red .p_close{background:url("https://tiwar.ru/images/pennon/bg-pennon_small_red.jpg") no-repeat}
+.pennon.p_green img{border:#6a0 1px solid}
+.pennon .p_ico{margin-top:1px}
+.pennon .p_close .p_ico{display:none}
+@media handheld,screen and (min-width:320px){
+.pennants{margin:-6px 12px 0}.pennon{width:95px}
+.pennon .p_ttl.line2{height:16px!important;padding-top:6px!important;line-height:normal}
+.pennon .p_open{height:86px}
+.pennon.p_green .p_open{background:url("https://tiwar.ru/images/pennon/bg-pennon_medium_green2.png") no-repeat}
+.pennon.p_blue .p_open{background:url("https://tiwar.ru/images/pennon/bg-pennon_medium_blue2.png") no-repeat}
+.pennon.p_red .p_open{background:url("https://tiwar.ru/images/pennon/bg-pennon_medium_red2.png") no-repeat}
+.pennon.p_green .p_close{background:url("https://tiwar.ru/images/pennon/bg-pennon_medium_green.jpg") no-repeat}
+.pennon.p_blue .p_close{background:url("https://tiwar.ru/images/pennon/bg-pennon_medium_blue.jpg") no-repeat}
+.pennon.p_red .p_close{background:url("https://tiwar.ru/images/pennon/bg-pennon_medium_red.jpg") no-repeat}
+.pennon .p_ico{margin-top:-1px}}
+@media handheld,screen and (min-width:380px){.pennon{padding:0 9px;background:url("https://tiwar.ru/images/pennon/bg-pennon_large.png") no-repeat}}
