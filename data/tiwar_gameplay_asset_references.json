@@ -4277,6 +4277,118 @@
       "monster_id": 18,
       "animation_state": "death",
       "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_mag_1",
+      "path": "/images/fault/mag.1.jpg",
+      "source_url": "https://tiwar.ru/images/fault/mag.1.jpg",
+      "media_type": "image",
+      "category": "fault_magician",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_mag_2",
+      "path": "/images/fault/mag.2.jpg",
+      "source_url": "https://tiwar.ru/images/fault/mag.2.jpg",
+      "media_type": "image",
+      "category": "fault_magician",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_mag_3",
+      "path": "/images/fault/mag.3.jpg",
+      "source_url": "https://tiwar.ru/images/fault/mag.3.jpg",
+      "media_type": "image",
+      "category": "fault_magician",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_mag_4",
+      "path": "/images/fault/mag.4.jpg",
+      "source_url": "https://tiwar.ru/images/fault/mag.4.jpg",
+      "media_type": "image",
+      "category": "fault_magician",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_mag_5",
+      "path": "/images/fault/mag.5.jpg",
+      "source_url": "https://tiwar.ru/images/fault/mag.5.jpg",
+      "media_type": "image",
+      "category": "fault_magician",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_mag_6",
+      "path": "/images/fault/mag.6.jpg",
+      "source_url": "https://tiwar.ru/images/fault/mag.6.jpg",
+      "media_type": "image",
+      "category": "fault_magician",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_mag_7",
+      "path": "/images/fault/mag.7.jpg",
+      "source_url": "https://tiwar.ru/images/fault/mag.7.jpg",
+      "media_type": "image",
+      "category": "fault_magician",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_monster_1",
+      "path": "/images/fault/monster.1.jpg",
+      "source_url": "https://tiwar.ru/images/fault/monster.1.jpg",
+      "media_type": "image",
+      "category": "fault_monster",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_monster_2",
+      "path": "/images/fault/monster.2.jpg",
+      "source_url": "https://tiwar.ru/images/fault/monster.2.jpg",
+      "media_type": "image",
+      "category": "fault_monster",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_monster_3",
+      "path": "/images/fault/monster.3.jpg",
+      "source_url": "https://tiwar.ru/images/fault/monster.3.jpg",
+      "media_type": "image",
+      "category": "fault_monster",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_monster_4",
+      "path": "/images/fault/monster.4.jpg",
+      "source_url": "https://tiwar.ru/images/fault/monster.4.jpg",
+      "media_type": "image",
+      "category": "fault_monster",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_monster_5",
+      "path": "/images/fault/monster.5.jpg",
+      "source_url": "https://tiwar.ru/images/fault/monster.5.jpg",
+      "media_type": "image",
+      "category": "fault_monster",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "artifact_icon",
+      "path": "/images/icon/artifact.png",
+      "source_url": "https://tiwar.ru/images/icon/artifact.png",
+      "media_type": "image",
+      "category": "artifact_icon",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "fault_arena_background",
+      "path": "/images/fault/arena_bg.jpg",
+      "source_url": "https://tiwar.ru/images/fault/arena_bg.jpg",
+      "media_type": "image",
+      "category": "fault_arena_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
     }
   ],
   "notes": [
@@ -4292,6 +4404,7 @@
     "32 user-supplied rank preview, coliseum rank/star/wings, and battle background references added.",
     "72 user-supplied battle, background, logo, medal, clanland, seasonal, town HD, frame, pennon, and UI references added.",
     "13 user-supplied item border and stars quest chest decoration references added.",
-    "72 user-supplied campaign monster references added: normal, hit-1, hit-2 and death states for monsters 1-18."
+    "72 user-supplied campaign monster references added: normal, hit-1, hit-2 and death states for monsters 1-18.",
+    "14 user-supplied fault arena magician, monster, artifact icon and arena background references added."
   ]
 }
