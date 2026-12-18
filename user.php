@@ -458,18 +458,21 @@ $all_bonus += bonus($w_8_item['quality']);
   $profilePetCatalog = pet_catalog();
   echo "<div class='menuList'>";
   if (count($profilePets) > 0) {
-    $profilePet = $profilePets[0];
-    $petType = (int)$profilePet['pet_type'];
-    if (isset($profilePetCatalog[$petType])) {
+    foreach ($profilePets as $profilePet) {
+      $petType = (int)$profilePet['pet_type'];
+      if (!isset($profilePetCatalog[$petType])) continue;
       $petInfo = $profilePetCatalog[$petType];
       $petHref = '/petshop/'.(int)$profilePet['id'].'/';
       $petBig = htmlspecialchars($petInfo['big'], ENT_QUOTES, 'UTF-8');
       $petIcon = htmlspecialchars($petInfo['icon'], ENT_QUOTES, 'UTF-8');
       $petName = htmlspecialchars($petInfo['name'], ENT_QUOTES, 'UTF-8');
-      echo "<li><a class='white' href='".$petHref."'><img src='".$petBig."' alt='' height='35' width='35' style='margin-right:3px;float:left;'/><img src='".$petIcon."' alt=''/> <span class='yellow'>".$petName."</span><br/>Сила: ".(int)$profilePet['str']." · Живучесть: ".(int)$profilePet['vit']."<div style='clear:both;'></div></a></li>";
+      $petLevel = max(1, (int)($profilePet['pet_level'] ?? 1));
+      $petBonus = (int)($profilePet['all_bonus'] ?? 0);
+      if ($petLevel >= 80) $petBonus = max($petBonus, 239);
+      echo "<li><a class='white' href='".$petHref."'><img src='".$petBig."' alt='' height='35' width='35' style='margin-right:3px;float:left;'/><img src='".$petIcon."' alt=''/> <span class='yellow'>".$petName."</span><br/>Уровень: ".$petLevel."/80 · Бонус ко всем параметрам: +".$petBonus."<div style='clear:both;'></div></a></li>";
     }
   } else {
-    echo "<li><a class='white' href='/petshop/'><img src='/images/pets/icon.gif' alt=''/><span class='yellow'>Питомец</span><br>У вас нет питомца</a></li>";
+    echo "<li><a class='white' href='/petshop/'><span class='yellow'>Питомцы</span><br>У вас пока нет питомцев</a></li>";
   }
   echo "</div>";
 ?>
