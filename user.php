@@ -180,7 +180,7 @@ $w_8_item = mysql_fetch_array($w_8_item);
   // separately in the pet section below, as on the original Tiwar profile.
   require_once __DIR__.'/system/pets.php';
   $profileActivePet = pet_active((int)$i['id']);
-  $profileMannequinImage = '/manekenimage/'.$i['sex'].'/0/m/'.$w_1['item'].'/'.$w_2['item'].'/'.$w_3['item'].'/'.$w_4['item'].'/'.$w_5['item'].'/'.$w_6['item'].'/'.$w_7['item'].'/'.$w_8['item'].'/886242319.w?6&bg=3&b=&bc=837';
+  $profileMannequinImage = '/manekenImage/'.(int)$i['sex'].'/'.(int)$w_1['item'].'/'.(int)$w_2['item'].'/'.(int)$w_3['item'].'/'.(int)$w_4['item'].'/'.(int)$w_5['item'].'/'.(int)$w_6['item'].'/'.(int)$w_7['item'].'/'.(int)$w_8['item'].'/';
 ?>
   <table cellpadding='0' cellspacing='0'>
   <tr>
