@@ -60,6 +60,30 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && $pdo && $canManage) {
         if (!$pet) {
             $message='У тебя пока нет этого питомца.';
             $pdo->rollBack();
+        } elseif ($action==='level_up') {
+            $currentLevel=max(1,(int)($pet['pet_level'] ?? 1));
+            if ($currentLevel>=80) {
+                $message='Питомец уже достиг максимального 80-го уровня.';
+                $pdo->rollBack();
+            } else {
+                $cost=pet_levelup_cost($currentLevel);
+                $wallet=$pdo->prepare('SELECT g FROM users WHERE id=:uid FOR UPDATE');
+                $wallet->execute([':uid'=>$ownerId]); $gold=(int)$wallet->fetchColumn();
+                if ($gold<$cost) {
+                    $message='Недостаточно GOLD. Нужно: '.number_format($cost,0,'.',' ').'.';
+                    $pdo->rollBack();
+                } else {
+                    $debit=$pdo->prepare('UPDATE users SET g=g-:cost WHERE id=:uid AND g>=:cost');
+                    $debit->execute([':cost'=>$cost,':uid'=>$ownerId]);
+                    if ($debit->rowCount()!==1) throw new RuntimeException('Gold debit failed');
+                    $newLevel=$currentLevel+1;
+                    $newBonus=pet_level_bonus($newLevel);
+                    $upd=$pdo->prepare('UPDATE player_pets SET pet_level=:level, all_bonus=:bonus, level=:level, updated_at=:now WHERE id=:pid AND user_id=:uid');
+                    $upd->execute([':level'=>$newLevel,':bonus'=>$newBonus,':now'=>time(),':pid'=>$petRecordId,':uid'=>$ownerId]);
+                    $pdo->commit();
+                    header('Location: /petshop/'.$petRecordId.'/'); exit;
+                }
+            }
         } elseif ($action==='upgrade') {
             $stat=(string)($_POST['stat'] ?? '');
             if (!isset($gains[$stat])) { throw new RuntimeException('Invalid pet stat'); }
@@ -103,10 +127,14 @@ $title=$info['name']; include './system/h.php';
 <img src='<?=pet_escape($info['icon'])?>' alt=''/> <b><?=pet_escape($info['name'])?></b>
 </div>
 <?php if($message!==''){ ?><div class='block_zero center'><?=pet_escape($message)?></div><?php } ?>
-<?php if($owned){ $petLevel=max(1,(int)($owned['pet_level'] ?? 1)); $petBonus=(int)($owned['all_bonus'] ?? 0); if($petLevel>=80) $petBonus=max($petBonus,239); ?>
+<?php if($owned){ $petLevel=max(1,(int)($owned['pet_level'] ?? 1)); $petBonus=pet_level_bonus($petLevel); $nextLevelCost=$petLevel<80 ? pet_levelup_cost($petLevel) : 0; ?>
 <div class='mini-line'></div>
 <div class='block_zero'>
 <b>Характеристики питомца</b><br/>Уровень: <?=$petLevel?>/80 · Бонус ко всем параметрам: +<?=$petBonus?><br/>
+<?php if($petLevel<80){ ?><div class='mini-line'></div>
+Следующий уровень: +<?=pet_level_bonus($petLevel+1)?> ко всем параметрам<br/>
+<form method='post'><button class='btn' type='submit' name='pet_action' value='level_up'><span class='end'><span class='label'>Повысить уровень за <?=number_format($nextLevelCost,0,'.',' ')?> GOLD</span></span></button></form>
+<?php } else { ?><b>Максимальный уровень достигнут.</b><br/><?php } ?>
 <?php foreach($statNames as $stat=>$label){ $level=max(1,(int)$owned['lvl_'.$stat]); $cost=pet_upgrade_cost($level,$stat); ?>
 <div class='mini-line'></div>
 <?=$label?>: <b><?=number_format((int)$owned[$stat],0,'.',' ')?></b><br/>
