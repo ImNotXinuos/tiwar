@@ -76,7 +76,7 @@ if ($user['news_read'] == '1')
 ?>
 
   <li><a href='/duel/' style='display: block;'><img src='/images/icon/league.png' alt='*'/> Дуэли <?=($user['duel_fights'] > 0 ? '<font color=\'#30c030\'>(+)</font>':'')?></a></li>
-  <li><a href='/career/'><img src='https://tiwar.ru/images/icon/main/arena.png' alt='' width='24' height='24' style='object-fit:contain;'><span>Карьера</span></a></li>
+  <li><a href='/career/'><img class='career-menu-icon' src='https://tiwar.ru/images/icon/main/arena.png' alt=''><span>Карьера</span></a></li>
 
 <?
 
