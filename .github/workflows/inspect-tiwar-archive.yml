@@ -1,0 +1,40 @@
+name: Inspect TiWar pet renderer archive
+
+on:
+  push:
+    branches: [render-alexfox]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render-alexfox
+      - name: Install archive tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+      - name: List pet-related archive files
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="$(find . -maxdepth 1 -type f -iname '*.rar' -print -quit)"
+          test -n "$ARCHIVE"
+          echo "ARCHIVE: $ARCHIVE"
+          7z l -ba "$ARCHIVE" | grep -Ei 'pet|pitom|animal|petimage|\\.w$|\\.php$' | head -300 || true
+      - name: Extract and inspect pet renderer references
+        shell: bash
+        run: |
+          set -euo pipefail
+          ARCHIVE="$(find . -maxdepth 1 -type f -iname '*.rar' -print -quit)"
+          mkdir -p /tmp/tiwar-archive
+          7z x -y -o/tmp/tiwar-archive "$ARCHIVE" >/tmp/tiwar-extract.log
+          echo "EXTRACTED PET-RELATED FILES:"
+          find /tmp/tiwar-archive -type f | grep -Ei 'pet|pitom|animal|petimage|\\.w$' | head -300 || true
+          echo "SOURCE REFERENCES:"
+          grep -RIlE 'petimage|pet\\.w|pet_img|petimage' /tmp/tiwar-archive --include='*.php' --include='*.js' --include='*.html' --include='*.txt' 2>/dev/null | head -100 || true
