@@ -1,10 +1,10 @@
 <?php
 /**
  * Pet system based on the supplied Tiwar source.
- * The profile uses the catalog's known pet.w artwork as a rear layer and places
- * the equipped local mannequin above it. The legacy combined petImage.php
- * endpoint is not used because its original pet.screen values are unavailable;
- * do not invent those filenames from pet slugs.
+ * The profile keeps the equipped character mannequin unchanged and displays
+ * the selected pet's own pet.w artwork separately, matching the original page.
+ * The catalog artwork URLs contain known original renderer parameters; unknown
+ * pet.screen values are not guessed.
  */
 function pet_catalog(): array {
     $art = 'https://tiwar.ru/images/pets/';
