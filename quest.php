@@ -118,7 +118,7 @@ if (isset ($_GET['complete'])) {
 
     // Опыт за выполненное задание также идёт в клан и личный вклад участника.
     if (!empty($clan) && !empty($clan_memb) && (int)$quest['_exp'] > 0) {
-        $quest_clan_exp = (int)$quest['_exp'];
+        $quest_clan_exp = medal_clan_exp_amount((int)$user['id'], (int)$quest['_exp']);
         mysql_query ('UPDATE `clans` SET `exp`=`exp`+' . $quest_clan_exp . ' WHERE `id`="' . (int)$clan['id'] . '"');
         mysql_query ('UPDATE `clan_memb` SET `exp`=`exp`+' . $quest_clan_exp . ' WHERE `id`="' . (int)$clan_memb['id'] . '" AND `user`="' . (int)$user['id'] . '"');
     }
