@@ -37,7 +37,7 @@ if ($attackView) {
     echo '<div class="center block_light"><h2 class="dgreen bold"><img src="https://tiwar.ru/images/icon/2hit.png" alt=""> Победа! <img src="https://tiwar.ru/images/icon/2hit.png" alt=""></h2><div class="separ"></div>Ты занял 1 место<div class="separ"></div><span class="blue">Награда:</span> <img src="https://tiwar.ru/images/icon/silver.png" alt=""> 10\'000\'000 серебра <span class="nwr"><img src="https://tiwar.ru/images/icon/exp.png" alt="exp"> 140 опыта</span><div class="mb5"></div><span class="yellow">Глава 2 открыта!</span></div>';
 }
 if ($takeView) {
-    echo '<div class="center block_light"><h2 class="dgreen bold"><img src="https://tiwar.ru/images/icon/crys/1.png" alt=""> 2 из 3 вымпелов открыты! <img src="https://tiwar.ru/images/icon/crys/1.png" alt=""></h2><div class="separ"></div><span class="blue">Награда:</span> <span class="nwr"><img src="https://tiwar.ru/images/icon/ico-dust.png" alt=""> 3 пыли</span></div>';
+    echo '<div class="center block_light"><h2 class="dgreen bold"><img src="https://tiwar.ru/images/icon/crys/1.png" alt=""> 3 из 3 вымпелов открыты! <img src="https://tiwar.ru/images/icon/crys/1.png" alt=""></h2><div class="separ"></div><span class="blue">Награда:</span> <span class="nwr"><img src="https://tiwar.ru/images/icon/exp.png" alt="exp"> 220 опыта</span></div>';
 }
 
 echo '<div class="mini-line"></div>';
@@ -60,17 +60,21 @@ echo '</tbody></table>';
 echo '</div></div></div></div></div></div></div></div></div></div>';
 
 if ($attackView || $takeView) {
-    echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7 cntr p_sep"><div class="blue">Ежедневная награда</div>Успей забрать за:<span class="nwr orange"><img src="https://tiwar.ru/images/icon/clock.png" alt="">'.($takeView ? '3 ч 44 мин' : '3 ч 45 мин').'</span></div></div></div></div></div></div></div></div>';
+    echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7 cntr p_sep"><div class="blue">Ежедневная награда</div>Новая награда через:<span class="nwr orange"><img src="https://tiwar.ru/images/icon/clock.png" alt="">3 ч 44 мин</span></span></div></div></div></div></div></div></div></div>';
     echo '<div class="pennants">';
     if ($takeView) {
         echo '<div class="w33 ib vat"><div class="pennon p_green"><div class="p_open"><div class="p_ttl">Ресурсы</div><div class="p_ico"><img src="https://tiwar.ru/images/res/8.png" width="35" height="35" alt=""></div><div class="p_text">2</div></div></div></div>';
         echo '<div class="w33 ib vat"><div class="pennon p_red"><div class="p_open"><div class="p_ttl line2">Звездная пыль</div><div class="p_ico"><img src="https://tiwar.ru/images/icon/dust-big.png" width="35" height="35" alt=""></div><div class="p_text">3</div></div></div></div>';
+        echo '<div class="w33 ib vat"><div class="pennon p_blue"><div class="p_open"><div class="p_ttl">Опыт</div><div class="p_ico"><img src="https://tiwar.ru/images/icon/exp-big.png" width="35" height="35" alt=""></div><div class="p_text">220</div></div></div></div>';
     } else {
         echo '<div class="w33 ib vat"><div class="pennon p_green"><div class="p_close"><div class="p_ttl">Ресурсы</div></div></div></div>';
         echo '<div class="w33 ib vat"><div class="pennon p_red"><div class="p_close"><div class="p_ttl line2">Звездная пыль</div></div></div></div>';
     }
-    echo '<div class="w33 ib vat"><div class="pennon p_blue"><div class="p_close"><div class="p_ttl">Опыт</div></div></div></div></div>';
-    echo '<div class="mt5 cntr"><a href="/career/take/?r='.$token.'" class="nbtn1 b_green2 w150p"><span class="lbl glow">Забрать награду</span></a></div>';
+    if (!$takeView) {
+        echo '<div class="w33 ib vat"><div class="pennon p_blue"><div class="p_close"><div class="p_ttl">Опыт</div></div></div></div>';
+        echo '<div class="mt5 cntr"><a href="/career/take/?r='.$token.'" class="nbtn1 b_green2 w150p"><span class="lbl glow">Забрать награду</span></a></div>';
+    }
+    echo '</div>';
 }
 
 echo '<div class="mini-line"></div>';
