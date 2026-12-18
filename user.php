@@ -238,18 +238,8 @@ $w_8_item = mysql_fetch_array($w_8_item);
   if ($profileActivePet) {
     $profilePetName = htmlspecialchars((string)$profileActivePet['name'], ENT_QUOTES, 'UTF-8');
     $profilePetLevel = min(80, max(1, (int)$profileActivePet['level']));
-    $petImageParts = explode('?', (string)$profileActivePet['detail_image'], 2);
-    $petImageParams = explode(',', $petImageParts[1] ?? '');
-    if (count($petImageParams) >= 13) {
-      $petImageParams[0] = (string)(int)$i['sex'];
-      $petImageParams[1] = (string)(int)$profileActivePet['pet_type'];
-      if (isset($profileActivePet['screen'])) $petImageParams[2] = (string)(int)$profileActivePet['screen'];
-      $petEquipment = [$w_1['item'], $w_2['item'], $w_3['item'], $w_4['item'], $w_5['item'], $w_6['item'], $w_7['item'], $w_8['item']];
-      for ($petSlot = 0; $petSlot < 8; $petSlot++) $petImageParams[3 + $petSlot] = (string)(int)$petEquipment[$petSlot];
-      $profilePetImage = 'https://tiwar.ru/petimage/pet.w?'.implode(',', $petImageParams);
-    } else {
-      $profilePetImage = (string)$profileActivePet['detail_image'];
-    }
+    $petEquipment = [$w_1['item'], $w_2['item'], $w_3['item'], $w_4['item'], $w_5['item'], $w_6['item'], $w_7['item'], $w_8['item']];
+    $profilePetImage = pet_image_url($profileActivePet, (int)$i['sex'], $petEquipment);
     $profilePetImage = htmlspecialchars($profilePetImage, ENT_QUOTES, 'UTF-8');
     echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень<br/><img src='".$profilePetImage."' alt='".$profilePetName."'/></div>";
     echo "<div class='mini-line'></div>";
@@ -489,7 +479,7 @@ $all_bonus += bonus($w_8_item['quality']);
     $petIcon = htmlspecialchars($petInfo['icon'], ENT_QUOTES, 'UTF-8');
     $petName = htmlspecialchars($petInfo['name'], ENT_QUOTES, 'UTF-8');
     $petLevel = max(1, (int)$profilePet['level']);
-    $petBonus = 25 + max(0, $petLevel - 1);
+    $petBonus = pet_parameter_bonus(array_merge($profilePet, ['pet_type'=>$petType]));
     echo "<li><a class='white' href='".$petHref."'><img src='".$petBig."' alt='' height='35' width='35' style='margin-right:3px;float:left;'/><img src='".$petIcon."' alt=''/> <span class='yellow'>".$petName."</span><br/>Уровень: ".$petLevel." (<span class='dgreen bold'>+".$petBonus."</span>)<div style='clear:both;'></div></a></li>";
   }
   if (count($profilePets) === 0) {
