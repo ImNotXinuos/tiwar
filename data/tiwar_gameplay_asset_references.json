@@ -2877,6 +2877,582 @@
       "media_type": "image",
       "category": "battle_background",
       "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "battle_bg_altars",
+      "path": "/images/battle/bg-altars.jpg",
+      "source_url": "https://tiwar.ru/images/battle/bg-altars.jpg",
+      "media_type": "image",
+      "category": "battle_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "battle_bg_ct",
+      "path": "/images/battle/bg-ct.jpg",
+      "source_url": "https://tiwar.ru/images/battle/bg-ct.jpg",
+      "media_type": "image",
+      "category": "battle_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "battle_bg_duels",
+      "path": "/images/battle/bg-duels.jpg",
+      "source_url": "https://tiwar.ru/images/battle/bg-duels.jpg",
+      "media_type": "image",
+      "category": "battle_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_1",
+      "path": "/images/bg-1.png",
+      "source_url": "https://tiwar.ru/images/bg-1.png",
+      "media_type": "image",
+      "category": "background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_2",
+      "path": "/images/bg-2.png",
+      "source_url": "https://tiwar.ru/images/bg-2.png",
+      "media_type": "image",
+      "category": "background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_3",
+      "path": "/images/bg-3.png",
+      "source_url": "https://tiwar.ru/images/bg-3.png",
+      "media_type": "image",
+      "category": "background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_4",
+      "path": "/images/bg-4.png",
+      "source_url": "https://tiwar.ru/images/bg-4.png",
+      "media_type": "image",
+      "category": "background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_5",
+      "path": "/images/bg-5.png",
+      "source_url": "https://tiwar.ru/images/bg-5.png",
+      "media_type": "image",
+      "category": "background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_halloween",
+      "path": "/images/bg-halloween.png",
+      "source_url": "https://tiwar.ru/images/bg-halloween.png",
+      "media_type": "image",
+      "category": "seasonal_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "town_background",
+      "path": "/images/town.png",
+      "source_url": "https://tiwar.ru/images/town.png",
+      "media_type": "image",
+      "category": "town_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "newfight_preview",
+      "path": "/images/preview/newfight.jpg",
+      "source_url": "https://tiwar.ru/images/preview/newfight.jpg",
+      "media_type": "image",
+      "category": "preview",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "logo_bitva_titanov",
+      "path": "/images/logo/bitva_titanov.png",
+      "source_url": "https://tiwar.ru/images/logo/bitva_titanov.png",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "logo_3_jpg",
+      "path": "/images/logo/logo3.jpg",
+      "source_url": "https://tiwar.ru/images/logo/logo3.jpg",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "logo_2_jpg",
+      "path": "/images/logo/logo2.jpg",
+      "source_url": "https://tiwar.ru/images/logo/logo2.jpg",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "logo_jpg",
+      "path": "/images/logo.png",
+      "source_url": "https://tiwar.ru/images/logo.png",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "logo_2_png",
+      "path": "/images/logo2.png",
+      "source_url": "https://tiwar.ru/images/logo2.png",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "logo_3_png",
+      "path": "/images/logo3.png",
+      "source_url": "https://tiwar.ru/images/logo3.png",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "battle_logo_bt",
+      "path": "/images/bt.png",
+      "source_url": "https://tiwar.ru/images/bt.png",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "icon_attack",
+      "path": "/images/icon/atk.png",
+      "source_url": "https://tiwar.ru/images/icon/atk.png",
+      "media_type": "image",
+      "category": "game_icon",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "start_image",
+      "path": "/images/start.png",
+      "source_url": "https://tiwar.ru/images/start.png",
+      "media_type": "image",
+      "category": "game_ui",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "icon_vs",
+      "path": "/images/icon/vs.png",
+      "source_url": "https://tiwar.ru/images/icon/vs.png",
+      "media_type": "image",
+      "category": "game_icon",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_1",
+      "path": "/images/medals/24x24/1.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/1.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_2",
+      "path": "/images/medals/24x24/2.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/2.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_3",
+      "path": "/images/medals/24x24/3.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/3.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_4",
+      "path": "/images/medals/24x24/4.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/4.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_5",
+      "path": "/images/medals/24x24/5.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/5.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_6",
+      "path": "/images/medals/24x24/6.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/6.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_7",
+      "path": "/images/medals/24x24/7.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/7.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_8",
+      "path": "/images/medals/24x24/8.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/8.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "medal_24_9",
+      "path": "/images/medals/24x24/9.png",
+      "source_url": "https://tiwar.ru/images/medals/24x24/9.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clanland_chest",
+      "path": "/images/clanland/chest.png",
+      "source_url": "https://tiwar.ru/images/clanland/chest.png",
+      "media_type": "image",
+      "category": "clanland",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_leaves",
+      "path": "/images/bg-leaves.png",
+      "source_url": "https://tiwar.ru/images/bg-leaves.png",
+      "media_type": "image",
+      "category": "seasonal_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_gold",
+      "path": "/images/bg-gold.png",
+      "source_url": "https://tiwar.ru/images/bg-gold.png",
+      "media_type": "image",
+      "category": "background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "background_snow",
+      "path": "/images/bg-snow.png",
+      "source_url": "https://tiwar.ru/images/bg-snow.png",
+      "media_type": "image",
+      "category": "seasonal_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "halloween_preview",
+      "path": "/images/preview/halloween.jpg",
+      "source_url": "https://tiwar.ru/images/preview/halloween.jpg",
+      "media_type": "image",
+      "category": "preview",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "barbarians_image",
+      "path": "/images/barbars.png",
+      "source_url": "https://tiwar.ru/images/barbars.png",
+      "media_type": "image",
+      "category": "gameplay",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "logo_may",
+      "path": "/images/logo/logo_may.jpeg",
+      "source_url": "https://tiwar.ru/images/logo/logo_may.jpeg",
+      "media_type": "image",
+      "category": "logo",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clan_tournament_preview",
+      "path": "/images/town/hd/clantournament.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/clantournament.jpg",
+      "media_type": "image",
+      "category": "town_hd_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "gods_medal",
+      "path": "/images/medals/50x50/gods_medal.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/gods_medal.png",
+      "media_type": "image",
+      "category": "medal",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "rating_preview",
+      "path": "/images/town/hd/rating.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/rating.jpg",
+      "media_type": "image",
+      "category": "town_hd_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "equipment_preview",
+      "path": "/images/preview/equipment.jpg",
+      "source_url": "https://tiwar.ru/images/preview/equipment.jpg",
+      "media_type": "image",
+      "category": "preview",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "christmas_tree_preview",
+      "path": "/images/town/hd/elka.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/elka.jpg",
+      "media_type": "image",
+      "category": "town_hd_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clan_nytree_1",
+      "path": "/images/icon/clan/nytree/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/1.png",
+      "media_type": "image",
+      "category": "clan_tree",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clan_nytree_2",
+      "path": "/images/icon/clan/nytree/2.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/2.png",
+      "media_type": "image",
+      "category": "clan_tree",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clan_nytree_3",
+      "path": "/images/icon/clan/nytree/3.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/3.png",
+      "media_type": "image",
+      "category": "clan_tree",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clan_nytree_4",
+      "path": "/images/icon/clan/nytree/4.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/4.png",
+      "media_type": "image",
+      "category": "clan_tree",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clan_nytree_5",
+      "path": "/images/icon/clan/nytree/5.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/5.png",
+      "media_type": "image",
+      "category": "clan_tree",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "clan_nytree_6",
+      "path": "/images/icon/clan/nytree/6.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/6.png",
+      "media_type": "image",
+      "category": "clan_tree",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "stars_preview",
+      "path": "/images/town/hd/stars.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/stars.jpg",
+      "media_type": "image",
+      "category": "town_hd_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_top",
+      "path": "/images/frame/bg-frame-top.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-top.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_sep",
+      "path": "/images/frame/bg-frame-sep.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-sep.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_down",
+      "path": "/images/frame/bg-frame-down.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-down.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_top_right",
+      "path": "/images/frame/bg-frame-top_right.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-top_right.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_top_left",
+      "path": "/images/frame/bg-frame-top_left.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-top_left.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_btm_left",
+      "path": "/images/frame/bg-frame-btm_left.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-btm_left.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_btm_right",
+      "path": "/images/frame/bg-frame-btm_right.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-btm_right.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_sep_left",
+      "path": "/images/frame/bg-frame-sep_left.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-sep_left.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_sep_right",
+      "path": "/images/frame/bg-frame-sep_right.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-sep_right.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pennon_large",
+      "path": "/images/pennon/bg-pennon_large.png",
+      "source_url": "https://tiwar.ru/images/pennon/bg-pennon_large.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_pic_left",
+      "path": "/images/frame/bg-frame-pic_left.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-pic_left.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "frame_pic_right",
+      "path": "/images/frame/bg-frame-pic_right.png",
+      "source_url": "https://tiwar.ru/images/frame/bg-frame-pic_right.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pennon_medium_blue2",
+      "path": "/images/pennon/bg-pennon_medium_blue2.png",
+      "source_url": "https://tiwar.ru/images/pennon/bg-pennon_medium_blue2.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pennon_medium_red2",
+      "path": "/images/pennon/bg-pennon_medium_red2.png",
+      "source_url": "https://tiwar.ru/images/pennon/bg-pennon_medium_red2.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pennon_medium_green2",
+      "path": "/images/pennon/bg-pennon_medium_green2.png",
+      "source_url": "https://tiwar.ru/images/pennon/bg-pennon_medium_green2.png",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pennon_medium_blue",
+      "path": "/images/pennon/bg-pennon_medium_blue.jpg",
+      "source_url": "https://tiwar.ru/images/pennon/bg-pennon_medium_blue.jpg",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pennon_medium_red",
+      "path": "/images/pennon/bg-pennon_medium_red.jpg",
+      "source_url": "https://tiwar.ru/images/pennon/bg-pennon_medium_red.jpg",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pennon_medium_green",
+      "path": "/images/pennon/bg-pennon_medium_green.jpg",
+      "source_url": "https://tiwar.ru/images/pennon/bg-pennon_medium_green.jpg",
+      "media_type": "image",
+      "category": "ui_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "icon_clock",
+      "path": "/images/icon/clock.png",
+      "source_url": "https://tiwar.ru/images/icon/clock.png",
+      "media_type": "image",
+      "category": "game_icon",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "icon_reward_new",
+      "path": "/images/icon/reward_n.png",
+      "source_url": "https://tiwar.ru/images/icon/reward_n.png",
+      "media_type": "image",
+      "category": "game_icon",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "icon_reward_list",
+      "path": "/images/icon/rlist.png",
+      "source_url": "https://tiwar.ru/images/icon/rlist.png",
+      "media_type": "image",
+      "category": "game_icon",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "stash_preview",
+      "path": "/images/town/hd/stash.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/stash.jpg",
+      "media_type": "image",
+      "category": "town_hd_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "hall_of_fame_preview",
+      "path": "/images/town/hd/challoffame.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/challoffame.jpg",
+      "media_type": "image",
+      "category": "town_hd_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
     }
   ],
   "notes": [
@@ -2889,6 +3465,7 @@
     "22 additional user-supplied mannequin render references added, including male/female variants and five named equipment sets.",
     "60 additional user-supplied female mannequin render references added; source paths and query strings preserved.",
     "18 user-supplied clan coat-of-arms icon references added (gerb 1–18).",
-    "32 user-supplied rank preview, coliseum rank/star/wings, and battle background references added."
+    "32 user-supplied rank preview, coliseum rank/star/wings, and battle background references added.",
+    "72 user-supplied battle, background, logo, medal, clanland, seasonal, town HD, frame, pennon, and UI references added."
   ]
 }
