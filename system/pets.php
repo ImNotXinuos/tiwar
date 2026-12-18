@@ -9,8 +9,8 @@
 function pet_catalog(): array {
     $art = 'https://tiwar.ru/images/pets/';
     return [
-        1 => ['name'=>'Дракон','slug'=>'dragon','big'=>$art.'dragon/big.png','icon'=>$art.'dragon/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,1,1,0,0,0,0,0,0,0,0,2292320330,1','screen'=>1,'price'=>250,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
-        2 => ['name'=>'Гидра','slug'=>'hydra','big'=>$art.'hydra/big.png','icon'=>$art.'hydra/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,2,1,0,0,0,0,0,0,0,0,2962850617,1','screen'=>2,'price'=>500,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
+        1 => ['name'=>'Дракон','slug'=>'dragon','big'=>$art.'dragon/big.png','icon'=>$art.'dragon/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,1,1,0,0,0,0,0,0,0,0,2292320330,1','screen'=>1,'base_bonus'=>25,'price'=>250,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
+        2 => ['name'=>'Гидра','slug'=>'hydra','big'=>$art.'hydra/big.png','icon'=>$art.'hydra/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,2,2,0,0,0,0,0,0,0,0,2962850617,1','screen'=>2,'base_bonus'=>34,'price'=>500,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
         3 => ['name'=>'Цербер','slug'=>'cerberus','big'=>$art.'cerberus/big.png','icon'=>$art.'cerberus/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,3,1,0,0,0,0,0,0,0,0,295700439,1','screen'=>15,'price'=>500,'skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'При атаке твоего героя противником, есть шанс ударить в ответ броней','base_chance'=>7.6],
         4 => ['name'=>'Тигр и Пантера','slug'=>'beast','big'=>$art.'beast/big.png','icon'=>$art.'beast/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,4,1,0,0,0,0,0,0,0,0,3236861407,1','price'=>500,'skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'При атаке твоего героя противником, есть шанс ударить в ответ броней','base_chance'=>7.6],
         5 => ['name'=>'Грифон','slug'=>'griffin','big'=>$art.'griffin/big.png','icon'=>$art.'griffin/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,5,1,0,0,0,0,0,0,0,0,1641484593,1','price'=>500,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
@@ -49,6 +49,34 @@ function pet_owned_list(int $userId): array {
         return [];
     }
 }
+/**
+ * Build the original pet.w URL. The query contains sex, pet type, renderer
+ * screen ID, eight equipped item IDs and renderer/cache flags. Pet level is
+ * intentionally not part of this URL.
+ */
+function pet_image_url(array $pet, int $sex = 0, array $equipment = []): string {
+    $template = (string)($pet['detail_image'] ?? '');
+    $parts = explode('?', $template, 2);
+    if (count($parts) !== 2) return $template;
+    $params = explode(',', $parts[1]);
+    if (count($params) < 13) return $template;
+    $params[0] = (string)($sex === 1 ? 1 : 0);
+    $params[1] = (string)max(1, (int)($pet['pet_type'] ?? 0));
+    if (isset($pet['screen']) && (int)$pet['screen'] > 0) {
+        $params[2] = (string)(int)$pet['screen'];
+    }
+    for ($slot = 0; $slot < 8; $slot++) {
+        $params[3 + $slot] = (string)max(0, (int)($equipment[$slot] ?? 0));
+    }
+    return $parts[0].'?'.implode(',', $params);
+}
+function pet_parameter_bonus(array $pet): int {
+    $catalog = pet_catalog();
+    $type = (int)($pet['pet_type'] ?? 0);
+    $level = min(80, max(1, (int)($pet['level'] ?? 1)));
+    $base = isset($catalog[$type]['base_bonus']) ? (int)$catalog[$type]['base_bonus'] : 25;
+    return $base + $level - 1;
+}
 function pet_active(int $userId): ?array {
     $pdo = _legacy_pg_connect();
     if (!$pdo) return null;
@@ -64,7 +92,7 @@ function pet_active(int $userId): ?array {
         return array_merge($row, $catalog[$type], [
             'level'=>$level,
             'skill_chance'=>round($catalog[$type]['base_chance'] + ($level - 1) * 0.1, 1),
-            'parameter_bonus'=>25 + ($level - 1)
+            'parameter_bonus'=>pet_parameter_bonus(array_merge($row, ['pet_type'=>$type, 'level'=>$level]))
         ]);
     } catch (Throwable $e) {
         return null;
