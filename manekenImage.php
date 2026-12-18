@@ -6,9 +6,6 @@ $g = (int)($_GET['g'] ?? 0);
 if ($g < 0 || $g > 1) $g = 0;
 
 // The bg query parameter accepts pet IDs 0-6 and the original named modes.
-// A missing local background safely falls back to bg/0.png, then to the
-// existing mannequin base image. No external image host is required.
-// Numeric values mirror the six-pet order in system/pets.php.
 $petBackgroundAliases = [
     'dragon' => '1',
     'hydra' => '2',
@@ -35,12 +32,28 @@ if (!$baseImage) {
 
 $width = imagesx($baseImage);
 $height = imagesy($baseImage);
-$backgroundPath = './images/maneken/'.$g.'/bg/'.$bg.'.png';
-if (!is_file($backgroundPath) && $bg !== '0') {
-    $backgroundPath = './images/maneken/'.$g.'/bg/0.png';
+
+// Backgrounds are shared by both character genders in the current asset set.
+// Prefer the selected gender's file, then reuse the other gender's matching
+// background. Only after both exact matches fail do we fall back to bg/0.png.
+$otherGender = $g === 1 ? 0 : 1;
+$backgroundCandidates = [
+    './images/maneken/'.$g.'/bg/'.$bg.'.png',
+    './images/maneken/'.$otherGender.'/bg/'.$bg.'.png',
+];
+if ($bg !== '0') {
+    $backgroundCandidates[] = './images/maneken/'.$g.'/bg/0.png';
+    $backgroundCandidates[] = './images/maneken/'.$otherGender.'/bg/0.png';
+}
+$backgroundPath = null;
+foreach ($backgroundCandidates as $candidate) {
+    if (is_file($candidate)) {
+        $backgroundPath = $candidate;
+        break;
+    }
 }
 
-if (is_file($backgroundPath) && ($backgroundImage = @imagecreatefrompng($backgroundPath))) {
+if ($backgroundPath !== null && ($backgroundImage = @imagecreatefrompng($backgroundPath))) {
     $image = imagecreatetruecolor($width, $height);
     imagealphablending($image, false);
     imagesavealpha($image, true);
