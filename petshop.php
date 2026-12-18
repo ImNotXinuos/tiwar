@@ -13,7 +13,7 @@ $title='Питомцы'; include './system/h.php';
 <div class='block_zero center'>Питомцы (<?=count($owned)?>/6)</div>
 <div class='mini-line'></div>
 <div class='block_zero center'><img src='https://tiwar.ru/images/town/hd/petshop.jpg' alt='' style='display:block;width:100%;height:auto;'/></div>
-<?php if($owned){ foreach($owned as $row){ $type=(int)$row['pet_type']; if(!isset($catalog[$type])) continue; $pet=$catalog[$type]; $level=max(1,(int)($row['pet_level'] ?? 1)); $bonus=(int)($row['all_bonus'] ?? 0); if($level>=80) $bonus=max($bonus,239); ?>
+<?php if($owned){ foreach($owned as $row){ $type=(int)$row['pet_type']; if(!isset($catalog[$type])) continue; $pet=$catalog[$type]; $level=max(1,(int)($row['pet_level'] ?? 1)); $bonus=pet_level_bonus($level); ?>
 <div class='mini-line'></div>
 <div class='block_zero'>
 <a href='/petshop/<?= (int)$row['id'] ?>/' style='display:block;color:inherit;text-decoration:none;'>
