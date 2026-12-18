@@ -287,15 +287,13 @@ setCookie('password', '');
 
 
 
-    // Apply the selected main pet's permanent parameter bonus without changing base user stats.
+    // Add the owned pet's actual five stats; no invented flat bonus or pet level.
     require_once __DIR__.'/pets.php';
     $active_pet = pet_active((int)$user['id']);
     if ($active_pet) {
-      $pet_parameter_bonus = (int)$active_pet['parameter_bonus'];
-      $user['str'] = (int)$user['str'] + $pet_parameter_bonus;
-      $user['vit'] = (int)$user['vit'] + $pet_parameter_bonus;
-      $user['agi'] = (int)$user['agi'] + $pet_parameter_bonus;
-      $user['def'] = (int)$user['def'] + $pet_parameter_bonus;
+      foreach (['str','vit','agi','def','mana'] as $pet_stat) {
+        $user[$pet_stat] = (int)$user[$pet_stat] + (int)$active_pet[$pet_stat];
+      }
     } else {
       $active_pet = null;
     }
