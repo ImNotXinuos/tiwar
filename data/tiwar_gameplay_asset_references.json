@@ -1816,6 +1816,187 @@
       "media_type": "image",
       "category": "mannequin_set",
       "notes": "User-supplied mannequin equipment render reference; generator query preserved."
+    },
+    {
+      "key": "mannequin_male_418_425",
+      "path": "/manekenimage/1/0/m/418/419/420/421/422/423/424/425/746301593.w",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/418/419/420/421/422/423/424/425/746301593.w",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_410_417",
+      "path": "/manekenimage/1/0/m/410/411/412/413/414/415/416/417/610679378.w",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/410/411/412/413/414/415/416/417/610679378.w",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_426_433",
+      "path": "/manekenimage/1/0/m/426/427/428/429/430/431/432/433/4120286154.w",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/426/427/428/429/430/431/432/433/4120286154.w",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_434_441",
+      "path": "/manekenimage/1/0/m/434/435/436/437/438/439/440/441/3413469055.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/434/435/436/437/438/439/440/441/3413469055.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_442_449",
+      "path": "/manekenimage/1/0/m/442/443/444/445/446/447/448/449/3492905349.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/442/443/444/445/446/447/448/449/3492905349.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_450_457",
+      "path": "/manekenimage/1/0/m/450/451/452/453/454/455/456/457/3099300660.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/450/451/452/453/454/455/456/457/3099300660.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_458_465",
+      "path": "/manekenimage/1/0/m/458/459/460/461/462/463/464/465/2963669503.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/458/459/460/461/462/463/464/465/2963669503.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_466_473",
+      "path": "/manekenimage/1/0/m/466/467/468/469/470/471/472/473/1766537900.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/466/467/468/469/470/471/472/473/1766537900.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_female_434_441",
+      "path": "/manekenimage/1/0/f/434/435/436/437/438/439/440/441/2351123046.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/f/434/435/436/437/438/439/440/441/2351123046.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_female_442_449",
+      "path": "/manekenimage/1/0/f/442/443/444/445/446/447/448/449/2540154012.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/f/442/443/444/445/446/447/448/449/2540154012.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_female_450_457",
+      "path": "/manekenimage/1/0/f/450/451/452/453/454/455/456/457/4293770797.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/f/450/451/452/453/454/455/456/457/4293770797.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_female_458_465",
+      "path": "/manekenimage/1/0/f/458/459/460/461/462/463/464/465/4159712486.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/f/458/459/460/461/462/463/464/465/4159712486.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_female_466_473",
+      "path": "/manekenimage/1/0/f/466/467/468/469/470/471/472/473/773658549.w?5",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/f/466/467/468/469/470/471/472/473/773658549.w?5",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_set_justice",
+      "path": "/manekenimage/1/0/m/530/531/532/533/534/535/536/537/1125886096.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/530/531/532/533/534/535/536/537/1125886096.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly.",
+      "name": "Комплект правосудия"
+    },
+    {
+      "key": "mannequin_set_darkness",
+      "path": "/manekenimage/1/0/m/522/523/524/525/526/527/528/529/730970657.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/522/523/524/525/526/527/528/529/730970657.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly.",
+      "name": "Комплект тьмы"
+    },
+    {
+      "key": "mannequin_set_truth",
+      "path": "/manekenimage/1/0/m/538/539/540/541/542/543/544/545/2805719799.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/538/539/540/541/542/543/544/545/2805719799.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly.",
+      "name": "Комплект истины"
+    },
+    {
+      "key": "mannequin_set_devourer",
+      "path": "/manekenimage/1/0/m/546/547/548/549/550/551/552/553/238463086.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/546/547/548/549/550/551/552/553/238463086.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly.",
+      "name": "Комплект пожирателя"
+    },
+    {
+      "key": "mannequin_set_ancients",
+      "path": "/manekenimage/1/0/m/554/555/556/557/558/559/560/561/2617668849.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/554/555/556/557/558/559/560/561/2617668849.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly.",
+      "name": "Комплект древних"
+    },
+    {
+      "key": "mannequin_male_514_521",
+      "path": "/manekenimage/1/0/m/514/515/516/517/518/519/520/521/14409111.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/514/515/516/517/518/519/520/521/14409111.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_514_521_alt",
+      "path": "/manekenimage/0/0/m/514/515/516/517/518/519/520/521/14409111.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/0/0/m/514/515/516/517/518/519/520/521/14409111.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_506_513",
+      "path": "/manekenimage/1/0/m/506/507/508/509/510/511/512/513/2464874760.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/506/507/508/509/510/511/512/513/2464874760.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
+    },
+    {
+      "key": "mannequin_male_506_513_alt",
+      "path": "/manekenimage/0/0/m/506/507/508/509/510/511/512/513/2464874760.w?6",
+      "source_url": "https://tiwar.ru/manekenimage/0/0/m/506/507/508/509/510/511/512/513/2464874760.w?6",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator query preserved exactly."
     }
   ],
   "notes": [
@@ -1824,6 +2005,7 @@
     "Additional league, rune, stash, grade, clan, alchemy and item-image references were supplied by the user. The itemimage URL includes its original query string.",
     "Mannequin pet-render example and newcomp preview URL supplied by user; image contents and exact application behavior were not independently verified.",
     "Four additional user-supplied mannequin equipment render URLs added; generator parameters and query strings are preserved.",
-    "45 additional user-supplied mannequin equipment render references added."
+    "45 additional user-supplied mannequin equipment render references added.",
+    "22 additional user-supplied mannequin render references added, including male/female variants and five named equipment sets."
   ]
 }
