@@ -47,8 +47,8 @@ These are the pet portrait images used by the pet catalog, not confirmed charact
 
 ## Local background asset status
 
-The repository currently has `images/maneken/1/bg/0.png` through `4.png`. There are no confirmed local files for pet backgrounds 5 and 6, and no confirmed local scene-mode files for `battle`, `arena`, `coliseum`, or `altars`.
+The repository currently has `images/maneken/1/bg/0.png` through `4.png`. Visual inspection of these files confirms that `bg/1.png` through `bg/4.png` are complete mannequin scene renders with the character already painted into the scene; they are not empty background plates. `bg/0.png` is byte-identical to `images/maneken/1.png`, the plain mannequin. The renderer therefore uses a selected scene PNG as the image canvas directly and overlays equipment only; it must not paint the base mannequin over those complete scene renders. There are no confirmed local files for pet backgrounds 5 and 6, and no confirmed local scene-mode files for `battle`, `arena`, `coliseum`, or `altars`.
 
-Background lookup checks the selected gender's directory first, then the other gender's directory. This lets both character genders reuse the existing shared backgrounds without duplicating image files. If the requested mode is missing for both genders, the renderer falls back to `bg/0.png`; if no background exists, it uses the original mannequin base image.
+Background lookup checks the selected gender's directory first, then the other gender's directory. This lets both character genders reuse the existing shared scenes without duplicating image files. If the requested mode is missing for both genders, the renderer falls back to `bg/0.png`; if no scene exists, it uses the original mannequin base image. Equipment layers are then composited over the selected complete scene.
 
 The supplied original generator URL is a dynamic render endpoint, not a set of static background-image URLs. The clone's `bg` parameter support is implemented in this PR; the original six scene layers still need to be identified separately before all six can be reproduced locally.
