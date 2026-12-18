@@ -67,7 +67,7 @@ RewriteRule ^campaign/lose/?$ campaign.php?action=lose [L,QSA,NC]
 RewriteRule ^campaign/attack/[0-9]+/?$ campaign.php?action=fight&attack=1 [L,QSA,NC]
 RewriteRule ^campaign/end/[0-9]+/?$ campaign.php?action=lose [L,QSA,NC]
 
-# Character enhancement routes.
+# Career tournament routes.\nRewriteRule ^career/attack/?$ career.php?action=attack [L,QSA,NC]\n\n# Character enhancement routes.
 RewriteRule ^effshop/blessing/?$ effshop.php?action=blessing [L,QSA,NC]
 RewriteRule ^effshop/([0-9]+)/?$ effshop.php?action=effect&id=$1 [L,QSA,NC]
 
