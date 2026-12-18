@@ -176,27 +176,24 @@ $w_8_item = mysql_fetch_array($w_8_item);
 ?>
 
 <?
-  // The original pet.w generator returns the complete character + pet render.
+  // Original combined character + pet renderer from the supplied Tiwar profile source.
   require_once __DIR__.'/system/pets.php';
   $profileActivePet = pet_active((int)$i['id']);
   $profilePetImage = '';
-  if ($profileActivePet) {
-    $profilePetParts = explode(',', (string)parse_url((string)$profileActivePet['detail_image'], PHP_URL_QUERY));
-    if (count($profilePetParts) >= 13) {
-      $profilePetParts[0] = '0';
-      $profilePetParts[1] = (string)(int)$profileActivePet['pet_type'];
-      $profilePetParts[2] = (string)min(80, max(1, (int)$profileActivePet['level']));
-      $profilePetEquipment = [
-        $w_1['item'] ?? 0, $w_2['item'] ?? 0,
-        $w_3['item'] ?? 0, $w_4['item'] ?? 0,
-        $w_5['item'] ?? 0, $w_6['item'] ?? 0,
-        $w_7['item'] ?? 0, $w_8['item'] ?? 0
-      ];
-      for ($profilePetSlot = 0; $profilePetSlot < 8; $profilePetSlot++) {
-        $profilePetParts[3 + $profilePetSlot] = (string)(int)$profilePetEquipment[$profilePetSlot];
-      }
-      $profilePetImage = 'https://tiwar.ru/petimage/pet.w?'.implode(',', $profilePetParts);
-    }
+  if ($profileActivePet && !empty($profileActivePet['screen'])) {
+    $profilePetQuery = [
+      'sex' => (int)$i['sex'],
+      'w_1' => (int)($w_1['item'] ?? 0),
+      'w_2' => (int)($w_2['item'] ?? 0),
+      'w_3' => (int)($w_3['item'] ?? 0),
+      'w_4' => (int)($w_4['item'] ?? 0),
+      'w_5' => (int)($w_5['item'] ?? 0),
+      'w_6' => (int)($w_6['item'] ?? 0),
+      'w_7' => (int)($w_7['item'] ?? 0),
+      'w_8' => (int)($w_8['item'] ?? 0),
+      'pet' => (string)$profileActivePet['screen']
+    ];
+    $profilePetImage = 'https://tiwar.ru/petImage.php?'.http_build_query($profilePetQuery, '', '&', PHP_QUERY_RFC3986);
   }
 ?>
   <table cellpadding='0' cellspacing='0'>
