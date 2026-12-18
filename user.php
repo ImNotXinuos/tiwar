@@ -175,9 +175,33 @@ $w_8_item = mysql_fetch_array($w_8_item);
 
 ?>
 
+<?
+  // The original pet.w generator returns the complete character + pet render.
+  require_once __DIR__.'/system/pets.php';
+  $profileActivePet = pet_active((int)$i['id']);
+  $profilePetImage = '';
+  if ($profileActivePet) {
+    $profilePetParts = explode(',', (string)parse_url((string)$profileActivePet['detail_image'], PHP_URL_QUERY));
+    if (count($profilePetParts) >= 13) {
+      $profilePetParts[0] = '0';
+      $profilePetParts[1] = (string)(int)$profileActivePet['pet_type'];
+      $profilePetParts[2] = (string)min(80, max(1, (int)$profileActivePet['level']));
+      $profilePetEquipment = [
+        $w_1['item'] ?? 0, $w_2['item'] ?? 0,
+        $w_3['item'] ?? 0, $w_4['item'] ?? 0,
+        $w_5['item'] ?? 0, $w_6['item'] ?? 0,
+        $w_7['item'] ?? 0, $w_8['item'] ?? 0
+      ];
+      for ($profilePetSlot = 0; $profilePetSlot < 8; $profilePetSlot++) {
+        $profilePetParts[3 + $profilePetSlot] = (string)(int)$profilePetEquipment[$profilePetSlot];
+      }
+      $profilePetImage = 'https://tiwar.ru/petimage/pet.w?'.implode(',', $profilePetParts);
+    }
+  }
+?>
   <table cellpadding='0' cellspacing='0'>
   <tr>
-  <td><img src='/manekenImage/<?=$i['sex']?>/<?=$w_1['item']?>/<?=$w_2['item']?>/<?=$w_3['item']?>/<?=$w_4['item']?>/<?=$w_5['item']?>/<?=$w_6['item']?>/<?=$w_7['item']?>/<?=$w_8['item']?>/' alt='*'/>
+  <td><img src='<?= $profilePetImage !== '' ? htmlspecialchars($profilePetImage, ENT_QUOTES, 'UTF-8') : '/manekenImage/'.$i['sex'].'/'.$w_1['item'].'/'.$w_2['item'].'/'.$w_3['item'].'/'.$w_4['item'].'/'.$w_5['item'].'/'.$w_6['item'].'/'.$w_7['item'].'/'.$w_8['item'].'/'; ?>' alt='*'/>
  </td>
   <td valign='top' style='padding: 5px 0px 0px 5px;'>
 
@@ -227,32 +251,11 @@ $w_8_item = mysql_fetch_array($w_8_item);
   }
 ?>
 <?
-  // Original Tiwar pet renderer: mode, pet type, level, 8 equipped item IDs, token, flag.
-  require_once __DIR__.'/system/pets.php';
-  $profileActivePet = pet_active((int)$i['id']);
   if ($profileActivePet) {
-    $profilePetLevel = max(1, min(80, (int)$profileActivePet['level']));
     $profilePetName = htmlspecialchars((string)$profileActivePet['name'], ENT_QUOTES, 'UTF-8');
-    $profilePetIcon = htmlspecialchars((string)$profileActivePet['icon'], ENT_QUOTES, 'UTF-8');
-    $profilePetParts = explode(',', (string)parse_url((string)$profileActivePet['detail_image'], PHP_URL_QUERY));
-    if (count($profilePetParts) >= 13) {
-      $profilePetParts[0] = '0';
-      $profilePetParts[1] = (string)(int)$profileActivePet['pet_type'];
-      $profilePetParts[2] = (string)$profilePetLevel;
-      $profilePetEquipment = [
-        $w_1['item'] ?? 0, $w_2['item'] ?? 0,
-        $w_3['item'] ?? 0, $w_4['item'] ?? 0,
-        $w_5['item'] ?? 0, $w_6['item'] ?? 0,
-        $w_7['item'] ?? 0, $w_8['item'] ?? 0
-      ];
-      for ($petSlot = 0; $petSlot < 8; $petSlot++) {
-        $profilePetParts[3 + $petSlot] = (string)(int)$profilePetEquipment[$petSlot];
-      }
-      $profilePetImage = 'https://tiwar.ru/petimage/pet.w?'.implode(',', $profilePetParts);
-      $profilePetImage = htmlspecialchars($profilePetImage, ENT_QUOTES, 'UTF-8');
-      echo "<div class='block_zero'><img src='".$profilePetIcon."' alt=''/> <b class='yellow'>".$profilePetName."</b>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень<br/><div class='center'><img src='".$profilePetImage."' alt='".$profilePetName."' style='max-width:100%;height:auto;'/></div></div>";
-      echo "<div class='mini-line'></div>";
-    }
+    $profilePetLevel = min(80, max(1, (int)$profileActivePet['level']));
+    echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень</div>";
+    echo "<div class='mini-line'></div>";
   }
 ?>
 <?
