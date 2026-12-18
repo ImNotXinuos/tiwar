@@ -505,10 +505,193 @@
       "source_url": "https://tiwar.ru/images/gifts/newyear/6.png",
       "media_type": "image/png",
       "category": "gift"
+    },
+    {
+      "key": "league_0",
+      "path": "/images/league/l0.png",
+      "source_url": "https://tiwar.ru/images/league/l0.png",
+      "media_type": "image/png",
+      "category": "league"
+    },
+    {
+      "key": "league_1",
+      "path": "/images/league/l1.png",
+      "source_url": "https://tiwar.ru/images/league/l1.png",
+      "media_type": "image/png",
+      "category": "league"
+    },
+    {
+      "key": "league_2",
+      "path": "/images/league/l2.png",
+      "source_url": "https://tiwar.ru/images/league/l2.png",
+      "media_type": "image/png",
+      "category": "league"
+    },
+    {
+      "key": "league_3",
+      "path": "/images/league/l3.png",
+      "source_url": "https://tiwar.ru/images/league/l3.png",
+      "media_type": "image/png",
+      "category": "league"
+    },
+    {
+      "key": "league_4",
+      "path": "/images/league/l4.png",
+      "source_url": "https://tiwar.ru/images/league/l4.png",
+      "media_type": "image/png",
+      "category": "league"
+    },
+    {
+      "key": "league_5",
+      "path": "/images/league/l5.png",
+      "source_url": "https://tiwar.ru/images/league/l5.png",
+      "media_type": "image/png",
+      "category": "league"
+    },
+    {
+      "key": "clan_building",
+      "path": "/images/icon/clan/building.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/building.png",
+      "media_type": "image/png",
+      "category": "clan"
+    },
+    {
+      "key": "alchemy_league",
+      "path": "/images/alchemy/league.png",
+      "source_url": "https://tiwar.ru/images/alchemy/league.png",
+      "media_type": "image/png",
+      "category": "alchemy"
+    },
+    {
+      "key": "rune_str",
+      "path": "/images/runes/str.png",
+      "source_url": "https://tiwar.ru/images/runes/str.png",
+      "media_type": "image/png",
+      "category": "rune"
+    },
+    {
+      "key": "rune_vit",
+      "path": "/images/runes/vit.png",
+      "source_url": "https://tiwar.ru/images/runes/vit.png",
+      "media_type": "image/png",
+      "category": "rune"
+    },
+    {
+      "key": "rune_def",
+      "path": "/images/runes/def.png",
+      "source_url": "https://tiwar.ru/images/runes/def.png",
+      "media_type": "image/png",
+      "category": "rune"
+    },
+    {
+      "key": "rune_agi",
+      "path": "/images/runes/agi.png",
+      "source_url": "https://tiwar.ru/images/runes/agi.png",
+      "media_type": "image/png",
+      "category": "rune"
+    },
+    {
+      "key": "item_177_variant",
+      "path": "/itemimage/177/0/0/1922747888.w?3",
+      "source_url": "https://tiwar.ru/itemimage/177/0/0/1922747888.w?3",
+      "media_type": "image/png",
+      "category": "item_image"
+    },
+    {
+      "key": "stash_0",
+      "path": "/images/stash/0.png",
+      "source_url": "https://tiwar.ru/images/stash/0.png",
+      "media_type": "image/png",
+      "category": "stash"
+    },
+    {
+      "key": "stash_1",
+      "path": "/images/stash/1.png",
+      "source_url": "https://tiwar.ru/images/stash/1.png",
+      "media_type": "image/png",
+      "category": "stash"
+    },
+    {
+      "key": "clan_chest",
+      "path": "/images/icon/clan/chest.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/chest.png",
+      "media_type": "image/png",
+      "category": "clan"
+    },
+    {
+      "key": "grade_big_1",
+      "path": "/images/icon/grade/big/1.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/big/1.png",
+      "media_type": "image/png",
+      "category": "grade"
+    },
+    {
+      "key": "grade_big_2",
+      "path": "/images/icon/grade/big/2.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/big/2.png",
+      "media_type": "image/png",
+      "category": "grade"
+    },
+    {
+      "key": "grade_big_3",
+      "path": "/images/icon/grade/big/3.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/big/3.png",
+      "media_type": "image/png",
+      "category": "grade"
+    },
+    {
+      "key": "grade_big_4",
+      "path": "/images/icon/grade/big/4.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/big/4.png",
+      "media_type": "image/png",
+      "category": "grade"
+    },
+    {
+      "key": "grade_big_5",
+      "path": "/images/icon/grade/big/5.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/big/5.png",
+      "media_type": "image/png",
+      "category": "grade"
+    },
+    {
+      "key": "grade_big_6",
+      "path": "/images/icon/grade/big/6.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/big/6.png",
+      "media_type": "image/png",
+      "category": "grade"
+    },
+    {
+      "key": "alchemy_1",
+      "path": "/images/alchemy/1.png",
+      "source_url": "https://tiwar.ru/images/alchemy/1.png",
+      "media_type": "image/png",
+      "category": "alchemy"
+    },
+    {
+      "key": "alchemy_2",
+      "path": "/images/alchemy/2.png",
+      "source_url": "https://tiwar.ru/images/alchemy/2.png",
+      "media_type": "image/png",
+      "category": "alchemy"
+    },
+    {
+      "key": "alchemy_3",
+      "path": "/images/alchemy/3.png",
+      "source_url": "https://tiwar.ru/images/alchemy/3.png",
+      "media_type": "image/png",
+      "category": "alchemy"
+    },
+    {
+      "key": "alchemy_4",
+      "path": "/images/alchemy/4.png",
+      "source_url": "https://tiwar.ru/images/alchemy/4.png",
+      "media_type": "image/png",
+      "category": "alchemy"
     }
   ],
   "notes": [
     "URLs are stored as references only; source image files are not copied into the project.",
-    "Reference names and paths are preserved as supplied; availability and intended UI placement have not been independently verified."
+    "Reference names and paths are preserved as supplied; availability and intended UI placement have not been independently verified.",
+    "Additional league, rune, stash, grade, clan, alchemy and item-image references were supplied by the user. The itemimage URL includes its original query string."
   ]
 }
