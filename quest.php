@@ -114,7 +114,14 @@ if (isset ($_GET['complete'])) {
     
     
     mysql_query ('UPDATE `user_q` SET `complete`="1", `time`="' . ( time () + $set['time'] ) . '" WHERE (`user`="' . $user['id'] . '") AND (`q`="' . $quest['id'] . '")');
-    mysql_query ('UPDATE `users` SET `g`=`g`+' . $quest['_gold'] . ', `plat`=`plat`+' . $quest['_plat'] . ', `exp`=`exp`+' . $quest['_exp'] . ' WHERE (`id`="' . $user['id'] . '")');
+    mysql_query ('UPDATE `users` SET `g`=`g`+' . (int)$quest['_gold'] . ', `plat`=`plat`+' . (int)$quest['_plat'] . ', `exp`=`exp`+' . (int)$quest['_exp'] . ' WHERE (`id`="' . (int)$user['id'] . '")');
+
+    // Опыт за выполненное задание также идёт в клан и личный вклад участника.
+    if (!empty($clan) && !empty($clan_memb) && (int)$quest['_exp'] > 0) {
+        $quest_clan_exp = (int)$quest['_exp'];
+        mysql_query ('UPDATE `clans` SET `exp`=`exp`+' . $quest_clan_exp . ' WHERE `id`="' . (int)$clan['id'] . '"');
+        mysql_query ('UPDATE `clan_memb` SET `exp`=`exp`+' . $quest_clan_exp . ' WHERE `id`="' . (int)$clan_memb['id'] . '" AND `user`="' . (int)$user['id'] . '"');
+    }
 
 
 
@@ -180,7 +187,7 @@ else {
         
         if ($user_q['c']==$quest['c']) {
         
-            echo '<a href="/quest.php?complete=' . $quest['id'] . '"><input type="submit" value="Завершить задание"/></a>';
+            echo '<a class="btn" href="/quest/?complete=' . (int)$quest['id'] . '"><span class="end"><span class="label">Завершить задание</span></span></a>';
         
         }
         else {
@@ -207,7 +214,7 @@ else {
                     $self = 'undying';
                 break;
             }
-            echo '<a href="/' . $self . '.php"><input type="submit" value="Перейти к выполнению"/></a>';
+            echo '<a class="btn" href="/' . $self . '/"><span class="end"><span class="label">Перейти к выполнению</span></span></a>';
         
         }
         
