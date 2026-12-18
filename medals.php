@@ -69,7 +69,7 @@ function medal_bar($value, $max) {
         <?php echo medal_bar($boss_wins, 5); ?>
         <div class="mb10"></div>
         <div class="center">
-            <span class="grey">Бои с боссами пока не подключены в этой сборке.</span>
+            <a class="btn" href="/campaign/"><span class="end"><span class="label">Перейти к выполнению</span></span></a>
         </div>
     </div>
 
