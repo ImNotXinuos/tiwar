@@ -191,7 +191,7 @@ $w_8_item = mysql_fetch_array($w_8_item);
   <td>
   <? if ($profilePetBackdrop !== '') { ?>
     <div class='profile-pet-composite' style='display:grid;position:relative;width:240px;max-width:100%;height:320px;overflow:hidden;place-items:center;'>
-      <img src='<?=$profilePetBackdrop;?>' alt='' style='grid-area:1/1;width:240px;max-width:100%;height:320px;object-fit:contain;z-index:1;'/>
+      <img src='<?=$profilePetBackdrop;?>' alt='' onerror='this.style.display="none";' style='grid-area:1/1;width:240px;max-width:100%;height:320px;object-fit:contain;z-index:1;'/>
       <img src='<?=htmlspecialchars($profileMannequinImage, ENT_QUOTES, 'UTF-8');?>' alt='*' style='grid-area:1/1;width:240px;max-width:100%;height:320px;object-fit:contain;z-index:2;'/>
     </div>
   <? } else { ?>
