@@ -1,10 +1,10 @@
 <?php
 /**
  * Pet system based on the supplied Tiwar source.
- * IMPORTANT: the original combined petImage.php renderer requires pet.screen
- * from the legacy `pet` table. That value is not present in the supplied source
- * excerpts, so it must not be guessed from the pet slug. Until exact values are
- * imported, the profile safely falls back to the local mannequin renderer.
+ * The profile uses the catalog's known pet.w artwork as a rear layer and places
+ * the equipped local mannequin above it. The legacy combined petImage.php
+ * endpoint is not used because its original pet.screen values are unavailable;
+ * do not invent those filenames from pet slugs.
  */
 function pet_catalog(): array {
     $art = 'https://tiwar.ru/images/pets/';
