@@ -5,53 +5,32 @@ RewriteEngine On
 # Composite character image: /manekenImage/sex/w1/w2/w3/w4/w5/w6/w7/w8/
 RewriteRule ^manekenImage/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/?$ manekenImage.php?g=$1&w_1=$2&w_2=$3&w_3=$4&w_4=$5&w_5=$6&w_6=$7&w_7=$8&w_8=$9 [L,QSA,NC]
 
-# Inventory sections: the legacy inv.php uses place=0 for bag and place=1 for chest.
+# Inventory sections
 RewriteRule ^inv/bag/?$ inv.php?place=0 [L,QSA,NC]
 RewriteRule ^inv/chest/?$ inv.php?place=1 [L,QSA,NC]
 RewriteRule ^inv/wear/([0-9]+)/?$ inv.php?wear=$1 [L,QSA,NC]
 RewriteRule ^inv/unwear/([0-9]+)/?$ inv.php?unwear=$1 [L,QSA,NC]
 RewriteRule ^inv/move/([0-9]+)/([0-9]+)/?$ inv.php?move=$1&id=$2 [L,QSA,NC]
-
-# Shop category route: /shop/1/, /shop/2/, etc. -> shop.php?quality=N
 RewriteRule ^shop/([0-9]+)/?$ shop.php?quality=$1 [L,QSA,NC]
-
-# Player ability page: /ability/PLAYER_ID/ and /ability/PLAYER_ID/ABILITY_ID/
 RewriteRule ^ability/([0-9]+)/([0-9]+)/?$ ability.php?id=$1&ability=$2 [L,QSA,NC]
 RewriteRule ^ability/([0-9]+)/?$ ability.php?id=$1 [L,QSA,NC]
-
-# Pet shop and original-style pet detail pages: /pet/PLAYER_ID/PET_ID/
 RewriteRule ^petshop/([0-9]+)/?$ pet.php?record=$1 [L,QSA,NC]
 RewriteRule ^petshop/?$ petshop.php [L,QSA,NC]
 RewriteRule ^pet/([0-9]+)/([1-6])/?$ pet.php?owner=$1&id=$2 [L,QSA,NC]
 RewriteRule ^pet/([1-6]+)/?$ pet.php?id=$1 [L,QSA,NC]
-
-# Clan entry points used by the original HTML.
 RewriteRule ^clan/create/?$ clans.php?action=create [L,QSA,NC]
 RewriteRule ^clanrating/wantedToClan/?$ clan_wanted.php [L,QSA,NC]
 RewriteRule ^clanrating/rating/?$ clans.php [L,QSA,NC]
 RewriteRule ^clanrating/?$ clanrating.php [L,QSA,NC]
-
-# Clan creation form: /clans/create/ -> clans.php?action=create
 RewriteRule ^clans/create/?$ clans.php?action=create [L,QSA,NC]
-
-# Nested routes used by the legacy game pages.
-# Forum sections and topics.
 RewriteRule ^forum/sub/([0-9]+)/?$ forum.php?sub=$1 [L,QSA,NC]
 RewriteRule ^forum/topic/([0-9]+)/?$ forum.php?topic=$1 [L,QSA,NC]
-
-# Clan sections and member management.
 RewriteRule ^clan/memb/([0-9]+)/?$ clan.php?action=memb&memb=$1 [L,QSA,NC]
 RewriteRule ^clan/(money|built)/?$ clan.php?action=$1 [L,QSA,NC]
-
-# Chat, player search, and rating filters.
 RewriteRule ^chat/clan/?$ chat.php?clan=1 [L,QSA,NC]
 RewriteRule ^online/search/?$ online.php?action=search [L,QSA,NC]
 RewriteRule ^rating/(duel|coliseum)/?$ rating.php?sort=$1 [L,QSA,NC]
-
-# Clan expedition battle.
 RewriteRule ^clanland/bitva/?$ clanland.php?go=bitva [L,QSA,NC]
-
-# Campaign actions.
 RewriteRule ^campaign/go/?$ campaign.php?go=1 [L,QSA,NC]
 RewriteRule ^campaign/sent/(stone|grass)/?$ campaign.php?action=sent&$1=1 [L,QSA,NC]
 RewriteRule ^campaign/sent/?$ campaign.php?action=sent [L,QSA,NC]
@@ -67,49 +46,36 @@ RewriteRule ^campaign/lose/?$ campaign.php?action=lose [L,QSA,NC]
 RewriteRule ^campaign/attack/[0-9]+/?$ campaign.php?action=fight&attack=1 [L,QSA,NC]
 RewriteRule ^campaign/end/[0-9]+/?$ campaign.php?action=lose [L,QSA,NC]
 
-# Career tournament routes.\nRewriteRule ^career/attack/?$ career.php?action=attack [L,QSA,NC]\n\n# Character enhancement routes.
+# Career tournament and daily reward routes
+RewriteRule ^career/attack/?$ career.php?action=attack [L,QSA,NC]
+RewriteRule ^career/take/?$ career.php?action=take [L,QSA,NC]
+
 RewriteRule ^effshop/blessing/?$ effshop.php?action=blessing [L,QSA,NC]
 RewriteRule ^effshop/([0-9]+)/?$ effshop.php?action=effect&id=$1 [L,QSA,NC]
-
-# Equipment set details: /complect/39/ -> complect.php?id=39
 RewriteRule ^complect/([0-9]+)/?$ complect.php?id=$1 [L,QSA,NC]
-
-# Nested legacy routes with parameters.
-# Equipment page for a specific player.
 RewriteRule ^equip/([0-9]+)/?$ equip.php?id=$1 [L,QSA,NC]
-
 RewriteRule ^lab/([^/]+)/?$ lab.php?action=$1 [L,QSA,NC]
 RewriteRule ^trade/exchange/([0-9]+)/?$ trade.php?action=exchange&g=$1 [L,QSA,NC]
 RewriteRule ^trade/exchange/?$ trade.php?action=exchange [L,QSA,NC]
 RewriteRule ^user/([0-9]+)/?$ user.php?id=$1 [L,QSA,NC]
 RewriteRule ^item/([0-9]+)/?$ item.php?id=$1 [L,QSA,NC]
 RewriteRule ^itemshop/([0-9]+)/?$ itemshop.php?id=$1 [L,QSA,NC]
-
-# Nested routes for the forge (action, inventory ID, optional rune ID).
 RewriteRule ^smith/([^/]+)/([0-9]+)/([0-9]+)/?$ smith.php?action=$1&id=$2&rune=$3 [L,QSA,NC]
 RewriteRule ^smith/([^/]+)/([0-9]+)/?$ smith.php?action=$1&id=$2 [L,QSA,NC]
 RewriteRule ^smith/([^/]+)/?$ smith.php?action=$1 [L,QSA,NC]
-
-# Admin panel routes.
 RewriteRule ^adm/acc/yes/([0-9]+)/?$ adm.php?action=acc&yes=$1 [L,QSA,NC]
 RewriteRule ^adm/ban/list/?$ adm.php?action=ban&list=1 [L,QSA,NC]
 RewriteRule ^adm/([^/]+)/([^/]+)/?$ adm.php?action=$1&$2=1 [L,QSA,NC]
 RewriteRule ^adm/([^/]+)/?$ adm.php?action=$1 [L,QSA,NC]
-
-# Legacy registration link: /start/0 -> start.php?ref=0
 RewriteRule ^start/([^/]+)/?$ start.php?ref=$1 [L,QSA,NC]
 
-# Generic numeric detail pages; do not shadow real files/directories or special routes.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([A-Za-z0-9_-]+)/([0-9]+)/?$ $1.php?id=$2 [L,QSA,NC]
-
-# Legacy one-segment game pages; leave existing files and folders untouched.
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([A-Za-z0-9_-]+)/?$ $1.php [L,QSA,NC]
 
-# Prevent stale browser cache from hiding game images and styles.
 <IfModule mod_headers.c>
     <FilesMatch "\\.(png|jpe?g|gif|webp|svg|css)$">
         Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
