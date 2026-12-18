@@ -98,13 +98,22 @@ try {
 $level = $owned ? min(80, max(1,(int)$owned['level'])) : 1;
 $chance = pet_skill_chance(array_merge($petInfo, ['pet_type'=>$type, 'level'=>$level]));
 $bonus = pet_parameter_bonus(array_merge($petInfo, ['pet_type'=>$type, 'level'=>$level]));
+$imageOwner = mysql_fetch_array(mysql_query('SELECT sex,w_1,w_2,w_3,w_4,w_5,w_6,w_7,w_8 FROM users WHERE id = "'.(int)$displayOwnerId.'"'));
+$petEquipment = [];
+for ($slot = 1; $slot <= 8; $slot++) {
+    $equippedId = (int)($imageOwner['w_'.$slot] ?? 0);
+    $equippedRow = $equippedId > 0 ? mysql_fetch_array(mysql_query('SELECT item FROM inv WHERE user = "'.(int)$displayOwnerId.'" AND id = "'.$equippedId.'"')) : false;
+    $petEquipment[] = (int)($equippedRow['item'] ?? 0);
+}
+$imageSex = (int)($imageOwner['sex'] ?? 0);
+$petImageUrl = pet_image_url(array_merge($petInfo, ['pet_type'=>$type]), $imageSex, $petEquipment);
 $nextCost = $owned ? pet_training_cost($level) : null;
 $title = $petInfo['name'];
 include './system/h.php';
 ?>
 <div class='main'>
 <div class='block_zero center'>
-  <img src='<?=pet_escape(pet_image_url(array_merge($petInfo, ['pet_type'=>$type]), (int)($user['sex'] ?? 0)))?>' alt='<?=pet_escape($petInfo['name'])?>' onerror="this.onerror=null;this.src='<?=pet_escape($petInfo['big'])?>';" style='display:block;width:auto;max-width:100%;max-height:180px;object-fit:contain;margin:0 auto;'/><br/>
+  <img src='<?=pet_escape($petImageUrl)?>' alt='<?=pet_escape($petInfo['name'])?>' onerror="this.onerror=null;this.src='<?=pet_escape($petInfo['big'])?>';" style='display:block;width:auto;max-width:100%;max-height:180px;object-fit:contain;margin:0 auto;'/><br/>
   <img src='<?=pet_escape($petInfo['icon'])?>' alt=''/> <b><?=pet_escape($petInfo['name'])?></b><br/>
   Уровень: <b><?=$level?></b><br/>
   <span class='dgreen'>+<?=$bonus?> к параметрам</span>
