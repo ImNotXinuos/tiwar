@@ -24,7 +24,7 @@ switch($_GET['action']) {
 <div class='main' style='word-wrap:break-word;'>
   <div class='center'>
     <div class='block_zero'>
-      <img src='/images/town/hd/lab2.jpg' width='100%' alt=''/>
+      <img src='https://tiwar.ru/images/town/hd/lab2.jpg' width='100%' alt=''/>
     </div>
     <div class='dot-line'></div>
     <div class='block_zero'>
