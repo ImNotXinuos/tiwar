@@ -3,13 +3,13 @@
  * Pet system based on the supplied Tiwar source.
  * The profile keeps the equipped character mannequin unchanged and displays
  * the selected pet's own pet.w artwork separately, matching the original page.
- * The catalog artwork URLs contain known original renderer parameters; unknown
- * pet.screen values are not guessed.
+ * The third pet.w query parameter is the pet renderer's screen ID, not its level.
+ * Only screen IDs confirmed from original profile URLs are explicitly recorded.
  */
 function pet_catalog(): array {
     $art = 'https://tiwar.ru/images/pets/';
     return [
-        1 => ['name'=>'Дракон','slug'=>'dragon','big'=>$art.'dragon/big.png','icon'=>$art.'dragon/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,1,1,0,0,0,0,0,0,0,0,2292320330,1','price'=>250,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
+        1 => ['name'=>'Дракон','slug'=>'dragon','big'=>$art.'dragon/big.png','icon'=>$art.'dragon/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,1,1,0,0,0,0,0,0,0,0,2292320330,1','screen'=>1,'price'=>250,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
         2 => ['name'=>'Гидра','slug'=>'hydra','big'=>$art.'hydra/big.png','icon'=>$art.'hydra/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,2,1,0,0,0,0,0,0,0,0,2962850617,1','price'=>500,'skill'=>'double_strike','skill_name'=>'Двойной удар','skill_desc'=>'Дает шанс нанести сразу 2 удара','base_chance'=>5.1],
         3 => ['name'=>'Цербер','slug'=>'cerberus','big'=>$art.'cerberus/big.png','icon'=>$art.'cerberus/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,3,1,0,0,0,0,0,0,0,0,295700439,1','screen'=>15,'price'=>500,'skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'При атаке твоего героя противником, есть шанс ударить в ответ броней','base_chance'=>7.6],
         4 => ['name'=>'Тигр и Пантера','slug'=>'beast','big'=>$art.'beast/big.png','icon'=>$art.'beast/icon.png','detail_image'=>'https://tiwar.ru/petimage/pet.w?2,4,1,0,0,0,0,0,0,0,0,3236861407,1','price'=>500,'skill'=>'counter_strike','skill_name'=>'Ответный удар','skill_desc'=>'При атаке твоего героя противником, есть шанс ударить в ответ броней','base_chance'=>7.6],
