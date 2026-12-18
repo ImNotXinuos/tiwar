@@ -230,3 +230,15 @@
 - [ ] [`images/effects/12.png`](https://tiwar.ru/images/effects/12.png)
 
 Эти ссылки найдены в исходниках проекта. Их HTTP-статус пока не установлен из-за ошибки DNS в среде проверки.
+
+
+## Дополнительные пути из остальных PHP-файлов
+
+Проверены оставшиеся доступные PHP-шаблоны и системные файлы. Ниже — ссылки, которые встречаются в исходниках и отсутствуют в текущем дереве GitHub; дубликаты из предыдущих разделов исключены:
+
+- [ ] [`images/icon/g.png`](https://tiwar.ru/images/icon/g.png)
+- [ ] [`images/town/hd/sage.jpg`](https://tiwar.ru/images/town/hd/sage.jpg)
+- [ ] [`images/plat.png`](https://tiwar.ru/images/plat.png)
+- [ ] [`images/css/bg.png`](https://tiwar.ru/images/css/bg.png)
+
+Некоторые изображения формируются динамически или могут быть старыми ссылками. HTTP-доступность этих URL отдельно не подтверждена: среда проверки не разрешает DNS-разрешение tiwar.ru.
