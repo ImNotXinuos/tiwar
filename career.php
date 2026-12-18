@@ -23,21 +23,23 @@ while ($row = mysql_fetch_array($players)) {
 $total = count($ranking);
 if ($position < 1) $position = $total + 1;
 
-// This screen reproduces the supplied post-victory state. Rewards and level progression
-// are not granted here; they require the original tournament reward rules.
 $start = max(0, $position - 5);
 $shown = array_slice($ranking, $start, 5);
-$attackView = (isset($_GET['action']) && $_GET['action'] === 'attack');
-$chapter = $attackView ? 2 : 1;
+$action = isset($_GET['action']) ? $_GET['action'] : '';
+$attackView = ($action === 'attack');
+$takeView = ($action === 'take');
+$chapter = ($attackView || $takeView) ? 2 : 1;
 $attempts = 0;
-$race = max(0, min(5, (int)$user['r']));
-$login = htmlspecialchars($user['login'], ENT_QUOTES, 'UTF-8');
 $token = mt_rand(10000000, 99999999);
 
 if ($attackView) {
     echo '<div class="block_outer center boss-level-message"><img src="https://tiwar.ru/images/icon/2hit.png" alt=""> <span class="dgreen bold">Поздравляем!</span> <img src="https://tiwar.ru/images/icon/2hit.png" alt=""><div class="separ"></div>Ты получил <span class="dgreen">3</span> уровень!<br><span class="blue">Награда:</span> <img src="https://tiwar.ru/images/icon/gold.png" alt=""> 15 золота</div>';
     echo '<div class="center block_light"><h2 class="dgreen bold"><img src="https://tiwar.ru/images/icon/2hit.png" alt=""> Победа! <img src="https://tiwar.ru/images/icon/2hit.png" alt=""></h2><div class="separ"></div>Ты занял 1 место<div class="separ"></div><span class="blue">Награда:</span> <img src="https://tiwar.ru/images/icon/silver.png" alt=""> 10\'000\'000 серебра <span class="nwr"><img src="https://tiwar.ru/images/icon/exp.png" alt="exp"> 140 опыта</span><div class="mb5"></div><span class="yellow">Глава 2 открыта!</span></div>';
 }
+if ($takeView) {
+    echo '<div class="center block_light"><h2 class="dgreen bold"><img src="https://tiwar.ru/images/icon/crys/1.png" alt=""> 1 из 3 вымпелов открыт! <img src="https://tiwar.ru/images/icon/crys/1.png" alt=""></h2><div class="separ"></div><span class="blue">Награда:</span> <span class="nwr"><img src="https://tiwar.ru/images/icon/res/8.png" alt=""> Аир (2 <span class="blue">шт.</span>)</span></div>';
+}
+
 echo '<div class="mini-line"></div>';
 echo '<div class="center blue mt5">Займи 1 место в турнире, чтобы открыть новую главу!</div>';
 echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7">';
@@ -57,9 +59,15 @@ foreach ($shown as $index => $entry) {
 echo '</tbody></table>';
 echo '</div></div></div></div></div></div></div></div></div></div>';
 
-if ($attackView) {
-    echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7 cntr p_sep"><div class="blue">Ежедневная награда</div>Успей забрать за:<span class="nwr orange"><img src="https://tiwar.ru/images/icon/clock.png" alt="">3 ч 47 мин</span></div></div></div></div></div></div></div></div>';
-    echo '<div class="pennants"><div class="w33 ib vat"><div class="pennon p_green"><div class="p_close"><div class="p_ttl">Ресурсы</div></div></div></div><div class="w33 ib vat"><div class="pennon p_red"><div class="p_close"><div class="p_ttl line2">Звездная пыль</div></div></div></div><div class="w33 ib vat"><div class="pennon p_blue"><div class="p_close"><div class="p_ttl">Опыт</div></div></div></div></div>';
+if ($attackView || $takeView) {
+    echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7 cntr p_sep"><div class="blue">Ежедневная награда</div>Успей забрать за:<span class="nwr orange"><img src="https://tiwar.ru/images/icon/clock.png" alt="">3 ч 45 мин</span></div></div></div></div></div></div></div></div>';
+    echo '<div class="pennants">';
+    if ($takeView) {
+        echo '<div class="w33 ib vat"><div class="pennon p_green"><div class="p_open"><div class="p_ttl">Ресурсы</div><div class="p_ico"><img src="https://tiwar.ru/images/res/8.png" width="35" height="35" alt=""></div><div class="p_text">2</div></div></div></div>';
+    } else {
+        echo '<div class="w33 ib vat"><div class="pennon p_green"><div class="p_close"><div class="p_ttl">Ресурсы</div></div></div></div>';
+    }
+    echo '<div class="w33 ib vat"><div class="pennon p_red"><div class="p_close"><div class="p_ttl line2">Звездная пыль</div></div></div></div><div class="w33 ib vat"><div class="pennon p_blue"><div class="p_close"><div class="p_ttl">Опыт</div></div></div></div></div>';
     echo '<div class="mt5 cntr"><a href="/career/take/?r='.$token.'" class="nbtn1 b_green2 w150p"><span class="lbl glow">Забрать награду</span></a></div>';
 }
 
