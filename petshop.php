@@ -67,10 +67,10 @@ include './system/h.php';
     <img src='<?=pet_escape($pet['icon'])?>' alt=''/> <b><?=pet_escape($pet['name'])?></b><br/>
     <?php if ($row) { ?>
       Уровень: <b><?=((int)$row['level'])?></b><br/>
-      <span class='dgreen'>+<?=25 + max(0,(int)$row['level']-1)?> к параметрам</span><br/>
+      <span class='dgreen'>+<?=pet_parameter_bonus(array_merge($row, ['pet_type'=>$id]))?> к параметрам</span><br/>
       <?=!empty($row['is_main']) ? "<span class='green'>Основной питомец</span>" : "<span class='blue'>Подробнее и выбрать основным</span>"?>
     <?php } else { ?>
-      Уровень: 1<br/><span class='dgreen'>+25 к параметрам</span><br/>
+      Уровень: 1<br/><span class='dgreen'>+<?=pet_parameter_bonus(['pet_type'=>$id,'level'=>1])?> к параметрам</span><br/>
     <?php } ?>
     <div style='clear:both;'></div>
   </a>
