@@ -8,9 +8,21 @@ if ($g < 0 || $g > 1) $g = 0;
 // The bg query parameter accepts pet IDs 0-6 and the original named modes.
 // A missing local background safely falls back to bg/0.png, then to the
 // existing mannequin base image. No external image host is required.
-$allowedBackgrounds = ['0', '1', '2', '3', '4', '5', '6', 'battle', 'arena', 'coliseum', 'altars'];
+// Numeric values mirror the six-pet order in system/pets.php.
+$petBackgroundAliases = [
+    'dragon' => '1',
+    'hydra' => '2',
+    'cerberus' => '3',
+    'beast' => '4',
+    'tiger' => '4',
+    'panther' => '4',
+    'griffin' => '5',
+    'phoenix' => '6',
+];
+$namedBackgrounds = ['battle', 'arena', 'coliseum', 'altars'];
 $bg = strtolower(trim((string)($_GET['bg'] ?? '0')));
-if (!in_array($bg, $allowedBackgrounds, true)) $bg = '0';
+if (isset($petBackgroundAliases[$bg])) $bg = $petBackgroundAliases[$bg];
+if (!preg_match('/^[0-6]$/', $bg) && !in_array($bg, $namedBackgrounds, true)) $bg = '0';
 
 $basePath = './images/maneken/'.$g.'.png';
 if (!is_file($basePath)) $basePath = './images/maneken/0.png';
