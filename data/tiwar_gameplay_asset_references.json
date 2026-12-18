@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "purpose": "User-supplied TiWar altar, medal, gold, effect, alchemy, resource, pet, clan decoration and gift image references.",
+  "references": [
+    {
+      "key": "altar_str",
+      "path": "/images/altars/str.png",
+      "source_url": "https://tiwar.ru/images/altars/str.png",
+      "media_type": "image/png",
+      "category": "altar"
+    },
+    {
+      "key": "altar_vit",
+      "path": "/images/altars/vit.png",
+      "source_url": "https://tiwar.ru/images/altars/vit.png",
+      "media_type": "image/png",
+      "category": "altar"
+    },
+    {
+      "key": "altar_agi",
+      "path": "/images/altars/agi.png",
+      "source_url": "https://tiwar.ru/images/altars/agi.png",
+      "media_type": "image/png",
+      "category": "altar"
+    },
+    {
+      "key": "altar_def",
+      "path": "/images/altars/def.png",
+      "source_url": "https://tiwar.ru/images/altars/def.png",
+      "media_type": "image/png",
+      "category": "altar"
+    },
+    {
+      "key": "medal_1",
+      "path": "/images/medals/50x50/1.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/1.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_2",
+      "path": "/images/medals/50x50/2.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/2.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_3",
+      "path": "/images/medals/50x50/3.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/3.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_4",
+      "path": "/images/medals/50x50/4.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/4.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_5",
+      "path": "/images/medals/50x50/5.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/5.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_6",
+      "path": "/images/medals/50x50/6.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/6.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_7",
+      "path": "/images/medals/50x50/7.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/7.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_8",
+      "path": "/images/medals/50x50/8.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/8.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "medal_9",
+      "path": "/images/medals/50x50/9.png",
+      "source_url": "https://tiwar.ru/images/medals/50x50/9.png",
+      "media_type": "image/png",
+      "category": "medal"
+    },
+    {
+      "key": "gold_0",
+      "path": "/images/gold/0.png",
+      "source_url": "https://tiwar.ru/images/gold/0.png",
+      "media_type": "image/png",
+      "category": "gold_effect"
+    },
+    {
+      "key": "gold_minus_1",
+      "path": "/images/gold/-1.png",
+      "source_url": "https://tiwar.ru/images/gold/-1.png",
+      "media_type": "image/png",
+      "category": "gold_effect"
+    },
+    {
+      "key": "gold_minus_2",
+      "path": "/images/gold/-2.png",
+      "source_url": "https://tiwar.ru/images/gold/-2.png",
+      "media_type": "image/png",
+      "category": "gold_effect"
+    },
+    {
+      "key": "gold_minus_3",
+      "path": "/images/gold/-3.png",
+      "source_url": "https://tiwar.ru/images/gold/-3.png",
+      "media_type": "image/png",
+      "category": "gold_effect"
+    },
+    {
+      "key": "gold_minus_4",
+      "path": "/images/gold/-4.png",
+      "source_url": "https://tiwar.ru/images/gold/-4.png",
+      "media_type": "image/png",
+      "category": "gold_effect"
+    },
+    {
+      "key": "effect_10",
+      "path": "/images/effects/10.png",
+      "source_url": "https://tiwar.ru/images/effects/10.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_11",
+      "path": "/images/effects/11.png",
+      "source_url": "https://tiwar.ru/images/effects/11.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_12",
+      "path": "/images/effects/12.png",
+      "source_url": "https://tiwar.ru/images/effects/12.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_28_6",
+      "path": "/images/effects/28_6.png",
+      "source_url": "https://tiwar.ru/images/effects/28_6.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_27_6",
+      "path": "/images/effects/27_6.png",
+      "source_url": "https://tiwar.ru/images/effects/27_6.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_28_5",
+      "path": "/images/effects/28_5.png",
+      "source_url": "https://tiwar.ru/images/effects/28_5.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_27_5",
+      "path": "/images/effects/27_5.png",
+      "source_url": "https://tiwar.ru/images/effects/27_5.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_28_4",
+      "path": "/images/effects/28_4.png",
+      "source_url": "https://tiwar.ru/images/effects/28_4.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_27_4",
+      "path": "/images/effects/27_4.png",
+      "source_url": "https://tiwar.ru/images/effects/27_4.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_28_3",
+      "path": "/images/effects/28_3.png",
+      "source_url": "https://tiwar.ru/images/effects/28_3.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_27_3",
+      "path": "/images/effects/27_3.png",
+      "source_url": "https://tiwar.ru/images/effects/27_3.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_28_2",
+      "path": "/images/effects/28_2.png",
+      "source_url": "https://tiwar.ru/images/effects/28_2.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_27_2",
+      "path": "/images/effects/27_2.png",
+      "source_url": "https://tiwar.ru/images/effects/27_2.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_28_1",
+      "path": "/images/effects/28_1.png",
+      "source_url": "https://tiwar.ru/images/effects/28_1.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "effect_27_1",
+      "path": "/images/effects/27_1.png",
+      "source_url": "https://tiwar.ru/images/effects/27_1.png",
+      "media_type": "image/png",
+      "category": "effect"
+    },
+    {
+      "key": "alchemy_default",
+      "path": "/images/alchemy/default.png",
+      "source_url": "https://tiwar.ru/images/alchemy/default.png",
+      "media_type": "image/png",
+      "category": "alchemy"
+    },
+    {
+      "key": "alchemy_potion",
+      "path": "/images/alchemy/potion.png",
+      "source_url": "https://tiwar.ru/images/alchemy/potion.png",
+      "media_type": "image/png",
+      "category": "alchemy"
+    },
+    {
+      "key": "resource_stone",
+      "path": "/images/res/stone.png",
+      "source_url": "https://tiwar.ru/images/res/stone.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_grass",
+      "path": "/images/res/grass.png",
+      "source_url": "https://tiwar.ru/images/res/grass.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_1",
+      "path": "/images/res/1.png",
+      "source_url": "https://tiwar.ru/images/res/1.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_2",
+      "path": "/images/res/2.png",
+      "source_url": "https://tiwar.ru/images/res/2.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_3",
+      "path": "/images/res/3.png",
+      "source_url": "https://tiwar.ru/images/res/3.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_4",
+      "path": "/images/res/4.png",
+      "source_url": "https://tiwar.ru/images/res/4.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_5",
+      "path": "/images/res/5.png",
+      "source_url": "https://tiwar.ru/images/res/5.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_6",
+      "path": "/images/res/6.png",
+      "source_url": "https://tiwar.ru/images/res/6.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_7",
+      "path": "/images/res/7.png",
+      "source_url": "https://tiwar.ru/images/res/7.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_8",
+      "path": "/images/res/8.png",
+      "source_url": "https://tiwar.ru/images/res/8.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "resource_9",
+      "path": "/images/res/9.png",
+      "source_url": "https://tiwar.ru/images/res/9.png",
+      "media_type": "image/png",
+      "category": "resource"
+    },
+    {
+      "key": "pet_dragon_big",
+      "path": "/images/pets/dragon/big.png",
+      "source_url": "https://tiwar.ru/images/pets/dragon/big.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pet_hydra_big",
+      "path": "/images/pets/hydra/big.png",
+      "source_url": "https://tiwar.ru/images/pets/hydra/big.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pet_beast_big",
+      "path": "/images/pets/beast/big.png",
+      "source_url": "https://tiwar.ru/images/pets/beast/big.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pet_cerberus_big",
+      "path": "/images/pets/cerberus/big.png",
+      "source_url": "https://tiwar.ru/images/pets/cerberus/big.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pet_griffin_big",
+      "path": "/images/pets/griffin/big.png",
+      "source_url": "https://tiwar.ru/images/pets/griffin/big.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pet_phoenix_big",
+      "path": "/images/pets/phoenix/big.png",
+      "source_url": "https://tiwar.ru/images/pets/phoenix/big.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "clan_nytree_ico_1",
+      "path": "/images/icon/clan/nytree/ico/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/ico/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_ico_2",
+      "path": "/images/icon/clan/nytree/ico/2.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/ico/2.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_ico_3",
+      "path": "/images/icon/clan/nytree/ico/3.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/ico/3.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_ico_4",
+      "path": "/images/icon/clan/nytree/ico/4.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/ico/4.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_ico_5",
+      "path": "/images/icon/clan/nytree/ico/5.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/ico/5.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_ico_6",
+      "path": "/images/icon/clan/nytree/ico/6.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/ico/6.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_1",
+      "path": "/images/icon/clan/nytree/toys/1/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/1/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_2",
+      "path": "/images/icon/clan/nytree/toys/2/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/2/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_3",
+      "path": "/images/icon/clan/nytree/toys/3/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/3/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_4",
+      "path": "/images/icon/clan/nytree/toys/4/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/4/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_5",
+      "path": "/images/icon/clan/nytree/toys/5/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/5/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_6",
+      "path": "/images/icon/clan/nytree/toys/6/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/6/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_7",
+      "path": "/images/icon/clan/nytree/toys/7/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/7/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "clan_nytree_toy_8",
+      "path": "/images/icon/clan/nytree/toys/8/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toys/8/1.png",
+      "media_type": "image/png",
+      "category": "clan_decoration"
+    },
+    {
+      "key": "gift_newyear_1",
+      "path": "/images/gifts/newyear/1.png",
+      "source_url": "https://tiwar.ru/images/gifts/newyear/1.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "gift_newyear_2",
+      "path": "/images/gifts/newyear/2.png",
+      "source_url": "https://tiwar.ru/images/gifts/newyear/2.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "gift_newyear_3",
+      "path": "/images/gifts/newyear/3.png",
+      "source_url": "https://tiwar.ru/images/gifts/newyear/3.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "gift_newyear_4",
+      "path": "/images/gifts/newyear/4.png",
+      "source_url": "https://tiwar.ru/images/gifts/newyear/4.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "gift_newyear_5",
+      "path": "/images/gifts/newyear/5.png",
+      "source_url": "https://tiwar.ru/images/gifts/newyear/5.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "gift_newyear_6",
+      "path": "/images/gifts/newyear/6.png",
+      "source_url": "https://tiwar.ru/images/gifts/newyear/6.png",
+      "media_type": "image/png",
+      "category": "gift"
+    }
+  ],
+  "notes": [
+    "URLs are stored as references only; source image files are not copied into the project.",
+    "Reference names and paths are preserved as supplied; availability and intended UI placement have not been independently verified."
+  ]
+}
