@@ -175,9 +175,37 @@ $w_8_item = mysql_fetch_array($w_8_item);
 
 ?>
 
+<?
+  // Use the original Tiwar pet.w scene renderer. Its query accepts the character
+  // sex, pet type/level, and all eight equipped item IDs, rendering one coherent
+  // character-plus-pet scene rather than stacking two opaque images.
+  require_once __DIR__.'/system/pets.php';
+  $profileActivePet = pet_active((int)$i['id']);
+  $profileMannequinImage = '/manekenImage/'.$i['sex'].'/'.$w_1['item'].'/'.$w_2['item'].'/'.$w_3['item'].'/'.$w_4['item'].'/'.$w_5['item'].'/'.$w_6['item'].'/'.$w_7['item'].'/'.$w_8['item'].'/';
+  if ($profileActivePet) {
+    $profilePetArgs = [
+      (int)$i['sex'],
+      (int)$profileActivePet['pet_type'],
+      (int)$profileActivePet['level'],
+      (int)$w_1['item'], (int)$w_2['item'], (int)$w_3['item'], (int)$w_4['item'],
+      (int)$w_5['item'], (int)$w_6['item'], (int)$w_7['item'], (int)$w_8['item'],
+      time(),
+      1
+    ];
+    $profilePetScene = 'https://tiwar.ru/petimage/pet.w?'.implode(',', $profilePetArgs);
+  } else {
+    $profilePetScene = '';
+  }
+  $profilePetScene = $profilePetScene !== '' ? htmlspecialchars($profilePetScene, ENT_QUOTES, 'UTF-8') : '';
+?>
   <table cellpadding='0' cellspacing='0'>
   <tr>
-  <td><img src='/manekenImage/<?=$i['sex']?>/<?=$w_1['item']?>/<?=$w_2['item']?>/<?=$w_3['item']?>/<?=$w_4['item']?>/<?=$w_5['item']?>/<?=$w_6['item']?>/<?=$w_7['item']?>/<?=$w_8['item']?>/' alt='*'/>
+  <td>
+  <? if ($profilePetScene !== '') { ?>
+    <img src='<?=$profilePetScene;?>' alt='*' onerror='this.onerror=null;this.src="<?=htmlspecialchars($profileMannequinImage, ENT_QUOTES, 'UTF-8');?>";'/>
+  <? } else { ?>
+    <img src='<?=htmlspecialchars($profileMannequinImage, ENT_QUOTES, 'UTF-8');?>' alt='*'/>
+  <? } ?>
  </td>
   <td valign='top' style='padding: 5px 0px 0px 5px;'>
 
@@ -226,13 +254,15 @@ $w_8_item = mysql_fetch_array($w_8_item);
 <?
   }
 ?>
-
-</div>
-
-<div class='mini-line'></div>
-
 <?
-
+  if ($profileActivePet) {
+    $profilePetName = htmlspecialchars((string)$profileActivePet['name'], ENT_QUOTES, 'UTF-8');
+    $profilePetLevel = min(80, max(1, (int)$profileActivePet['level']));
+    echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень</div>";
+    echo "<div class='mini-line'></div>";
+  }
+?>
+<?
   $equips = 0;
 
   if($i['w_1']) {
