@@ -17,9 +17,10 @@ include './system/h.php';
         Выполняй задания, собирай трофеи и реликвии
     </div>
     <div class="mini-line"></div>
-    <div class="block_zero center" style="padding:14px 5px;">
-        <div class="title">Хижина мудреца</div>
-        <span class="small grey">Место испытаний, наград и достижений героя</span>
+    <div class="center">
+        <div class="block_zero">
+            <img src="https://tiwar.ru/images/town/hd/sage.jpg" width="100%" alt="Хижина мудреца">
+        </div>
     </div>
     <div class="mini-line"></div>
     <div class="menuList">
