@@ -67,16 +67,19 @@ function pet_owned_list(int $userId): array {
         return $q->fetchAll(PDO::FETCH_ASSOC) ?: [];
     } catch (Throwable $e) { return []; }
 }
+function pet_level_bonus(int $level): int {
+    $level = max(1, min(80, $level));
+    // Project balance (not an original TiWar formula): reaches exactly +239 at level 80.
+    return (int)floor(($level * 239) / 80);
+}
+function pet_levelup_cost(int $currentLevel): int {
+    // Project balance: 500 GOLD per current pet level for the next level.
+    return max(1, min(79, $currentLevel)) * 500;
+}
 function pet_total_bonus(int $userId): int {
-    $rows = pet_owned_list($userId);
     $total = 0;
-    foreach ($rows as $row) {
-        $level = (int)($row['pet_level'] ?? 1);
-        // Original source confirms +239 to every parameter at level 80.
-        // Intermediate-level progression is not documented, so do not invent it.
-        $bonus = (int)($row['all_bonus'] ?? 0);
-        if ($level >= 80) $bonus = max($bonus, 239);
-        $total += $bonus;
+    foreach (pet_owned_list($userId) as $row) {
+        $total += pet_level_bonus((int)($row['pet_level'] ?? 1));
     }
     return $total;
 }
