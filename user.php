@@ -180,7 +180,7 @@ $w_8_item = mysql_fetch_array($w_8_item);
   // separately in the pet section below, as on the original Tiwar profile.
   require_once __DIR__.'/system/pets.php';
   $profileActivePet = pet_active((int)$i['id']);
-  $profileMannequinImage = '/manekenimage/'.$i['sex'].'/0/m/'.$w_1['item'].'/'.$w_2['item'].'/'.$w_3['item'].'/'.$w_4['item'].'/'.$w_5['item'].'/'.$w_6['item'].'/'.$w_7['item'].'/'.$w_8['item'].'/';
+  $profileMannequinImage = '/manekenimage/'.$i['sex'].'/0/m/'.$w_1['item'].'/'.$w_2['item'].'/'.$w_3['item'].'/'.$w_4['item'].'/'.$w_5['item'].'/'.$w_6['item'].'/'.$w_7['item'].'/'.$w_8['item'].'/886242319.w?6&bg=3&b=&bc=837';
 ?>
   <table cellpadding='0' cellspacing='0'>
   <tr>
@@ -238,7 +238,19 @@ $w_8_item = mysql_fetch_array($w_8_item);
   if ($profileActivePet) {
     $profilePetName = htmlspecialchars((string)$profileActivePet['name'], ENT_QUOTES, 'UTF-8');
     $profilePetLevel = min(80, max(1, (int)$profileActivePet['level']));
-    $profilePetImage = htmlspecialchars((string)$profileActivePet['detail_image'], ENT_QUOTES, 'UTF-8');
+    $petImageParts = explode('?', (string)$profileActivePet['detail_image'], 2);
+    $petImageParams = explode(',', $petImageParts[1] ?? '');
+    if (count($petImageParams) >= 13) {
+      $petImageParams[0] = (string)(int)$i['sex'];
+      $petImageParams[1] = (string)(int)$profileActivePet['pet_type'];
+      if (isset($profileActivePet['screen'])) $petImageParams[2] = (string)(int)$profileActivePet['screen'];
+      $petEquipment = [$w_1['item'], $w_2['item'], $w_3['item'], $w_4['item'], $w_5['item'], $w_6['item'], $w_7['item'], $w_8['item']];
+      for ($petSlot = 0; $petSlot < 8; $petSlot++) $petImageParams[3 + $petSlot] = (string)(int)$petEquipment[$petSlot];
+      $profilePetImage = 'https://tiwar.ru/petimage/pet.w?'.implode(',', $petImageParams);
+    } else {
+      $profilePetImage = (string)$profileActivePet['detail_image'];
+    }
+    $profilePetImage = htmlspecialchars($profilePetImage, ENT_QUOTES, 'UTF-8');
     echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень<br/><img src='".$profilePetImage."' alt='".$profilePetName."'/></div>";
     echo "<div class='mini-line'></div>";
   }
