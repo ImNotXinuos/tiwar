@@ -1,0 +1,46 @@
+name: Inspect original TiWar archive
+
+on:
+  push:
+    branches:
+      - inspect-pet-archive
+    paths:
+      - .github/workflows/inspect-pet-archive.yml
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Extract archive and prepare inspection bundle
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y p7zip-full
+          mkdir -p /tmp/tiwar-original
+          ARCHIVE="$(find . -maxdepth 1 -type f -iname '*.rar' -print -quit)"
+          if [ -z "$ARCHIVE" ]; then
+            echo "RAR archive not found in repository root"
+            exit 1
+          fi
+          echo "Archive: $ARCHIVE"
+          7z l "$ARCHIVE" > /tmp/archive-list.txt
+          7z x "$ARCHIVE" -o/tmp/tiwar-original -y
+          find /tmp/tiwar-original -type f | sort > /tmp/extracted-files.txt
+          echo "Extracted files: $(wc -l < /tmp/extracted-files.txt)"
+          echo "Pet-related files:"
+          grep -Ei 'pet|dragon|hydra|cerber|beast|griffin|phoenix|манекен|питом' /tmp/extracted-files.txt | head -300 || true
+      - name: Upload extracted source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiwar-original-extracted
+          path: |
+            /tmp/tiwar-original/
+            /tmp/archive-list.txt
+            /tmp/extracted-files.txt
+          if-no-files-found: error
+          retention-days: 3
