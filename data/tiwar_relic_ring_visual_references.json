@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "purpose": "User-supplied TiWar relic and ring image references; supplemental to the existing visual reference catalog.",
+  "references": [
+    {
+      "key": "relic_1",
+      "path": "/images/relic/1.png",
+      "source_url": "https://tiwar.ru/images/relic/1.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_2",
+      "path": "/images/relic/2.png",
+      "source_url": "https://tiwar.ru/images/relic/2.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_3",
+      "path": "/images/relic/3.png",
+      "source_url": "https://tiwar.ru/images/relic/3.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_4",
+      "path": "/images/relic/4.png",
+      "source_url": "https://tiwar.ru/images/relic/4.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_5",
+      "path": "/images/relic/5.png",
+      "source_url": "https://tiwar.ru/images/relic/5.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_6",
+      "path": "/images/relic/6.png",
+      "source_url": "https://tiwar.ru/images/relic/6.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_7",
+      "path": "/images/relic/7.png",
+      "source_url": "https://tiwar.ru/images/relic/7.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_8",
+      "path": "/images/relic/8.png",
+      "source_url": "https://tiwar.ru/images/relic/8.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_9",
+      "path": "/images/relic/9.png",
+      "source_url": "https://tiwar.ru/images/relic/9.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_10",
+      "path": "/images/relic/10.png",
+      "source_url": "https://tiwar.ru/images/relic/10.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_11",
+      "path": "/images/relic/11.png",
+      "source_url": "https://tiwar.ru/images/relic/11.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_12",
+      "path": "/images/relic/12.png",
+      "source_url": "https://tiwar.ru/images/relic/12.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_13",
+      "path": "/images/relic/13.png",
+      "source_url": "https://tiwar.ru/images/relic/13.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_14",
+      "path": "/images/relic/14.png",
+      "source_url": "https://tiwar.ru/images/relic/14.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_15",
+      "path": "/images/relic/15.png",
+      "source_url": "https://tiwar.ru/images/relic/15.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_16",
+      "path": "/images/relic/16.png",
+      "source_url": "https://tiwar.ru/images/relic/16.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_17",
+      "path": "/images/relic/17.png",
+      "source_url": "https://tiwar.ru/images/relic/17.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_18",
+      "path": "/images/relic/18.png",
+      "source_url": "https://tiwar.ru/images/relic/18.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_19",
+      "path": "/images/relic/19.png",
+      "source_url": "https://tiwar.ru/images/relic/19.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_20",
+      "path": "/images/relic/20.png",
+      "source_url": "https://tiwar.ru/images/relic/20.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_21",
+      "path": "/images/relic/21.png",
+      "source_url": "https://tiwar.ru/images/relic/21.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_22",
+      "path": "/images/relic/22.png",
+      "source_url": "https://tiwar.ru/images/relic/22.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_23",
+      "path": "/images/relic/23.png",
+      "source_url": "https://tiwar.ru/images/relic/23.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_24",
+      "path": "/images/relic/24.png",
+      "source_url": "https://tiwar.ru/images/relic/24.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_25",
+      "path": "/images/relic/25.png",
+      "source_url": "https://tiwar.ru/images/relic/25.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_26",
+      "path": "/images/relic/26.png",
+      "source_url": "https://tiwar.ru/images/relic/26.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_27",
+      "path": "/images/relic/27.png",
+      "source_url": "https://tiwar.ru/images/relic/27.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_28",
+      "path": "/images/relic/28.png",
+      "source_url": "https://tiwar.ru/images/relic/28.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_29",
+      "path": "/images/relic/29.png",
+      "source_url": "https://tiwar.ru/images/relic/29.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_30",
+      "path": "/images/relic/30.png",
+      "source_url": "https://tiwar.ru/images/relic/30.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_31",
+      "path": "/images/relic/31.png",
+      "source_url": "https://tiwar.ru/images/relic/31.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_32",
+      "path": "/images/relic/32.png",
+      "source_url": "https://tiwar.ru/images/relic/32.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_33",
+      "path": "/images/relic/33.png",
+      "source_url": "https://tiwar.ru/images/relic/33.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_34",
+      "path": "/images/relic/34.png",
+      "source_url": "https://tiwar.ru/images/relic/34.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_35",
+      "path": "/images/relic/35.png",
+      "source_url": "https://tiwar.ru/images/relic/35.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_36",
+      "path": "/images/relic/36.png",
+      "source_url": "https://tiwar.ru/images/relic/36.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_37",
+      "path": "/images/relic/37.png",
+      "source_url": "https://tiwar.ru/images/relic/37.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_38",
+      "path": "/images/relic/38.png",
+      "source_url": "https://tiwar.ru/images/relic/38.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_39",
+      "path": "/images/relic/39.png",
+      "source_url": "https://tiwar.ru/images/relic/39.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "relic_40",
+      "path": "/images/relic/40.png",
+      "source_url": "https://tiwar.ru/images/relic/40.png",
+      "media_type": "image/png",
+      "category": "relic"
+    },
+    {
+      "key": "ring_1",
+      "path": "/images/rings/1.jpg",
+      "source_url": "https://tiwar.ru/images/rings/1.jpg",
+      "media_type": "image/jpeg",
+      "category": "ring"
+    },
+    {
+      "key": "ring_2",
+      "path": "/images/rings/2.jpg",
+      "source_url": "https://tiwar.ru/images/rings/2.jpg",
+      "media_type": "image/jpeg",
+      "category": "ring"
+    },
+    {
+      "key": "ring_3",
+      "path": "/images/rings/3.jpg",
+      "source_url": "https://tiwar.ru/images/rings/3.jpg",
+      "media_type": "image/jpeg",
+      "category": "ring"
+    },
+    {
+      "key": "ring_4",
+      "path": "/images/rings/4.jpg",
+      "source_url": "https://tiwar.ru/images/rings/4.jpg",
+      "media_type": "image/jpeg",
+      "category": "ring"
+    }
+  ],
+  "notes": [
+    "URLs are stored as references only; source image files are not copied into the project.",
+    "Ring paths use the canonical URL form without the accidental space in the supplied BBCode image tag.",
+    "Reference names and paths are preserved; availability and intended UI placement have not been independently verified."
+  ]
+}
