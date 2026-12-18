@@ -187,7 +187,7 @@ else {
         
         if ($user_q['c']==$quest['c']) {
         
-            echo '<a class="btn" href="/quest/?complete=' . (int)$quest['id'] . '"><span class="end"><span class="label">Завершить задание</span></span></a>';
+            echo '<a class="btn inline" href="/quest/?complete=' . (int)$quest['id'] . '"><span class="end"><span class="label">Завершить задание</span></span></a>';
         
         }
         else {
@@ -214,7 +214,7 @@ else {
                     $self = 'undying';
                 break;
             }
-            echo '<a class="btn" href="/' . $self . '/"><span class="end"><span class="label">Перейти к выполнению</span></span></a>';
+            echo '<a class="btn inline" href="/' . $self . '/"><span class="end"><span class="label">Перейти к выполнению</span></span></a>';
         
         }
         
