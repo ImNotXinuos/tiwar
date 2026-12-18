@@ -254,6 +254,6 @@ if (mysql_num_rows ($q) != 0) {
 
 }
 
-echo '\n    </div>\n</div>\n';
+echo "\n    </div>\n</div>\n";
 
 include './system/f.php';
