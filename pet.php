@@ -19,14 +19,15 @@ if ($recordId>0 && $pdo) {
 if (!isset($catalog[$type])) { header('Location: /petshop/'); exit; }
 $info=$catalog[$type]; $ownerId=$ownerId ?: (int)$user['id'];
 $canManage=$ownerId===(int)$user['id']; $message='';
+$petRecordId=$recordId;
 $statNames=['str'=>'Сила','vit'=>'Живучесть','agi'=>'Ловкость','def'=>'Защита','mana'=>'Мана'];
 $gains=['str'=>10,'vit'=>10,'agi'=>10,'def'=>10,'mana'=>6];
 if ($_SERVER['REQUEST_METHOD']==='POST' && $pdo && $canManage) {
     $action=(string)($_POST['pet_action'] ?? '');
     try {
         $pdo->beginTransaction();
-        $q=$pdo->prepare('SELECT * FROM player_pets WHERE user_id=:uid FOR UPDATE');
-        $q->execute([':uid'=>$ownerId]); $pet=$q->fetch(PDO::FETCH_ASSOC);
+        $q=$pdo->prepare('SELECT * FROM player_pets WHERE id=:pid AND user_id=:uid FOR UPDATE');
+        $q->execute([':pid'=>$petRecordId,':uid'=>$ownerId]); $pet=$q->fetch(PDO::FETCH_ASSOC);
         if (!$pet) {
             $message='У тебя пока нет питомца.';
             $pdo->rollBack();
@@ -45,13 +46,13 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && $pdo && $canManage) {
                 $debit->execute([':cost'=>$cost,':uid'=>$ownerId]);
                 if ($debit->rowCount()!==1) throw new RuntimeException('Gold debit failed');
                 $gain=$gains[$stat];
-                $upd=$pdo->prepare("UPDATE player_pets SET $stat=$stat+:gain, lvl_$stat=lvl_$stat+1, updated_at=:now WHERE user_id=:uid");
-                $upd->execute([':gain'=>$gain,':now'=>time(),':uid'=>$ownerId]);
+                $upd=$pdo->prepare("UPDATE player_pets SET $stat=$stat+:gain, lvl_$stat=lvl_$stat+1, updated_at=:now WHERE id=:pid AND user_id=:uid");
+                $upd->execute([':gain'=>$gain,':now'=>time(),':pid'=>$petRecordId,':uid'=>$ownerId]);
                 $pdo->commit();
                 header('Location: /pet/'.$ownerId.'/'.$type.'/'); exit;
             }
         } elseif ($action==='dismiss') {
-            $pdo->prepare('DELETE FROM player_pets WHERE user_id=:uid')->execute([':uid'=>$ownerId]);
+            $pdo->prepare('DELETE FROM player_pets WHERE id=:pid AND user_id=:uid')->execute([':pid'=>$petRecordId,':uid'=>$ownerId]);
             $pdo->commit();
             header('Location: /petshop/'); exit;
         } else { $pdo->rollBack(); }
@@ -61,8 +62,8 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && $pdo && $canManage) {
         $message='Не удалось выполнить действие. Проверь баланс и попробуй ещё раз.';
     }
 }
-$q=$pdo->prepare('SELECT * FROM player_pets WHERE user_id=:uid');
-$q->execute([':uid'=>$ownerId]); $owned=$q->fetch(PDO::FETCH_ASSOC) ?: null;
+$q=$pdo->prepare('SELECT * FROM player_pets WHERE id=:pid AND user_id=:uid');
+$q->execute([':pid'=>$petRecordId,':uid'=>$ownerId]); $owned=$q->fetch(PDO::FETCH_ASSOC) ?: null;
 $title=$info['name']; include './system/h.php';
 ?>
 <div class='main'>
