@@ -412,3 +412,29 @@
 - [271.png](https://tiwar.ru/images/maneken/0/271.png)
 - [272.png](https://tiwar.ru/images/maneken/0/272.png)
 - [273.png](https://tiwar.ru/images/maneken/0/273.png)
+
+## Ссылки для проверки Wayback Machine
+
+Публичный поиск не обнаружил индексированных копий этих изображений на сторонних сайтах. Для каждого адреса добавлена ссылка на историю URL в Wayback Machine. Это поисковые страницы архива, а не гарантированно существующие снимки.
+
+- [История 3.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/3.png)
+- [История 4.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/4.png)
+- [История 7.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/7.png)
+- [История 169.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/169.png)
+- [История 170.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/170.png)
+- [История 171.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/171.png)
+- [История 172.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/172.png)
+- [История 173.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/173.png)
+- [История 174.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/174.png)
+- [История 175.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/175.png)
+- [История 261.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/261.png)
+- [История 262.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/262.png)
+- [История 263.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/263.png)
+- [История 264.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/264.png)
+- [История 265.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/265.png)
+- [История 268.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/268.png)
+- [История 269.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/269.png)
+- [История 270.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/270.png)
+- [История 271.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/271.png)
+- [История 272.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/272.png)
+- [История 273.png](https://web.archive.org/web/*/https://tiwar.ru/images/maneken/0/273.png)
