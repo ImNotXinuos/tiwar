@@ -287,16 +287,15 @@ setCookie('password', '');
 
 
 
-    // Add the owned pet's actual five stats; no invented flat bonus or pet level.
+    // Every owned pet contributes the same confirmed bonus to all five parameters.
     require_once __DIR__.'/pets.php';
-    $active_pet = pet_active((int)$user['id']);
-    if ($active_pet) {
+    $pet_parameter_bonus = pet_total_bonus((int)$user['id']);
+    if ($pet_parameter_bonus > 0) {
       foreach (['str','vit','agi','def','mana'] as $pet_stat) {
-        $user[$pet_stat] = (int)$user[$pet_stat] + (int)$active_pet[$pet_stat];
+        $user[$pet_stat] = (int)$user[$pet_stat] + $pet_parameter_bonus;
       }
-    } else {
-      $active_pet = null;
     }
+    $active_pet = pet_active((int)$user['id']);
 
     // Each earned trophy adds +10 to all four combat parameters.
     $medal_progress = medal_get_progress((int)$user['id']);
