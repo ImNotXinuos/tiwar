@@ -32,17 +32,14 @@ if (!$baseImage) {
 
 // The existing bg/1..4 PNGs are complete mannequin scene renders (the
 // character is already painted into each image), not empty background plates.
-// Use the selected scene as the canvas directly; overlaying the base mannequin
-// again would duplicate the character. If a scene is unavailable, retain the
-// plain base mannequin as the fallback.
-$otherGender = $g === 1 ? 0 : 1;
+// Use only the selected gender's scene: reusing another gender's complete
+// render would display the wrong character. If the scene is unavailable,
+// retain the selected gender's plain mannequin as the fallback.
 $backgroundCandidates = [
     './images/maneken/'.$g.'/bg/'.$bg.'.png',
-    './images/maneken/'.$otherGender.'/bg/'.$bg.'.png',
 ];
 if ($bg !== '0') {
     $backgroundCandidates[] = './images/maneken/'.$g.'/bg/0.png';
-    $backgroundCandidates[] = './images/maneken/'.$otherGender.'/bg/0.png';
 }
 
 $image = false;
