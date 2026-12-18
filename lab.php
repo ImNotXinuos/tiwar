@@ -56,6 +56,33 @@ switch($_GET['action']) {
 <?
 include './system/f.php';
   break;
+  case 'alchemy':
+
+$title = 'Эликсиры';
+include './system/h.php';
+
+echo "<div class='main' style='word-wrap:break-word;'>";
+
+if ((int)$user['level'] < 5) {
+    echo "<div class='block_zero center'>";
+    echo "Для доступа в <img src='https://tiwar.ru/images/icon/alchemy.png' alt=''> Алхимию требуется <img src='https://tiwar.ru/images/icon/level.png' alt=''> 5 уровень персонажа<br/>";
+    echo "Ваш уровень: <img src='https://tiwar.ru/images/icon/level.png' alt=''> ".(int)$user['level']."<br/>";
+    echo "<div class='separ'></div>";
+    echo "Уровень можно прокачать в битве с <img src='https://tiwar.ru/images/icon/arena.png' alt=''> <span class='yellow'>Боссом</span>";
+    echo "<div class='mb10'></div>";
+    echo "<a class='btn' href='/bossfight/'><span class='end'><span class='label'>Перейти на босса</span></span></a>";
+    echo "</div>";
+} else {
+    echo "<div class='block_zero center'>";
+    echo "<span class='blue'>Алхимия</span><br/>";
+    echo "<span class='grey'>Раздел открыт. Для восстановления списка эликсиров нужна следующая часть оригинальной страницы.</span>";
+    echo "</div>";
+}
+
+echo "</div>";
+include './system/f.php';
+break;
+
   case 'wiz':
 
 $title = 'Колдун';
