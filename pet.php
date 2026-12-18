@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && $pdo && $canManage) {
                     $debit=$pdo->prepare('UPDATE users SET g=g-:cost WHERE id=:uid AND g>=:cost');
                     $debit->execute([':cost'=>$cost,':uid'=>$ownerId]);
                     if ($debit->rowCount()!==1) throw new RuntimeException('Gold debit failed');
-                    $insert=$pdo->prepare('INSERT INTO player_pets (user_id,pet_type,pet_level,all_bonus,created_at,updated_at) VALUES (:uid,:type,1,0,:now,:now) RETURNING id');
+                    $insert=$pdo->prepare('INSERT INTO player_pets (user_id,pet_type,pet_level,all_bonus,level,is_main,created_at,updated_at) VALUES (:uid,:type,1,0,1,FALSE,:now,:now) RETURNING id');
                     $insert->execute([':uid'=>$ownerId,':type'=>$type,':now'=>time()]);
                     $newId=(int)$insert->fetchColumn();
                     $pdo->commit();
