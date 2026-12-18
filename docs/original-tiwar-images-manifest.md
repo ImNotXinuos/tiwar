@@ -192,3 +192,23 @@
 - CSS-ссылки: 97 уникальных отсутствующих путей после нормализации query-параметров.
 - Питомцы: 12 отсутствующих путей (6 больших изображений и 6 иконок).
 - Это первичный реестр, не полный список всей графики игры: дополнительные пути могут встречаться в PHP, JavaScript, HTML и динамических URL.
+
+## Дополнительные пути из PHP-шаблонов
+
+Проверены ещё 14 основных PHP-файлов (главная, профиль, предметы, кампания, карьера, лаборатория, питомцы, арена, колизей, логово и общие шаблоны). Обнаружены дополнительные ссылки, которых нет в текущем дереве GitHub:
+
+- [ ] [`images/icon/clanwar.png`](https://tiwar.ru/images/icon/clanwar.png)
+- [ ] [`images/icon/clock.png`](https://tiwar.ru/images/icon/clock.png)
+- [ ] [`images/icon/crys/1.png`](https://tiwar.ru/images/icon/crys/1.png)
+- [ ] [`images/icon/dust-big.png`](https://tiwar.ru/images/icon/dust-big.png)
+- [ ] [`images/icon/exp-big.png`](https://tiwar.ru/images/icon/exp-big.png)
+- [ ] [`images/icon/grass.png`](https://tiwar.ru/images/icon/grass.png)
+- [ ] [`images/icon/main/arena.png`](https://tiwar.ru/images/icon/main/arena.png)
+- [ ] [`images/icon/main/index.png`](https://tiwar.ru/images/icon/main/index.png)
+- [ ] [`images/icon/main/user.png`](https://tiwar.ru/images/icon/main/user.png)
+- [ ] [`images/icon/stone.png`](https://tiwar.ru/images/icon/stone.png)
+- [ ] [`images/pets/icon.gif`](https://tiwar.ru/images/pets/icon.gif)
+- [ ] [`images/town/hd/lab2.jpg`](https://tiwar.ru/images/town/hd/lab2.jpg)
+- [ ] [`images/town/hd/petshop.jpg`](https://tiwar.ru/images/town/hd/petshop.jpg)
+
+Итого дополнительная сверка дала 13 отсутствующих путей. Это отдельные ссылки из PHP-шаблонов; некоторые могут быть устаревшими или динамическими и требуют ручной проверки на оригинальном сайте.
