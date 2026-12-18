@@ -147,6 +147,7 @@ else
 <div class='menuList'>
   <li><a href='/trade/exchange/' style='display: block;'><img src='/images/icon/gold.png' alt='*'/> <span class='dgreen'> Получить золото</span></a></li>
   <li><a href='/shop/' style='display: block;'><img src='/images/icon/equip.png' alt='*'/> Магазин снаряжения</a></li>
+  <li><a href='/sage/' style='display: block;'><img src='/images/icon/quest.png' alt='*'/> Хижина мудреца</a></li>
 <?
 
 if($user['level'] > 2) {
