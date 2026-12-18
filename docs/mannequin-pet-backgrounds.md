@@ -21,6 +21,17 @@ The renderer also accepts the aliases `dragon`, `hydra`, `cerberus`, `beast`, `t
 
 Named scene modes are accepted as `battle`, `arena`, `coliseum`, and `altars`. Their local files, when supplied, are expected at `images/maneken/{gender}/bg/{mode}.png`.
 
+## Original references supplied for this feature
+
+These are complete generated mannequin examples. The important part is the final `bg` query parameter; changing it changes the scene/background in TiWar's image renderer:
+
+- Pet/background 4 (Tiger and Panther): `https://tiwar.ru/manekenimage/1/0/f/186/371/284/197/230/231/264/273/2628667735.w?bg=4`
+- Pet/background 6 (Phoenix): `https://tiwar.ru/manekenimage/1/0/m/186/435/476/437/182/183/472/385/1949128771.w?bg=6`
+
+The preview reference supplied alongside them is `https://tiwar.ru/images/preview/newcomp.jpg`. It is retained as a visual reference; its contents have not been verified as a standalone background file.
+
+These URLs render a complete mannequin with its equipment, not separate background-only image files. They confirm the original parameter behavior and pet-to-`bg` mapping, but they are not interchangeable with clean background layers.
+
 ## Existing pet image references
 
 The six pet catalog entries already contain public image references under:
@@ -38,10 +49,6 @@ These are the pet portrait images used by the pet catalog, not confirmed charact
 
 The repository currently has `images/maneken/1/bg/0.png` through `4.png`. There are no confirmed local files for pet backgrounds 5 and 6, and no confirmed local scene-mode files for `battle`, `arena`, `coliseum`, or `altars`.
 
-Background lookup now checks the selected gender's directory first, then the other gender's directory. This lets both character genders reuse the existing shared backgrounds without duplicating image files. If the requested mode is missing for both genders, the renderer falls back to `bg/0.png`; if no background exists, it uses the original mannequin base image.
+Background lookup checks the selected gender's directory first, then the other gender's directory. This lets both character genders reuse the existing shared backgrounds without duplicating image files. If the requested mode is missing for both genders, the renderer falls back to `bg/0.png`; if no background exists, it uses the original mannequin base image.
 
-The exact original dynamic URL template supplied for reference was:
-
-`/manekenimage/1/0/m/186/435/476/437/182/183/472/385/1949128771.w?bg=6`
-
-Changing the `bg` value selects the requested mode in the original renderer. This is a URL template, not a set of direct static background-image URLs; the exact separate image URLs for each mode have not been identified.
+The supplied original generator URL is a dynamic render endpoint, not a set of static background-image URLs. The clone's `bg` parameter support is implemented in this PR; the original six scene layers still need to be identified separately before all six can be reproduced locally.
