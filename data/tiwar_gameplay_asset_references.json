@@ -2621,6 +2621,262 @@
       "media_type": "image",
       "category": "clan_crest",
       "notes": "User-supplied TiWar clan coat-of-arms icon reference."
+    },
+    {
+      "key": "rank_preview",
+      "path": "/images/preview/rangs.jpg",
+      "source_url": "https://tiwar.ru/images/preview/rangs.jpg",
+      "media_type": "image",
+      "category": "rank_preview",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_wings",
+      "path": "/images/coliseum/wings.png",
+      "source_url": "https://tiwar.ru/images/coliseum/wings.png",
+      "media_type": "image",
+      "category": "coliseum",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_star_0",
+      "path": "/images/coliseum/stars/0.png",
+      "source_url": "https://tiwar.ru/images/coliseum/stars/0.png",
+      "media_type": "image",
+      "category": "coliseum_rating_star",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_star_half",
+      "path": "/images/coliseum/stars/0.5.png",
+      "source_url": "https://tiwar.ru/images/coliseum/stars/0.5.png",
+      "media_type": "image",
+      "category": "coliseum_rating_star",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_star_1",
+      "path": "/images/coliseum/stars/1.png",
+      "source_url": "https://tiwar.ru/images/coliseum/stars/1.png",
+      "media_type": "image",
+      "category": "coliseum_rating_star",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_1",
+      "path": "/images/coliseum/rangs/1.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/1.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_2",
+      "path": "/images/coliseum/rangs/2.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/2.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_3",
+      "path": "/images/coliseum/rangs/3.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/3.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_4",
+      "path": "/images/coliseum/rangs/4.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/4.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_5",
+      "path": "/images/coliseum/rangs/5.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/5.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_6",
+      "path": "/images/coliseum/rangs/6.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/6.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_7",
+      "path": "/images/coliseum/rangs/7.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/7.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_8",
+      "path": "/images/coliseum/rangs/8.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/8.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_9",
+      "path": "/images/coliseum/rangs/9.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/9.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_10",
+      "path": "/images/coliseum/rangs/10.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/10.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_11",
+      "path": "/images/coliseum/rangs/11.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/11.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_12",
+      "path": "/images/coliseum/rangs/12.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/12.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_13",
+      "path": "/images/coliseum/rangs/13.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/13.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_14",
+      "path": "/images/coliseum/rangs/14.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/14.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_15",
+      "path": "/images/coliseum/rangs/15.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/15.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_16",
+      "path": "/images/coliseum/rangs/16.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/16.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_17",
+      "path": "/images/coliseum/rangs/17.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/17.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_18",
+      "path": "/images/coliseum/rangs/18.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/18.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_19",
+      "path": "/images/coliseum/rangs/19.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/19.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_20",
+      "path": "/images/coliseum/rangs/20.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/20.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_21",
+      "path": "/images/coliseum/rangs/21.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/21.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_22",
+      "path": "/images/coliseum/rangs/22.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/22.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_23",
+      "path": "/images/coliseum/rangs/23.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/23.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_24",
+      "path": "/images/coliseum/rangs/24.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/24.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_25",
+      "path": "/images/coliseum/rangs/25.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/25.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "coliseum_rank_26",
+      "path": "/images/coliseum/rangs/26.png",
+      "source_url": "https://tiwar.ru/images/coliseum/rangs/26.png",
+      "media_type": "image",
+      "category": "coliseum_rank",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "battle_background",
+      "path": "/images/battle/bg-fight.jpg",
+      "source_url": "https://tiwar.ru/images/battle/bg-fight.jpg",
+      "media_type": "image",
+      "category": "battle_background",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
     }
   ],
   "notes": [
@@ -2632,6 +2888,7 @@
     "45 additional user-supplied mannequin equipment render references added.",
     "22 additional user-supplied mannequin render references added, including male/female variants and five named equipment sets.",
     "60 additional user-supplied female mannequin render references added; source paths and query strings preserved.",
-    "18 user-supplied clan coat-of-arms icon references added (gerb 1–18)."
+    "18 user-supplied clan coat-of-arms icon references added (gerb 1–18).",
+    "32 user-supplied rank preview, coliseum rank/star/wings, and battle background references added."
   ]
 }
