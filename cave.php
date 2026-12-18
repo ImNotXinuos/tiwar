@@ -5,6 +5,7 @@
  include './system/functions.php';
         
       include './system/user.php';
+require_once './system/medals.php';
     
 if(!$user) {
 
@@ -65,6 +66,9 @@ $res_3_chanse = rand(0,25);
     mysql_query('INSERT INTO `cave` (`user`) VALUES ("'.$user['id'].'")');
   
   }
+
+  // Entering the cave counts as the corresponding trophy objective.
+  medal_mark_cave((int)$user['id']);
 
    function res($i) {
   
