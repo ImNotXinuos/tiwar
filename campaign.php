@@ -1,6 +1,7 @@
 <?php
 include('./system/common.php');
 include('./system/functions.php');
+require_once './system/campaign_assets.php';
 include('./system/user.php');
 
 $_GET['action']=isset($_GET['action'])?htmlspecialchars($_GET['action']):NULL;
@@ -313,7 +314,7 @@ case 'find':
     <div class='dot-line'></div>
     <div class='block_zero'>
         <a href='/campaign/find/fight'>
-            <img src='/images/campaign/boss/<?=$camp['boss']?>/1.jpg' alt='*' width='180' height='112'>
+            <img src='<?=htmlspecialchars(campaign_monster_image_src($camp['boss'], 1), ENT_QUOTES, 'UTF-8')?>' alt='*' width='180' height='112'>
         </a>
         <br>
         <div class='separ'></div>
@@ -625,7 +626,7 @@ if(isset($_GET['attack'])){
             <div class='block_zero'>
                 <div style='max-width:360px;display:inline-block;'>
                     <a href='/campaign/attack/54289731/'>
-                        <img src='/images/campaign/boss/<?=$camp['boss']?>/<?=$camp['boss_stat']?>.jpg' alt='*' width='100%'>
+                        <img src='<?=htmlspecialchars(campaign_monster_image_src($camp['boss'], $camp['boss_stat']), ENT_QUOTES, 'UTF-8')?>' alt='*' width='100%'>
                     </a>
                 </div>
                 <br>
@@ -898,7 +899,7 @@ case 'lose':
         <div class='separ'></div>
         <div style='max-width:360px;display:inline-block;'>
             <a href='/campaign/end/54905963'>
-                <img src='/images/campaign/boss/<?=$camp['boss']?>/<?=$camp['boss_stat']?>.jpg?v=1' alt='*' width='100%'>
+                <img src='<?=htmlspecialchars(campaign_monster_image_src($camp['boss'], $camp['boss_stat']), ENT_QUOTES, 'UTF-8')?>' alt='*' width='100%'>
             </a>
         </div>
         <br>
