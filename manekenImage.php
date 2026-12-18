@@ -1,120 +1,82 @@
-<?
-
-   include './system/common.php';
-
+<?php
+include './system/common.php';
 include './system/functions.php';
 
+$g = (int)($_GET['g'] ?? 0);
+if ($g < 0 || $g > 1) $g = 0;
 
-    header('content-type: image/jpeg');
-         
-        $g = _string(_num($_GET['g']));
-       
-    $image = imageCreateFromPng('./images/maneken/'.$g.'.png');
-    
-      $w_7 = _string(_num($_GET['w_7']));
-    
-$w_7_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_7.'"');
-$w_7_item = mysql_fetch_array($w_7_item);
+// The bg query parameter accepts pet IDs 0-6 and the original named modes.
+$petBackgroundAliases = [
+    'dragon' => '1',
+    'hydra' => '2',
+    'cerberus' => '3',
+    'beast' => '4',
+    'tiger' => '4',
+    'panther' => '4',
+    'griffin' => '5',
+    'phoenix' => '6',
+];
+$namedBackgrounds = ['battle', 'arena', 'coliseum', 'altars'];
+$bg = strtolower(trim((string)($_GET['bg'] ?? '0')));
+if (isset($petBackgroundAliases[$bg])) $bg = $petBackgroundAliases[$bg];
+if (!preg_match('/^[0-6]$/', $bg) && !in_array($bg, $namedBackgrounds, true)) $bg = '0';
 
-    if($w_7 && is_file('./images/maneken/'.$g.'/'.$w_7.'.png') && $w_7_item['w'] == 7) {
-        
- $w_7_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_7.'.png');
-              
-             imagecopy($image, $w_7_image, 0, 0, 0, 0, 120, 160);
-    
+$basePath = './images/maneken/'.$g.'.png';
+if (!is_file($basePath)) $basePath = './images/maneken/0.png';
+$baseImage = is_file($basePath) ? @imagecreatefrompng($basePath) : false;
+
+if (!$baseImage) {
+    http_response_code(404);
+    exit;
+}
+
+// The existing bg/1..4 PNGs are complete mannequin scene renders (the
+// character is already painted into each image), not empty background plates.
+// Use only the selected gender's scene: reusing another gender's complete
+// render would display the wrong character. If the scene is unavailable,
+// retain the selected gender's plain mannequin as the fallback.
+$backgroundCandidates = [
+    './images/maneken/'.$g.'/bg/'.$bg.'.png',
+];
+if ($bg !== '0') {
+    $backgroundCandidates[] = './images/maneken/'.$g.'/bg/0.png';
+}
+
+$image = false;
+foreach ($backgroundCandidates as $candidate) {
+    if (!is_file($candidate)) continue;
+    $image = @imagecreatefrompng($candidate);
+    if ($image) break;
+}
+if (!$image) {
+    $image = $baseImage;
+} else {
+    imagedestroy($baseImage);
+}
+
+$width = imagesx($image);
+$height = imagesy($image);
+
+$slots = [7, 8, 3, 1, 2, 4, 6, 5];
+foreach ($slots as $slot) {
+    $itemId = (int)($_GET['w_'.$slot] ?? 0);
+    if ($itemId <= 0) continue;
+
+    $itemResult = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$itemId.'"');
+    $item = $itemResult ? mysql_fetch_array($itemResult) : false;
+    $itemPath = './images/maneken/'.$g.'/'.$itemId.'.png';
+
+    if ($item && (int)$item['w'] === $slot && is_file($itemPath)) {
+        $layer = @imagecreatefrompng($itemPath);
+        if ($layer) {
+            imagealphablending($image, true);
+            imagecopy($image, $layer, 0, 0, 0, 0, min($width, imagesx($layer)), min($height, imagesy($layer)));
+            imagedestroy($layer);
+        }
     }
-    
-      $w_8 = _string(_num($_GET['w_8']));
+}
 
-$w_8_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_8.'"');
-$w_8_item = mysql_fetch_array($w_8_item);
-
-    if($w_8 && is_file('./images/maneken/'.$g.'/'.$w_8.'.png') && $w_8_item['w'] == 8) {
-        
-$w_8_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_8.'.png');
-              
-             imagecopy($image, $w_8_image, 0, 0, 0, 0, 120, 160);
-    
-    }
-
-      $w_3 = _string(_num($_GET['w_3']));
-
-$w_3_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_3.'"');
-$w_3_item = mysql_fetch_array($w_3_item);
-
-    if($w_3 && is_file('./images/maneken/'.$g.'/'.$w_3.'.png') && $w_3_item['w'] == 3) {
-        
-$w_3_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_3.'.png');
-              
-             imagecopy($image, $w_3_image, 0, 0, 0, 0, 120, 160);
-    
-    }
-
-      $w_1 = _string(_num($_GET['w_1']));
-
-$w_1_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_1.'"');
-$w_1_item = mysql_fetch_array($w_1_item);
-
-    if($w_1 && is_file('./images/maneken/'.$g.'/'.$w_1.'.png') && $w_1_item['w'] == 1) {
-        
-$w_1_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_1.'.png');
-              
-             imagecopy($image, $w_1_image, 0, 0, 0, 0, 120, 160);
-    
-    }
-
-      $w_2 = _string(_num($_GET['w_2']));
-
-$w_2_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_2.'"');
-$w_2_item = mysql_fetch_array($w_2_item);
-   
-    if($w_2 && is_file('./images/maneken/'.$g.'/'.$w_2.'.png') && $w_2_item['w'] == 2) {
-        
-$w_2_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_2.'.png');
-              
-             imagecopy($image, $w_2_image, 0, 0, 0, 0, 120, 160);
-    
-    }
-
-      $w_4 = _string(_num($_GET['w_4']));
-
-$w_4_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_4.'"');
-$w_4_item = mysql_fetch_array($w_4_item);
-
-    if($w_4 && is_file('./images/maneken/'.$g.'/'.$w_4.'.png') && $w_4_item['w'] == 4) {
-        
-$w_4_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_4.'.png');
-              
-             imagecopy($image, $w_4_image, 0, 0, 0, 0, 120, 160);
-    
-    }
-
-      $w_6 = _string(_num($_GET['w_6']));
-
-$w_6_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_6.'"');
-$w_6_item = mysql_fetch_array($w_6_item);
-    
-    if($w_6 && is_file('./images/maneken/'.$g.'/'.$w_6.'.png') && $w_6_item['w'] == 6) {
-        
-$w_6_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_6.'.png');
-              
-             imagecopy($image, $w_6_image, 0, 0, 0, 0, 120, 160);
-    
-    }
-
-      $w_5 = _string(_num($_GET['w_5']));
-    
-$w_5_item = mysql_query('SELECT * FROM `items` WHERE `id` = "'.$w_5.'"');
-$w_5_item = mysql_fetch_array($w_5_item);
-
-    if($w_5 && is_file('./images/maneken/'.$g.'/'.$w_5.'.png') && $w_5_item['w'] == 5) {
-        
-        $w_5_image = imageCreateFromPng('./images/maneken/'.$g.'/'.$w_5.'.png');
-              
-              imagecopy($image, $w_5_image, 0, 0, 0, 0, 120, 160);
-    
-    }    
-    
-    imageJpeg($image);
-
+header('Content-Type: image/jpeg');
+imagejpeg($image, null, 90);
+imagedestroy($image);
 ?>

@@ -31,6 +31,10 @@ $id = _string(_num($_GET['id']));
     
     $title = $i['login'];
 
+    require_once __DIR__.'/system/pets.php';
+    $profileActivePet = pet_active((int)$i['id']);
+    $manekenBg = $profileActivePet ? (int)$profileActivePet['pet_type'] : 0;
+
 
 include './system/h.php';
 echo '<div class="main">';
@@ -177,7 +181,7 @@ $w_8_item = mysql_fetch_array($w_8_item);
 
   <table cellpadding='0' cellspacing='0'>
   <tr>
-  <td><img src='/manekenImage/<?=$i['sex']?>/<?=$w_1['item']?>/<?=$w_2['item']?>/<?=$w_3['item']?>/<?=$w_4['item']?>/<?=$w_5['item']?>/<?=$w_6['item']?>/<?=$w_7['item']?>/<?=$w_8['item']?>/' alt='*'/>
+  <td><img src='/manekenImage/<?=$i['sex']?>/<?=$w_1['item']?>/<?=$w_2['item']?>/<?=$w_3['item']?>/<?=$w_4['item']?>/<?=$w_5['item']?>/<?=$w_6['item']?>/<?=$w_7['item']?>/<?=$w_8['item']?>/?bg=<?=$manekenBg?>' alt='*'/>
  </td>
   <td valign='top' style='padding: 5px 0px 0px 5px;'>
 
