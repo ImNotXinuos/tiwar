@@ -4,84 +4,58 @@ include './system/functions.php';
 include './system/user.php';
 if (!$user) { header('Location: /'); exit; }
 require_once __DIR__.'/system/pets.php';
-$title = 'Боевые питомцы';
 pet_ensure_schema();
-$message = '';
-
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['buy_pet'])) {
-    $type = (int)($_POST['pet_type'] ?? 0);
-    $catalog = pet_catalog();
-    if (!isset($catalog[$type]) || $catalog[$type]['price'] === null) {
-        $message = 'Неизвестный питомец.';
-    } else {
-        $pdo = _legacy_pg_connect();
-        try {
-            $pdo->beginTransaction();
-            $check = $pdo->prepare('SELECT id FROM player_pets WHERE user_id = :uid AND pet_type = :type FOR UPDATE');
-            $check->execute([':uid'=>(int)$user['id'], ':type'=>$type]);
-            if ($check->fetch(PDO::FETCH_ASSOC)) {
-                $message = 'Этот питомец уже есть у вас.';
-                $pdo->rollBack();
-            } else {
-                $wallet = $pdo->prepare('SELECT g FROM users WHERE id = :uid FOR UPDATE');
-                $wallet->execute([':uid'=>(int)$user['id']]);
-                $balance = (int)$wallet->fetchColumn();
-                if ($balance < (int)$catalog[$type]['price']) {
-                    $message = 'Недостаточно золота для покупки питомца.';
-                    $pdo->rollBack();
-                } else {
-                    $debit = $pdo->prepare('UPDATE users SET g = g - :cost WHERE id = :uid AND g >= :cost');
-                    $debit->execute([':cost'=>(int)$catalog[$type]['price'], ':uid'=>(int)$user['id']]);
-                    $mainCheck = $pdo->prepare('SELECT COUNT(*) FROM player_pets WHERE user_id = :uid AND is_main = TRUE');
-                    $mainCheck->execute([':uid'=>(int)$user['id']]);
-                    $isMain = ((int)$mainCheck->fetchColumn() === 0);
-                    $insert = $pdo->prepare('INSERT INTO player_pets (user_id, pet_type, level, is_main, created_at, updated_at) VALUES (:uid, :type, 1, :main, :now, :now)');
-                    $insert->execute([':uid'=>(int)$user['id'], ':type'=>$type, ':main'=>$isMain, ':now'=>time()]);
-                    $pdo->commit();
-                    header('Location: /petshop/'); exit;
-                }
-            }
-        } catch (Throwable $e) {
-            if ($pdo instanceof PDO && $pdo->inTransaction()) $pdo->rollBack();
-            error_log('PET_BUY_ERROR: '.$e->getMessage());
-            $message = 'Не удалось купить питомца. Средства не списаны.';
-        }
-    }
-}
-$owned = [];
-foreach (pet_owned_list((int)$user['id']) as $row) $owned[(int)$row['pet_type']] = $row;
-$title = 'Боевые питомцы';
-include './system/h.php';
+$owned=pet_owned_list((int)$user['id']);
+$catalog=pet_catalog();
+$title='Питомцы'; include './system/h.php';
 ?>
 <div class='main'>
-<div class='block_zero center'>Боевые питомцы:</div>
+<div class='block_zero center'>Питомцы (<?=count($owned)?>/6)</div>
 <div class='mini-line'></div>
 <div class='block_zero center'><img src='https://tiwar.ru/images/town/hd/petshop.jpg' alt='' style='display:block;width:100%;height:auto;'/></div>
-<div class='mini-line'></div>
-<?php if ($message !== '') { ?><div class='block_zero center'><?=pet_escape($message)?></div><?php } ?>
-<?php foreach (pet_catalog() as $id=>$pet) { $row=$owned[$id] ?? null; $detailUrl='/pet/'.(!empty($row) ? (int)$user['id'] : 0).'/'.$id.'/'; ?>
+<?php if($owned){ foreach($owned as $row){ $type=(int)$row['pet_type']; if(!isset($catalog[$type])) continue; $pet=$catalog[$type]; $level=max(1,(int)($row['pet_level'] ?? 1)); $bonus=pet_level_bonus($level); ?>
 <div class='mini-line'></div>
 <div class='block_zero'>
-  <a href='<?=pet_escape($detailUrl)?>' style='display:block;color:inherit;text-decoration:none;min-height:56px;'>
-    <img src='<?=pet_escape($pet['big'])?>' alt='<?=pet_escape($pet['name'])?>' style='width:56px;height:56px;object-fit:contain;float:left;margin-right:8px;'/>
-    <img src='<?=pet_escape($pet['icon'])?>' alt=''/> <b><?=pet_escape($pet['name'])?></b><br/>
-    <?php if ($row) { ?>
-      Уровень: <b><?=((int)$row['level'])?></b><br/>
-      <span class='dgreen'>+<?=25 + max(0,(int)$row['level']-1)?> к параметрам</span><br/>
-      <?=!empty($row['is_main']) ? "<span class='green'>Основной питомец</span>" : "<span class='blue'>Подробнее и выбрать основным</span>"?>
-    <?php } else { ?>
-      Уровень: 1<br/><span class='dgreen'>+25 к параметрам</span><br/>
-    <?php } ?>
-    <div style='clear:both;'></div>
-  </a>
-  <?php if (!$row) { ?>
-  <div class='center'>
-    <a class='btn' href='<?=pet_escape($detailUrl)?>'><span class='end'><span class='label'>Посмотреть</span></span></a>
-  </div>
-  <?php } ?>
+<a href='/petshop/<?= (int)$row['id'] ?>/' style='display:block;color:inherit;text-decoration:none;'>
+<img src='<?=pet_escape($pet['big'])?>' alt='' style='width:64px;height:64px;object-fit:contain;float:left;margin-right:8px;'/>
+<img src='<?=pet_escape($pet['icon'])?>' alt=''/> <b><?=pet_escape($pet['name'])?></b><br/>
+Уровень питомца: <?=$level?>/80<br/>
+Бонус ко всем параметрам: +<?=$bonus?><br/>
+<span class='blue'>Открыть питомца</span><div style='clear:both;'></div>
+</a>
 </div>
+<?php } } else { ?>
+<div class='mini-line'></div><div class='block_zero center'>У тебя пока нет питомцев.</div>
 <?php } ?>
 <div class='mini-line'></div>
-<div class='block_zero center'>Все питомцы дают параметры твоему герою. В бою действует умение только питомца, который выбран основным. Выбирай правильного питомца на бой.</div>
+<div class='block_zero center'>
+Все питомцы усиливают силу, живучесть, ловкость, защиту и ману.<br/>
+Максимум: 6 питомцев. Каждый следующий стоит вдвое дороже предыдущего.
+</div>
+<div class='mini-line'></div>
+<div class='block_zero center'><b>Другие питомцы</b><br/>Каждый следующий питомец стоит в два раза дороже предыдущего.</div>
+<?php
+$ownedTypes=[];
+foreach($owned as $ownedRow) $ownedTypes[(int)$ownedRow['pet_type']]=true;
+$nextCost=pet_purchase_cost(count($owned));
+if(count($owned)<6){
+  foreach($catalog as $petId=>$petInfo){
+    if(isset($ownedTypes[(int)$petId])) continue;
+?>
+<div class='mini-line'></div>
+<div class='block_zero'>
+<a href='/pet/<?= (int)$petId ?>/' style='display:block;color:inherit;text-decoration:none;'>
+<img src='<?=pet_escape($petInfo['big'])?>' alt='' style='width:64px;height:64px;object-fit:contain;float:left;margin-right:8px;'/>
+<b><?=pet_escape($petInfo['name'])?></b><br/>
+Цена: <?=number_format($nextCost,0,'.',' ')?> GOLD<br/>
+<span class='blue'>Посмотреть и приобрести</span><div style='clear:both;'></div>
+</a>
+</div>
+<?php
+  }
+} else {
+  echo "<div class='mini-line'></div><div class='block_zero center'>Уже собрано 6 питомцев — это максимум.</div>";
+}
+?>
 </div>
 <?php include './system/f.php'; ?>
