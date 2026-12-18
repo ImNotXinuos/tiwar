@@ -49,8 +49,11 @@ if(!$camp){
 
 $camp_boss=mysql_fetch_assoc(mysql_query("SELECT * FROM `campaign_boss` WHERE `id`='".$camp['boss']."' LIMIT 1"));
 
-$green=$camp['boss_hp']/($camp['boss']*10);
-$user_hp=$camp['user_hp']/($user['vit']*2/100);
+// A fresh campaign has no selected boss and zero HP until the player starts a trip.
+// Guard empty values to avoid division-by-zero fatal errors on the initial page.
+$green = ((int)$camp['boss'] > 0) ? max(0, min(100, (float)$camp['boss_hp'] / ((int)$camp['boss'] * 10))) : 0;
+$user_hp_denominator = ((float)$user['vit'] * 2 / 100);
+$user_hp = ($user_hp_denominator > 0) ? max(0, min(100, (float)$camp['user_hp'] / $user_hp_denominator)) : 0;
 
 if($camp['time']<=time() AND $camp['status']=='2' AND $camp['user_hp']!='0' AND $camp['boss_hp']!=0){
     mysql_query("UPDATE `campaign` SET `status`='3', `udar`='9' WHERE `id_user`='".$user['id']."' LIMIT 1");
