@@ -4863,6 +4863,142 @@
       "quest_id": 3,
       "stage": 1,
       "notes": "User-supplied TiWar stars quest visual reference; stored as source URL only."
+    },
+    {
+      "key": "vot_intro",
+      "path": "/images/vot/art/intro.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/intro.jpg",
+      "media_type": "image",
+      "category": "vot_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_altar",
+      "path": "/images/vot/art/altar.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/altar.jpg",
+      "media_type": "image",
+      "category": "vot_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_1",
+      "path": "/images/vot/art/stage/1.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/1.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_2",
+      "path": "/images/vot/art/stage/2.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/2.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_3",
+      "path": "/images/vot/art/stage/3.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/3.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_4",
+      "path": "/images/vot/art/stage/4.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/4.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_5",
+      "path": "/images/vot/art/stage/5.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/5.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_6",
+      "path": "/images/vot/art/stage/6.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/6.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_7",
+      "path": "/images/vot/art/stage/7.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/7.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_8",
+      "path": "/images/vot/art/stage/8.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/8.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_9",
+      "path": "/images/vot/art/stage/9.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/9.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_10",
+      "path": "/images/vot/art/stage/10.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/10.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_11",
+      "path": "/images/vot/art/stage/11.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/11.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_12",
+      "path": "/images/vot/art/stage/12.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/12.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_stage_13",
+      "path": "/images/vot/art/stage/13.jpg",
+      "source_url": "https://tiwar.ru/images/vot/art/stage/13.jpg",
+      "media_type": "image",
+      "category": "vot_stage_background",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_trial_male_outfit",
+      "path": "/manekenimage/0/0/m/586/587/588/589/590/591/592/593/1881232773.w",
+      "source_url": "https://tiwar.ru/manekenimage/0/0/m/586/587/588/589/590/591/592/593/1881232773.w",
+      "media_type": "image",
+      "category": "mannequin_render",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
+    },
+    {
+      "key": "vot_trial_female_outfit",
+      "path": "/manekenimage/1/0/m/586/587/588/589/590/591/592/593/1881232773.w",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/m/586/587/588/589/590/591/592/593/1881232773.w",
+      "media_type": "image",
+      "category": "mannequin_render",
+      "notes": "User-supplied TiWar visual reference for the VOT trial; spaces in the pasted BBCode path were normalized."
     }
   ],
   "notes": [
@@ -4881,6 +5017,7 @@
     "72 user-supplied campaign monster references added: normal, hit-1, hit-2 and death states for monsters 1-18.",
     "14 user-supplied fault arena magician, monster, artifact icon and arena background references added.",
     "42 user-supplied amulet references added: six general images and six element images for each amulet type 1-6.",
-    "6 user-supplied stars quest stage images added for quest groups 1-3, stages 0 and 1."
+    "6 user-supplied stars quest stage images added for quest groups 1-3, stages 0 and 1.",
+    "17 user-supplied VOT trial references added: intro and altar backgrounds, stages 1-13, and male/female Trial outfit mannequin renders."
   ]
 }
