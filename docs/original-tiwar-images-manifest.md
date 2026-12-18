@@ -4,7 +4,7 @@
 
 - В репозитории уже находится 969 файлов изображений. Их не удалять и не заменять.
 - Ниже перечислены отсутствующие локальные файлы, найденные по ссылкам проекта. URL приведены как исходные адреса для проверки; это не подтверждение, что каждый файл доступен.
-- Массовое копирование оригинальной графики в репозиторий следует выполнять только при наличии разрешения правообладателя. Не обходить авторизацию, CAPTCHA или ограничения сайта.
+- Доступность прямых URL пока не подтверждена: среда проверки не разрешает DNS-разрешение `tiwar.ru`. Это не означает, что файлы отсутствуют на оригинальном сайте.
 
 ## images/icon
 
@@ -212,3 +212,21 @@
 - [ ] [`images/town/hd/petshop.jpg`](https://tiwar.ru/images/town/hd/petshop.jpg)
 
 Итого дополнительная сверка дала 13 отсутствующих путей. Это отдельные ссылки из PHP-шаблонов; некоторые могут быть устаревшими или динамическими и требуют ручной проверки на оригинальном сайте.
+
+
+## Дополнительные пути из следующей проверки PHP-файлов
+
+Проверены ещё 24 PHP-файла небольшими партиями. Найдены следующие пути, отсутствующие в дереве GitHub и не перечисленные выше:
+
+- [ ] [`images/drago/dragon1_nowin.jpg`](https://tiwar.ru/images/drago/dragon1_nowin.jpg)
+- [ ] [`images/drago/dragon1_win.jpg`](https://tiwar.ru/images/drago/dragon1_win.jpg)
+- [ ] [`images/drago/dragon2_nowin.jpg`](https://tiwar.ru/images/drago/dragon2_nowin.jpg)
+- [ ] [`images/drago/dragon2_win.jpg`](https://tiwar.ru/images/drago/dragon2_win.jpg)
+- [ ] [`images/drago/dragon3_nowin.jpg`](https://tiwar.ru/images/drago/dragon3_nowin.jpg)
+- [ ] [`images/drago/dragon3_win.jpg`](https://tiwar.ru/images/drago/dragon3_win.jpg)
+- [ ] [`images/town/hd/clantournament.jpg`](https://tiwar.ru/images/town/hd/clantournament.jpg)
+- [ ] [`images/effects/10.png`](https://tiwar.ru/images/effects/10.png)
+- [ ] [`images/effects/11.png`](https://tiwar.ru/images/effects/11.png)
+- [ ] [`images/effects/12.png`](https://tiwar.ru/images/effects/12.png)
+
+Эти ссылки найдены в исходниках проекта. Их HTTP-статус пока не установлен из-за ошибки DNS в среде проверки.
