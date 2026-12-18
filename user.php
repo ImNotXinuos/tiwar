@@ -238,7 +238,8 @@ $w_8_item = mysql_fetch_array($w_8_item);
   if ($profileActivePet) {
     $profilePetName = htmlspecialchars((string)$profileActivePet['name'], ENT_QUOTES, 'UTF-8');
     $profilePetLevel = min(80, max(1, (int)$profileActivePet['level']));
-    echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень</div>";
+    $profilePetImage = htmlspecialchars((string)$profileActivePet['detail_image'], ENT_QUOTES, 'UTF-8');
+    echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень<br/><img src='".$profilePetImage."' alt='".$profilePetName."'/></div>";
     echo "<div class='mini-line'></div>";
   }
 ?>
