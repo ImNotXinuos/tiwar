@@ -33,6 +33,29 @@ $title='Питомцы'; include './system/h.php';
 Максимум: 6 питомцев. Каждый следующий стоит вдвое дороже предыдущего.
 </div>
 <div class='mini-line'></div>
-<div class='block_zero center'>Покупка пока закрыта: исходная цена первого питомца и стартовые характеристики каталога не подтверждены. Цены не назначаю наугад.</div>
+<div class='block_zero center'><b>Другие питомцы</b><br/>Каждый следующий питомец стоит в два раза дороже предыдущего.</div>
+<?php
+$ownedTypes=[];
+foreach($owned as $ownedRow) $ownedTypes[(int)$ownedRow['pet_type']]=true;
+$nextCost=pet_purchase_cost(count($owned));
+if(count($owned)<6){
+  foreach($catalog as $petId=>$petInfo){
+    if(isset($ownedTypes[(int)$petId])) continue;
+?>
+<div class='mini-line'></div>
+<div class='block_zero'>
+<a href='/pet/<?= (int)$petId ?>/' style='display:block;color:inherit;text-decoration:none;'>
+<img src='<?=pet_escape($petInfo['big'])?>' alt='' style='width:64px;height:64px;object-fit:contain;float:left;margin-right:8px;'/>
+<b><?=pet_escape($petInfo['name'])?></b><br/>
+Цена: <?=number_format($nextCost,0,'.',' ')?> GOLD<br/>
+<span class='blue'>Посмотреть и приобрести</span><div style='clear:both;'></div>
+</a>
+</div>
+<?php
+  }
+} else {
+  echo "<div class='mini-line'></div><div class='block_zero center'>Уже собрано 6 питомцев — это максимум.</div>";
+}
+?>
 </div>
 <?php include './system/f.php'; ?>
