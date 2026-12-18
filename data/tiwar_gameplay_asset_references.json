@@ -3453,6 +3453,110 @@
       "media_type": "image",
       "category": "town_hd_background",
       "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q1_0",
+      "path": "/images/icon/bg-ibrd_q1_0.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q1_0.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q2_0",
+      "path": "/images/icon/bg-ibrd_q2_0.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q2_0.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q2_1",
+      "path": "/images/icon/bg-ibrd_q2_1.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q2_1.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q3_0",
+      "path": "/images/icon/bg-ibrd_q3_0.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q3_0.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q3_1",
+      "path": "/images/icon/bg-ibrd_q3_1.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q3_1.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q4_0",
+      "path": "/images/icon/bg-ibrd_q4_0.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q4_0.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q4_1",
+      "path": "/images/icon/bg-ibrd_q4_1.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q4_1.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q5_0",
+      "path": "/images/icon/bg-ibrd_q5_0.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q5_0.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q5_1",
+      "path": "/images/icon/bg-ibrd_q5_1.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q5_1.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q6_0",
+      "path": "/images/icon/bg-ibrd_q6_0.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q6_0.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "ibrd_q6_1",
+      "path": "/images/icon/bg-ibrd_q6_1.png",
+      "source_url": "https://tiwar.ru/images/icon/bg-ibrd_q6_1.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "pd_brd",
+      "path": "/images/icon/pd_brd.png",
+      "source_url": "https://tiwar.ru/images/icon/pd_brd.png",
+      "media_type": "image",
+      "category": "border_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "starsquest_brd_chest",
+      "path": "/images/starsquest/brd-chest.png",
+      "source_url": "https://tiwar.ru/images/starsquest/brd-chest.png",
+      "media_type": "image",
+      "category": "starsquest_decoration",
+      "notes": "User-supplied TiWar visual reference; stored as source URL only."
     }
   ],
   "notes": [
@@ -3466,6 +3570,7 @@
     "60 additional user-supplied female mannequin render references added; source paths and query strings preserved.",
     "18 user-supplied clan coat-of-arms icon references added (gerb 1–18).",
     "32 user-supplied rank preview, coliseum rank/star/wings, and battle background references added.",
-    "72 user-supplied battle, background, logo, medal, clanland, seasonal, town HD, frame, pennon, and UI references added."
+    "72 user-supplied battle, background, logo, medal, clanland, seasonal, town HD, frame, pennon, and UI references added.",
+    "13 user-supplied item border and stars quest chest decoration references added."
   ]
 }
