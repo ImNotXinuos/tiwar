@@ -5,6 +5,7 @@
  include './system/functions.php';
         
       include './system/user.php';
+require_once './system/medals.php';
     
 if(!$user) {
 
@@ -60,6 +61,7 @@ if($login && $password) {
                                   WHERE `id` = \''.$user['id'].'\'
                                     AND `save` = \'0\'');
     if($saved && mysql_affected_rows() > 0) {
+      medal_mark_saved((int)$user['id']);
       setCookie('password', $password, time() + 86400, '/');
       header('location: /');
       exit;
