@@ -121,9 +121,13 @@ include './system/h.php';
 <div class='mini-line'></div>
 <div class='mini-line'></div>
 <div class='block_zero'>
+<?php if (!empty($petInfo['skill_name']) && !empty($petInfo['skill_desc'])) { ?>
   <span class='blue'>Умение:</span> <img src='<?=pet_escape($petInfo['icon'])?>' alt=''/> <b><?=pet_escape($petInfo['skill_name'])?></b><br/>
   <?=pet_escape($petInfo['skill_desc'])?><br/>
   Шанс: <b><?=$chance?>%</b>
+<?php } else { ?>
+  <span class='blue'>Умение:</span> описание и шанс уточняются по оригинальной странице питомца.
+<?php } ?>
 </div>
 <?php if ($message !== '') { ?><div class='block_zero center'><?=pet_escape($message)?></div><?php } ?>
 <div class='mini-line'></div>
