@@ -1,0 +1,194 @@
+# Реестр оригинальных изображений Tiwar — ветка render-alexfox
+
+Сверка сделана по текущему дереву GitHub и ссылкам в `style.css`, а также по путям каталога питомцев в `system/pets.php`.
+
+- В репозитории уже находится 969 файлов изображений. Их не удалять и не заменять.
+- Ниже перечислены отсутствующие локальные файлы, найденные по ссылкам проекта. URL приведены как исходные адреса для проверки; это не подтверждение, что каждый файл доступен.
+- Массовое копирование оригинальной графики в репозиторий следует выполнять только при наличии разрешения правообладателя. Не обходить авторизацию, CAPTCHA или ограничения сайта.
+
+## images/icon
+
+- [ ] [`images/icon/bg-nbtn.png`](https://tiwar.ru/images/icon/bg-nbtn.png)
+- [ ] [`images/icon/pd_brd.png`](https://tiwar.ru/images/icon/pd_brd.png)
+- [ ] [`images/icon/bg-ibrd_q0_0.png`](https://tiwar.ru/images/icon/bg-ibrd_q0_0.png)
+- [ ] [`images/icon/bg-ibrd_q1_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q1_v2.png)
+- [ ] [`images/icon/bg-ibrd_q2_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q2_v2.png)
+- [ ] [`images/icon/bg-ibrd_q3_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q3_v2.png)
+- [ ] [`images/icon/bg-ibrd_q4_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q4_v2.png)
+- [ ] [`images/icon/bg-ibrd_q5_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q5_v2.png)
+- [ ] [`images/icon/bg-ibrd_q6_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q6_v2.png)
+- [ ] [`images/icon/bg-ibrd_q7_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q7_v2.png)
+- [ ] [`images/icon/bg-ibrd_q8_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q8_v2.png)
+- [ ] [`images/icon/bg-ibrd_q9_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q9_v2.png)
+- [ ] [`images/icon/bg-ibrd_q10_v2.png`](https://tiwar.ru/images/icon/bg-ibrd_q10_v2.png)
+- [ ] [`images/icon/lock.png`](https://tiwar.ru/images/icon/lock.png)
+- [ ] [`images/icon/reward_n.png`](https://tiwar.ru/images/icon/reward_n.png)
+- [ ] [`images/icon/collection-frame.png`](https://tiwar.ru/images/icon/collection-frame.png)
+- [ ] [`images/icon/rlist.png`](https://tiwar.ru/images/icon/rlist.png)
+
+## images/frame
+
+- [ ] [`images/frame/bg-frame-top.png`](https://tiwar.ru/images/frame/bg-frame-top.png)
+- [ ] [`images/frame/bg-frame-down.png`](https://tiwar.ru/images/frame/bg-frame-down.png)
+- [ ] [`images/frame/bg-frame-left.png`](https://tiwar.ru/images/frame/bg-frame-left.png)
+- [ ] [`images/frame/bg-frame-right.png`](https://tiwar.ru/images/frame/bg-frame-right.png)
+- [ ] [`images/frame/bg-frame-top_left.png`](https://tiwar.ru/images/frame/bg-frame-top_left.png)
+- [ ] [`images/frame/bg-frame-top_right.png`](https://tiwar.ru/images/frame/bg-frame-top_right.png)
+- [ ] [`images/frame/bg-frame-btm_left.png`](https://tiwar.ru/images/frame/bg-frame-btm_left.png)
+- [ ] [`images/frame/bg-frame-btm_right.png`](https://tiwar.ru/images/frame/bg-frame-btm_right.png)
+- [ ] [`images/frame/bg-frame-sep.png`](https://tiwar.ru/images/frame/bg-frame-sep.png)
+- [ ] [`images/frame/bg-frame-sep_left.png`](https://tiwar.ru/images/frame/bg-frame-sep_left.png)
+- [ ] [`images/frame/bg-frame-sep_right.png`](https://tiwar.ru/images/frame/bg-frame-sep_right.png)
+- [ ] [`images/frame/bg-frame-pic_left.png`](https://tiwar.ru/images/frame/bg-frame-pic_left.png)
+- [ ] [`images/frame/bg-frame-pic_right.png`](https://tiwar.ru/images/frame/bg-frame-pic_right.png)
+- [ ] [`images/frame/bg-frame-pic_right_king.png`](https://tiwar.ru/images/frame/bg-frame-pic_right_king.png)
+
+## images/pennon
+
+- [ ] [`images/pennon/bg-table-sep.png`](https://tiwar.ru/images/pennon/bg-table-sep.png)
+- [ ] [`images/pennon/bg-pennon_small_green2.png`](https://tiwar.ru/images/pennon/bg-pennon_small_green2.png)
+- [ ] [`images/pennon/bg-pennon_small_blue2.png`](https://tiwar.ru/images/pennon/bg-pennon_small_blue2.png)
+- [ ] [`images/pennon/bg-pennon_small_red2.png`](https://tiwar.ru/images/pennon/bg-pennon_small_red2.png)
+- [ ] [`images/pennon/bg-pennon_small_green.jpg`](https://tiwar.ru/images/pennon/bg-pennon_small_green.jpg)
+- [ ] [`images/pennon/bg-pennon_small_blue.jpg`](https://tiwar.ru/images/pennon/bg-pennon_small_blue.jpg)
+- [ ] [`images/pennon/bg-pennon_small_red.jpg`](https://tiwar.ru/images/pennon/bg-pennon_small_red.jpg)
+- [ ] [`images/pennon/bg-pennon_medium_green2.png`](https://tiwar.ru/images/pennon/bg-pennon_medium_green2.png)
+- [ ] [`images/pennon/bg-pennon_medium_blue2.png`](https://tiwar.ru/images/pennon/bg-pennon_medium_blue2.png)
+- [ ] [`images/pennon/bg-pennon_medium_red2.png`](https://tiwar.ru/images/pennon/bg-pennon_medium_red2.png)
+- [ ] [`images/pennon/bg-pennon_medium_green.jpg`](https://tiwar.ru/images/pennon/bg-pennon_medium_green.jpg)
+- [ ] [`images/pennon/bg-pennon_medium_blue.jpg`](https://tiwar.ru/images/pennon/bg-pennon_medium_blue.jpg)
+- [ ] [`images/pennon/bg-pennon_medium_red.jpg`](https://tiwar.ru/images/pennon/bg-pennon_medium_red.jpg)
+- [ ] [`images/pennon/bg-pennon_large.png`](https://tiwar.ru/images/pennon/bg-pennon_large.png)
+
+## images
+
+- [ ] [`images/bg-snow.png`](https://tiwar.ru/images/bg-snow.png)
+- [ ] [`images/bg-4.png`](https://tiwar.ru/images/bg-4.png)
+
+## images/icon/block
+
+- [ ] [`images/icon/block/bg-btn-green.png`](https://tiwar.ru/images/icon/block/bg-btn-green.png)
+
+## images/smiles/emoji
+
+- [ ] [`images/smiles/emoji/0.png`](https://tiwar.ru/images/smiles/emoji/0.png)
+- [ ] [`images/smiles/emoji/1.png`](https://tiwar.ru/images/smiles/emoji/1.png)
+- [ ] [`images/smiles/emoji/2.png`](https://tiwar.ru/images/smiles/emoji/2.png)
+- [ ] [`images/smiles/emoji/3.png`](https://tiwar.ru/images/smiles/emoji/3.png)
+- [ ] [`images/smiles/emoji/4.png`](https://tiwar.ru/images/smiles/emoji/4.png)
+- [ ] [`images/smiles/emoji/5.png`](https://tiwar.ru/images/smiles/emoji/5.png)
+- [ ] [`images/smiles/emoji/grinning.png`](https://tiwar.ru/images/smiles/emoji/grinning.png)
+
+## images/town/hd
+
+- [ ] [`images/town/hd/arena.jpg`](https://tiwar.ru/images/town/hd/arena.jpg)
+- [ ] [`images/town/hd/cave.jpg`](https://tiwar.ru/images/town/hd/cave.jpg)
+- [ ] [`images/town/hd/meadow.jpg`](https://tiwar.ru/images/town/hd/meadow.jpg)
+
+## images/fault
+
+- [ ] [`images/fault/arena_bg.jpg`](https://tiwar.ru/images/fault/arena_bg.jpg)
+
+## images/starsquest
+
+- [ ] [`images/starsquest/bg-chest-light.png`](https://tiwar.ru/images/starsquest/bg-chest-light.png)
+- [ ] [`images/starsquest/brd-chest.png`](https://tiwar.ru/images/starsquest/brd-chest.png)
+
+## images/battle
+
+- [ ] [`images/battle/bg-nbtn.png`](https://tiwar.ru/images/battle/bg-nbtn.png)
+- [ ] [`images/battle/bg-fight.jpg`](https://tiwar.ru/images/battle/bg-fight.jpg)
+- [ ] [`images/battle/bg-fight-king.jpg`](https://tiwar.ru/images/battle/bg-fight-king.jpg)
+- [ ] [`images/battle/bg-fight-king-enemy.jpg`](https://tiwar.ru/images/battle/bg-fight-king-enemy.jpg)
+- [ ] [`images/battle/bg-coliseum.jpg`](https://tiwar.ru/images/battle/bg-coliseum.jpg)
+- [ ] [`images/battle/bg-altars.jpg`](https://tiwar.ru/images/battle/bg-altars.jpg)
+- [ ] [`images/battle/bg-ct.jpg`](https://tiwar.ru/images/battle/bg-ct.jpg)
+- [ ] [`images/battle/bg-duels.jpg`](https://tiwar.ru/images/battle/bg-duels.jpg)
+- [ ] [`images/battle/bg-valley.jpg`](https://tiwar.ru/images/battle/bg-valley.jpg)
+- [ ] [`images/battle/bg-fight-cr_l.png`](https://tiwar.ru/images/battle/bg-fight-cr_l.png)
+- [ ] [`images/battle/bg-fight-cr_r.png`](https://tiwar.ru/images/battle/bg-fight-cr_r.png)
+
+## images/sharebox
+
+- [ ] [`images/sharebox/pic-1-0.png`](https://tiwar.ru/images/sharebox/pic-1-0.png)
+- [ ] [`images/sharebox/pic-2-0.png`](https://tiwar.ru/images/sharebox/pic-2-0.png)
+- [ ] [`images/sharebox/pic-3-0.png`](https://tiwar.ru/images/sharebox/pic-3-0.png)
+- [ ] [`images/sharebox/pic-1-1.png`](https://tiwar.ru/images/sharebox/pic-1-1.png)
+- [ ] [`images/sharebox/pic-2-1.png`](https://tiwar.ru/images/sharebox/pic-2-1.png)
+- [ ] [`images/sharebox/pic-3-1.png`](https://tiwar.ru/images/sharebox/pic-3-1.png)
+
+## images/mountain
+
+- [ ] [`images/mountain/bg-sframe_s1.png`](https://tiwar.ru/images/mountain/bg-sframe_s1.png)
+- [ ] [`images/mountain/bg-sframe_s2.png`](https://tiwar.ru/images/mountain/bg-sframe_s2.png)
+- [ ] [`images/mountain/bg-sframe_s3.png`](https://tiwar.ru/images/mountain/bg-sframe_s3.png)
+- [ ] [`images/mountain/bg-sframe_s4.png`](https://tiwar.ru/images/mountain/bg-sframe_s4.png)
+- [ ] [`images/mountain/bg-sframe_c1.png`](https://tiwar.ru/images/mountain/bg-sframe_c1.png)
+- [ ] [`images/mountain/bg-sframe_c2.png`](https://tiwar.ru/images/mountain/bg-sframe_c2.png)
+- [ ] [`images/mountain/bg-sframe_c3.png`](https://tiwar.ru/images/mountain/bg-sframe_c3.png)
+- [ ] [`images/mountain/bg-sframe_c4.png`](https://tiwar.ru/images/mountain/bg-sframe_c4.png)
+- [ ] [`images/mountain/bg.png`](https://tiwar.ru/images/mountain/bg.png)
+- [ ] [`images/mountain/bg-sframe_t.png`](https://tiwar.ru/images/mountain/bg-sframe_t.png)
+
+## images/fierydungeon/icon
+
+- [ ] [`images/fierydungeon/icon/checkpoint.png`](https://tiwar.ru/images/fierydungeon/icon/checkpoint.png)
+- [ ] [`images/fierydungeon/icon/marker.png`](https://tiwar.ru/images/fierydungeon/icon/marker.png)
+
+## images/vot/art
+
+- [ ] [`images/vot/art/altar.jpg`](https://tiwar.ru/images/vot/art/altar.jpg)
+
+## images/distshores/mine
+
+- [ ] [`images/distshores/mine/bg.jpg`](https://tiwar.ru/images/distshores/mine/bg.jpg)
+
+## images/distshores/bg
+
+- [ ] [`images/distshores/bg/smith.jpg`](https://tiwar.ru/images/distshores/bg/smith.jpg)
+
+## images/bossfight
+
+- [ ] [`images/bossfight/collection.jpg`](https://tiwar.ru/images/bossfight/collection.jpg)
+
+## images/goldchest
+
+- [ ] [`images/goldchest/banner.png`](https://tiwar.ru/images/goldchest/banner.png)
+- [ ] [`images/goldchest/button.png`](https://tiwar.ru/images/goldchest/button.png)
+- [ ] [`images/goldchest/patronage.png`](https://tiwar.ru/images/goldchest/patronage.png)
+
+## images/pets/dragon
+
+- [ ] [`images/pets/dragon/big.png`](https://tiwar.ru/images/pets/dragon/big.png)
+- [ ] [`images/pets/dragon/icon.png`](https://tiwar.ru/images/pets/dragon/icon.png)
+
+## images/pets/hydra
+
+- [ ] [`images/pets/hydra/big.png`](https://tiwar.ru/images/pets/hydra/big.png)
+- [ ] [`images/pets/hydra/icon.png`](https://tiwar.ru/images/pets/hydra/icon.png)
+
+## images/pets/cerberus
+
+- [ ] [`images/pets/cerberus/big.png`](https://tiwar.ru/images/pets/cerberus/big.png)
+- [ ] [`images/pets/cerberus/icon.png`](https://tiwar.ru/images/pets/cerberus/icon.png)
+
+## images/pets/beast
+
+- [ ] [`images/pets/beast/big.png`](https://tiwar.ru/images/pets/beast/big.png)
+- [ ] [`images/pets/beast/icon.png`](https://tiwar.ru/images/pets/beast/icon.png)
+
+## images/pets/griffin
+
+- [ ] [`images/pets/griffin/big.png`](https://tiwar.ru/images/pets/griffin/big.png)
+- [ ] [`images/pets/griffin/icon.png`](https://tiwar.ru/images/pets/griffin/icon.png)
+
+## images/pets/phoenix
+
+- [ ] [`images/pets/phoenix/big.png`](https://tiwar.ru/images/pets/phoenix/big.png)
+- [ ] [`images/pets/phoenix/icon.png`](https://tiwar.ru/images/pets/phoenix/icon.png)
+
+## Статус
+
+- CSS-ссылки: 97 уникальных отсутствующих путей после нормализации query-параметров.
+- Питомцы: 12 отсутствующих путей (6 больших изображений и 6 иконок).
+- Это первичный реестр, не полный список всей графики игры: дополнительные пути могут встречаться в PHP, JavaScript, HTML и динамических URL.
