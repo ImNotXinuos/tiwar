@@ -687,6 +687,104 @@
       "source_url": "https://tiwar.ru/images/alchemy/4.png",
       "media_type": "image/png",
       "category": "alchemy"
+    },
+    {
+      "key": "monster_hellworld_1",
+      "path": "/images/monsters/hellworld/1.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/1.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_2",
+      "path": "/images/monsters/hellworld/2.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/2.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_3",
+      "path": "/images/monsters/hellworld/3.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/3.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_4",
+      "path": "/images/monsters/hellworld/4.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/4.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_5",
+      "path": "/images/monsters/hellworld/5.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/5.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_6",
+      "path": "/images/monsters/hellworld/6.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/6.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_7",
+      "path": "/images/monsters/hellworld/7.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/7.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_8",
+      "path": "/images/monsters/hellworld/8.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/8.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_9",
+      "path": "/images/monsters/hellworld/9.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/9.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "monster_hellworld_10",
+      "path": "/images/monsters/hellworld/10.png",
+      "category": "monster",
+      "source_url": "https://tiwar.ru/images/monsters/hellworld/10.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "league_1_alt",
+      "path": "/images/league/1.png",
+      "category": "league",
+      "source_url": "https://tiwar.ru/images/league/1.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "effect_29_4",
+      "path": "/images/effects/29_4.png",
+      "category": "effect",
+      "source_url": "https://tiwar.ru/images/effects/29_4.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "effect_29_5",
+      "path": "/images/effects/29_5.png",
+      "category": "effect",
+      "source_url": "https://tiwar.ru/images/effects/29_5.png",
+      "media_type": "image/png"
+    },
+    {
+      "key": "effect_29_6",
+      "path": "/images/effects/29_6.png",
+      "category": "effect",
+      "source_url": "https://tiwar.ru/images/effects/29_6.png",
+      "media_type": "image/png"
     }
   ],
   "notes": [
