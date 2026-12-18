@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "purpose": "Additional user-supplied TiWar visual reference URLs; supplemental to tiwar_visual_reference_catalog.json.",
+  "references": [
+    {
+      "key": "icon_shield",
+      "path": "/images/icon/shield.png",
+      "source_url": "https://tiwar.ru/images/icon/shield.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "pets_icon",
+      "path": "/images/pets/icon.gif",
+      "source_url": "https://tiwar.ru/images/pets/icon.gif",
+      "media_type": "image/gif",
+      "category": "pet"
+    },
+    {
+      "key": "pets_dragon_icon",
+      "path": "/images/pets/dragon/icon.png",
+      "source_url": "https://tiwar.ru/images/pets/dragon/icon.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pets_hydra_icon",
+      "path": "/images/pets/hydra/icon.png",
+      "source_url": "https://tiwar.ru/images/pets/hydra/icon.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pets_beast_icon",
+      "path": "/images/pets/beast/icon.png",
+      "source_url": "https://tiwar.ru/images/pets/beast/icon.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "pets_cerberus_icon",
+      "path": "/images/pets/cerberus/icon.png",
+      "source_url": "https://tiwar.ru/images/pets/cerberus/icon.png",
+      "media_type": "image/png",
+      "category": "pet"
+    },
+    {
+      "key": "icon_section",
+      "path": "/images/icon/section.png",
+      "source_url": "https://tiwar.ru/images/icon/section.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_forum_3",
+      "path": "/images/icon/forum_3.png",
+      "source_url": "https://tiwar.ru/images/icon/forum_3.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_forum_2",
+      "path": "/images/icon/forum_2.png",
+      "source_url": "https://tiwar.ru/images/icon/forum_2.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_forum_1",
+      "path": "/images/icon/forum_1.png",
+      "source_url": "https://tiwar.ru/images/icon/forum_1.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "gifts_section_romantic",
+      "path": "/images/gifts/section/romantic.png",
+      "source_url": "https://tiwar.ru/images/gifts/section/romantic.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "gifts_section_friendship",
+      "path": "/images/gifts/section/friendship.png",
+      "source_url": "https://tiwar.ru/images/gifts/section/friendship.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "gifts_section_newYear",
+      "path": "/images/gifts/section/newYear.png",
+      "source_url": "https://tiwar.ru/images/gifts/section/newYear.png",
+      "media_type": "image/png",
+      "category": "gift"
+    },
+    {
+      "key": "icon_crys_1",
+      "path": "/images/icon/crys/1.png",
+      "source_url": "https://tiwar.ru/images/icon/crys/1.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_crys_2",
+      "path": "/images/icon/crys/2.png",
+      "source_url": "https://tiwar.ru/images/icon/crys/2.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_crys_3",
+      "path": "/images/icon/crys/3.png",
+      "source_url": "https://tiwar.ru/images/icon/crys/3.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_crys_4",
+      "path": "/images/icon/crys/4.png",
+      "source_url": "https://tiwar.ru/images/icon/crys/4.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_crys_5",
+      "path": "/images/icon/crys/5.png",
+      "source_url": "https://tiwar.ru/images/icon/crys/5.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_stone",
+      "path": "/images/icon/stone.png",
+      "source_url": "https://tiwar.ru/images/icon/stone.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grass",
+      "path": "/images/icon/grass.png",
+      "source_url": "https://tiwar.ru/images/icon/grass.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_crys_diamond",
+      "path": "/images/icon/crys/diamond.png",
+      "source_url": "https://tiwar.ru/images/icon/crys/diamond.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_king",
+      "path": "/images/icon/king.png",
+      "source_url": "https://tiwar.ru/images/icon/king.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_tournament",
+      "path": "/images/icon/tournament.png",
+      "source_url": "https://tiwar.ru/images/icon/tournament.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_journal",
+      "path": "/images/icon/journal.png",
+      "source_url": "https://tiwar.ru/images/icon/journal.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_key",
+      "path": "/images/icon/key.png",
+      "source_url": "https://tiwar.ru/images/icon/key.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_chat",
+      "path": "/images/icon/chat.png",
+      "source_url": "https://tiwar.ru/images/icon/chat.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_1",
+      "path": "/images/icon/1.png",
+      "source_url": "https://tiwar.ru/images/icon/1.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_2",
+      "path": "/images/icon/2.png",
+      "source_url": "https://tiwar.ru/images/icon/2.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_error",
+      "path": "/images/icon/error.png",
+      "source_url": "https://tiwar.ru/images/icon/error.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_hit",
+      "path": "/images/icon/hit.png",
+      "source_url": "https://tiwar.ru/images/icon/hit.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_helm",
+      "path": "/images/icon/helm.png",
+      "source_url": "https://tiwar.ru/images/icon/helm.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_race_0-off",
+      "path": "/images/icon/race/0-off.png",
+      "source_url": "https://tiwar.ru/images/icon/race/0-off.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_race_1-off",
+      "path": "/images/icon/race/1-off.png",
+      "source_url": "https://tiwar.ru/images/icon/race/1-off.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_relic",
+      "path": "/images/icon/relic.png",
+      "source_url": "https://tiwar.ru/images/icon/relic.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_settings",
+      "path": "/images/icon/settings.png",
+      "source_url": "https://tiwar.ru/images/icon/settings.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_rip",
+      "path": "/images/icon/rip.png",
+      "source_url": "https://tiwar.ru/images/icon/rip.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_mine",
+      "path": "/images/icon/mine.png",
+      "source_url": "https://tiwar.ru/images/icon/mine.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_meadow",
+      "path": "/images/icon/meadow.png",
+      "source_url": "https://tiwar.ru/images/icon/meadow.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_mail",
+      "path": "/images/icon/mail.png",
+      "source_url": "https://tiwar.ru/images/icon/mail.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_dotter",
+      "path": "/images/icon/dotter.png",
+      "source_url": "https://tiwar.ru/images/icon/dotter.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_clanwar",
+      "path": "/images/icon/clanwar.png",
+      "source_url": "https://tiwar.ru/images/icon/clanwar.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_potion",
+      "path": "/images/icon/potion.png",
+      "source_url": "https://tiwar.ru/images/icon/potion.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_cake",
+      "path": "/images/icon/cake.png",
+      "source_url": "https://tiwar.ru/images/icon/cake.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_skull",
+      "path": "/images/icon/skull.png",
+      "source_url": "https://tiwar.ru/images/icon/skull.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_8march_f",
+      "path": "/images/icon/8march_f.png",
+      "source_url": "https://tiwar.ru/images/icon/8march_f.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_contact",
+      "path": "/images/icon/contact.png",
+      "source_url": "https://tiwar.ru/images/icon/contact.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_8march_m",
+      "path": "/images/icon/8march_m.png",
+      "source_url": "https://tiwar.ru/images/icon/8march_m.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_clan_nytree_toy",
+      "path": "/images/icon/clan/nytree/toy.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/nytree/toy.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_tree",
+      "path": "/images/icon/tree.png",
+      "source_url": "https://tiwar.ru/images/icon/tree.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_snowball",
+      "path": "/images/icon/snowball.png",
+      "source_url": "https://tiwar.ru/images/icon/snowball.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_gift",
+      "path": "/images/icon/gift.png",
+      "source_url": "https://tiwar.ru/images/icon/gift.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grade_2",
+      "path": "/images/icon/grade/2.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/2.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grade_2p",
+      "path": "/images/icon/grade/2p.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/2p.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grade_3",
+      "path": "/images/icon/grade/3.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/3.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grade_3p",
+      "path": "/images/icon/grade/3p.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/3p.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grade_4",
+      "path": "/images/icon/grade/4.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/4.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grade_4p",
+      "path": "/images/icon/grade/4p.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/4p.png",
+      "media_type": "image/png",
+      "category": "icon"
+    },
+    {
+      "key": "icon_grade_5",
+      "path": "/images/icon/grade/5.png",
+      "source_url": "https://tiwar.ru/images/icon/grade/5.png",
+      "media_type": "image/png",
+      "category": "icon"
+    }
+  ],
+  "notes": [
+    "URLs are stored as references only; source image files are not copied into the project.",
+    "Reference names and paths are preserved as supplied; availability and intended UI placement have not been independently verified."
+  ]
+}
