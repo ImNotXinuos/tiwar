@@ -43,6 +43,8 @@ for($w = 1; $w < 9; $w++) {
 
 }
 
+$cost -= round(($cost / 100) * 25);
+
 echo '<div class=\'menuList\'>
   <li><a href=\'/shop/?buy_complect='.$complect['id'].'\'><img src=\'/images/icon/arrow.png\' alt=\'*\'/> Купить весь комплект за <img src=\'/images/icon/gold.png\' alt=\'*\'/> '.$cost.' золота</a></li>
 </div>
