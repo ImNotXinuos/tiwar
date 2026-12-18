@@ -139,7 +139,7 @@ else
 
 ?>
   <li><a href='/cave/'><img src='/images/icon/cave.png' alt='*'/> Пещера <?=(($cave['dawn'] == 0 OR $cave['dawn'] == 1 && $cave['time'] <= time() OR $cave['dawn'] == 1 && $cave['gather'] == 1 && $cave['time'] <= time()) ? '<font color="#30c030">(+)</font>':'')?></a></li>
-  <li><a href='/quest/' style='display: block;'><img src='https://tiwar.ru/images/icon/quest.png' alt='*'/> Задания</a></li>
+
 
 </div>
 
