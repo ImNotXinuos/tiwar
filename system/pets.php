@@ -50,9 +50,11 @@ function pet_owned_list(int $userId): array {
     }
 }
 /**
- * Build the original pet.w URL. The query contains sex, pet type, renderer
- * screen ID, eight equipped item IDs and renderer/cache flags. Pet level is
- * intentionally not part of this URL.
+ * Build the original pet.w URL. The query contains the original sex/race
+ * code, pet type, renderer screen ID, eight equipped item IDs and cache flags.
+ * Preserve renderer codes 0, 1 and 2: the original Dragon page supplied by
+ * the user uses code 2, so collapsing every non-1 value to 0 breaks it.
+ * Pet level is intentionally not part of this URL.
  */
 function pet_image_url(array $pet, int $sex = 0, array $equipment = []): string {
     $template = (string)($pet['detail_image'] ?? '');
@@ -60,7 +62,7 @@ function pet_image_url(array $pet, int $sex = 0, array $equipment = []): string 
     if (count($parts) !== 2) return $template;
     $params = explode(',', $parts[1]);
     if (count($params) < 13) return $template;
-    $params[0] = (string)($sex === 1 ? 1 : 0);
+    $params[0] = (string)max(0, min(2, (int)$sex));
     $params[1] = (string)max(1, (int)($pet['pet_type'] ?? 0));
     if (isset($pet['screen']) && (int)$pet['screen'] > 0) {
         $params[2] = (string)(int)$pet['screen'];
