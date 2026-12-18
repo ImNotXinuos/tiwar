@@ -84,6 +84,11 @@ function pet_active(int $userId): ?array {
     if (!isset($catalog[$type])) return null;
     return array_merge($row,$catalog[$type]);
 }
+function pet_purchase_cost(int $ownedCount): int {
+    // The supplied original purchase handler debits 500 rubins for the first pet.
+    // The supplied forum text confirms that every subsequent pet costs twice as much.
+    return 500 * (2 ** max(0, min(5, $ownedCount)));
+}
 function pet_upgrade_cost(int $level, string $stat): int {
     return max(1,$level) * ($stat === 'mana' ? 250 : 500);
 }
