@@ -226,13 +226,27 @@ $w_8_item = mysql_fetch_array($w_8_item);
 <?
   }
 ?>
-
-</div>
-
-<div class='mini-line'></div>
-
 <?
-
+  // Show the currently selected pet on every player profile.
+  require_once __DIR__.'/system/pets.php';
+  $profileActivePet = pet_active((int)$i['id']);
+  if ($profileActivePet) {
+    $profilePetLevel = max(1, min(80, (int)$profileActivePet['level']));
+    $profilePetName = htmlspecialchars((string)$profileActivePet['name'], ENT_QUOTES, 'UTF-8');
+    $profilePetIcon = htmlspecialchars((string)$profileActivePet['icon'], ENT_QUOTES, 'UTF-8');
+    $profilePetImage = (string)$profileActivePet['detail_image'];
+    $profilePetParts = explode(',', (string)parse_url($profilePetImage, PHP_URL_QUERY));
+    if (count($profilePetParts) >= 3) {
+      $profilePetParts[2] = (string)$profilePetLevel;
+      $profilePetImage = 'https://tiwar.ru/petimage/pet.w?'.implode(',', $profilePetParts);
+    }
+    $profilePetImage = htmlspecialchars($profilePetImage, ENT_QUOTES, 'UTF-8');
+    $profilePetBonus = (int)($profileActivePet['parameter_bonus'] ?? (25 + $profilePetLevel - 1));
+    echo "<div class='block_zero'><img src='".$profilePetIcon."' alt=''/> <b class='yellow'>".$profilePetName."</b>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень<br/><div class='center'><img src='".$profilePetImage."' alt='".$profilePetName."' style='max-width:100%;height:auto;'/></div><span class='dgreen'>+".$profilePetBonus."</span> ко всем параметрам</div>";
+    echo "<div class='mini-line'></div>";
+  }
+?>
+<?
   $equips = 0;
 
   if($i['w_1']) {
