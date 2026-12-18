@@ -241,7 +241,8 @@ $w_8_item = mysql_fetch_array($w_8_item);
     $petEquipment = [$w_1['item'], $w_2['item'], $w_3['item'], $w_4['item'], $w_5['item'], $w_6['item'], $w_7['item'], $w_8['item']];
     $profilePetImage = pet_image_url($profileActivePet, (int)$i['sex'], $petEquipment);
     $profilePetImage = htmlspecialchars($profilePetImage, ENT_QUOTES, 'UTF-8');
-    echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень<br/><img src='".$profilePetImage."' alt='".$profilePetName."'/></div>";
+    $profilePetFallback = htmlspecialchars((string)$profileActivePet['big'], ENT_QUOTES, 'UTF-8');
+    echo "<div class='block_zero'><span class='yellow'>".$profilePetName."</span>, <img src='/images/icon/level.png' alt=''/> ".$profilePetLevel." уровень<br/><img src='".$profilePetImage."' alt='".$profilePetName."' onerror=\"this.onerror=null;this.src='".$profilePetFallback."';\" style='max-width:100%;height:auto;'/></div>";
     echo "<div class='mini-line'></div>";
   }
 ?>
