@@ -39,10 +39,7 @@ function pet_ensure_schema(): bool {
             $pdo->exec("ALTER TABLE player_pets ADD COLUMN IF NOT EXISTS $field INTEGER NOT NULL DEFAULT 0");
             $pdo->exec("ALTER TABLE player_pets ADD COLUMN IF NOT EXISTS lvl_$field INTEGER NOT NULL DEFAULT 1");
         }
-        $pdo->exec("ALTER TABLE player_pets DROP COLUMN IF EXISTS level");
-        $pdo->exec("ALTER TABLE player_pets DROP COLUMN IF EXISTS is_main");
-        $pdo->exec("ALTER TABLE player_pets DROP CONSTRAINT IF EXISTS player_pets_user_type_unique");
-        $pdo->exec("CREATE UNIQUE INDEX IF NOT EXISTS player_pets_one_per_user ON player_pets(user_id)");
+        // Existing player records are preserved; purchase logic enforces one pet per player.
         return true;
     } catch (Throwable $e) {
         error_log('PET_SCHEMA_ERROR: '.$e->getMessage());
