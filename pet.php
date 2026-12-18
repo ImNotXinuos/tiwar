@@ -96,15 +96,15 @@ try {
     $owned = $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
 } catch (Throwable $e) { $owned = null; }
 $level = $owned ? min(80, max(1,(int)$owned['level'])) : 1;
-$chance = round($petInfo['base_chance'] + ($level - 1) * 0.1, 1);
-$bonus = 25 + max(0,$level - 1);
+$chance = pet_skill_chance(array_merge($petInfo, ['pet_type'=>$type, 'level'=>$level]));
+$bonus = pet_parameter_bonus(array_merge($petInfo, ['pet_type'=>$type, 'level'=>$level]));
 $nextCost = $owned ? pet_training_cost($level) : null;
 $title = $petInfo['name'];
 include './system/h.php';
 ?>
 <div class='main'>
 <div class='block_zero center'>
-  <img src='<?=pet_escape($petInfo['detail_image'])?>' alt='<?=pet_escape($petInfo['name'])?>' onerror="this.onerror=null;this.src='<?=pet_escape($petInfo['big'])?>';" style='display:block;width:auto;max-width:100%;max-height:180px;object-fit:contain;margin:0 auto;'/><br/>
+  <img src='<?=pet_escape(pet_image_url(array_merge($petInfo, ['pet_type'=>$type]), (int)($user['sex'] ?? 0)))?>' alt='<?=pet_escape($petInfo['name'])?>' onerror="this.onerror=null;this.src='<?=pet_escape($petInfo['big'])?>';" style='display:block;width:auto;max-width:100%;max-height:180px;object-fit:contain;margin:0 auto;'/><br/>
   <img src='<?=pet_escape($petInfo['icon'])?>' alt=''/> <b><?=pet_escape($petInfo['name'])?></b><br/>
   Уровень: <b><?=$level?></b><br/>
   <span class='dgreen'>+<?=$bonus?> к параметрам</span>
