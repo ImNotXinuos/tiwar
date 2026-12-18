@@ -1408,11 +1408,28 @@
       "category": "skill",
       "source_url": "https://tiwar.ru/images/skills/6.6.png",
       "media_type": "image/png"
+    },
+    {
+      "key": "mannequin_with_pet_4_example",
+      "path": "/manekenimage/1/0/f/186/371/284/197/230/231/264/273/2628667735.w?bg=4",
+      "source_url": "https://tiwar.ru/manekenimage/1/0/f/186/371/284/197/230/231/264/273/2628667735.w?bg=4",
+      "media_type": "image",
+      "category": "mannequin_pet_render",
+      "notes": "User-provided example; bg=4 denotes the selected pet number in the supplied URL."
+    },
+    {
+      "key": "newcomp_preview",
+      "path": "/images/preview/newcomp.jpg",
+      "source_url": "https://tiwar.ru/images/preview/newcomp.jpg",
+      "media_type": "image/jpeg",
+      "category": "preview_reference",
+      "notes": "User-provided preview reference; visual contents not verified."
     }
   ],
   "notes": [
     "URLs are stored as references only; source image files are not copied into the project.",
     "Reference names and paths are preserved as supplied; availability and intended UI placement have not been independently verified.",
-    "Additional league, rune, stash, grade, clan, alchemy and item-image references were supplied by the user. The itemimage URL includes its original query string."
+    "Additional league, rune, stash, grade, clan, alchemy and item-image references were supplied by the user. The itemimage URL includes its original query string.",
+    "Mannequin pet-render example and newcomp preview URL supplied by user; image contents and exact application behavior were not independently verified."
   ]
 }
