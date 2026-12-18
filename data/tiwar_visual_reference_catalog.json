@@ -1,0 +1,715 @@
+{
+  "schema_version": 1,
+  "purpose": "User-supplied TiWar visual reference catalog. Source URLs are references only; files are not downloaded or copied into this repository.",
+  "icons": [
+    {
+      "key": "gold",
+      "path": "/images/icon/gold.png",
+      "source_url": "https://tiwar.ru/images/icon/gold.png"
+    },
+    {
+      "key": "silver",
+      "path": "/images/icon/silver.png",
+      "source_url": "https://tiwar.ru/images/icon/silver.png"
+    },
+    {
+      "key": "exp",
+      "path": "/images/icon/exp.png",
+      "source_url": "https://tiwar.ru/images/icon/exp.png"
+    },
+    {
+      "key": "str",
+      "path": "/images/icon/str.png",
+      "source_url": "https://tiwar.ru/images/icon/str.png"
+    },
+    {
+      "key": "vit",
+      "path": "/images/icon/vit.png",
+      "source_url": "https://tiwar.ru/images/icon/vit.png"
+    },
+    {
+      "key": "agi",
+      "path": "/images/icon/agi.png",
+      "source_url": "https://tiwar.ru/images/icon/agi.png"
+    },
+    {
+      "key": "def",
+      "path": "/images/icon/def.png",
+      "source_url": "https://tiwar.ru/images/icon/def.png"
+    },
+    {
+      "key": "mana",
+      "path": "/images/icon/mana.png",
+      "source_url": "https://tiwar.ru/images/icon/mana.png"
+    },
+    {
+      "key": "race_bot",
+      "path": "/images/icon/race/bot.png",
+      "source_url": "https://tiwar.ru/images/icon/race/bot.png"
+    },
+    {
+      "key": "race_0",
+      "path": "/images/icon/race/0.png",
+      "source_url": "https://tiwar.ru/images/icon/race/0.png"
+    },
+    {
+      "key": "race_1",
+      "path": "/images/icon/race/1.png",
+      "source_url": "https://tiwar.ru/images/icon/race/1.png"
+    },
+    {
+      "key": "2hit",
+      "path": "/images/icon/2hit.png",
+      "source_url": "https://tiwar.ru/images/icon/2hit.png"
+    },
+    {
+      "key": "arena",
+      "path": "/images/icon/arena.png",
+      "source_url": "https://tiwar.ru/images/icon/arena.png"
+    },
+    {
+      "key": "league",
+      "path": "/images/icon/league.png",
+      "source_url": "https://tiwar.ru/images/icon/league.png"
+    },
+    {
+      "key": "coliseum",
+      "path": "/images/icon/coliseum.png",
+      "source_url": "https://tiwar.ru/images/icon/coliseum.png"
+    },
+    {
+      "key": "cw",
+      "path": "/images/icon/cw.png",
+      "source_url": "https://tiwar.ru/images/icon/cw.png"
+    },
+    {
+      "key": "cave",
+      "path": "/images/icon/cave.png",
+      "source_url": "https://tiwar.ru/images/icon/cave.png"
+    },
+    {
+      "key": "quest",
+      "path": "/images/icon/quest.png",
+      "source_url": "https://tiwar.ru/images/icon/quest.png"
+    },
+    {
+      "key": "hellworld",
+      "path": "/images/icon/hellworld.png",
+      "source_url": "https://tiwar.ru/images/icon/hellworld.png"
+    },
+    {
+      "key": "bar",
+      "path": "/images/icon/bar.png",
+      "source_url": "https://tiwar.ru/images/icon/bar.png"
+    },
+    {
+      "key": "seif",
+      "path": "/images/icon/seif.png",
+      "source_url": "https://tiwar.ru/images/icon/seif.png"
+    },
+    {
+      "key": "bag",
+      "path": "/images/icon/bag.png",
+      "source_url": "https://tiwar.ru/images/icon/bag.png"
+    },
+    {
+      "key": "res",
+      "path": "/images/icon/res.png",
+      "source_url": "https://tiwar.ru/images/icon/res.png"
+    },
+    {
+      "key": "equip",
+      "path": "/images/icon/equip.png",
+      "source_url": "https://tiwar.ru/images/icon/equip.png"
+    },
+    {
+      "key": "train",
+      "path": "/images/icon/train.png",
+      "source_url": "https://tiwar.ru/images/icon/train.png"
+    },
+    {
+      "key": "farm",
+      "path": "/images/icon/farm.png",
+      "source_url": "https://tiwar.ru/images/icon/farm.png"
+    },
+    {
+      "key": "smith",
+      "path": "/images/icon/smith.png",
+      "source_url": "https://tiwar.ru/images/icon/smith.png"
+    },
+    {
+      "key": "lab",
+      "path": "/images/icon/lab.png",
+      "source_url": "https://tiwar.ru/images/icon/lab.png"
+    },
+    {
+      "key": "clan",
+      "path": "/images/icon/clan.png",
+      "source_url": "https://tiwar.ru/images/icon/clan.png"
+    },
+    {
+      "key": "clan_1",
+      "path": "/images/icon/clan/1.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/1.png"
+    },
+    {
+      "key": "clan_0",
+      "path": "/images/icon/clan/0.png",
+      "source_url": "https://tiwar.ru/images/icon/clan/0.png"
+    },
+    {
+      "key": "user",
+      "path": "/images/icon/user.png",
+      "source_url": "https://tiwar.ru/images/icon/user.png"
+    },
+    {
+      "key": "arrow",
+      "path": "/images/icon/arrow.png",
+      "source_url": "https://tiwar.ru/images/icon/arrow.png"
+    },
+    {
+      "key": "rage",
+      "path": "/images/icon/rage.png",
+      "source_url": "https://tiwar.ru/images/icon/rage.png"
+    },
+    {
+      "key": "sumstat",
+      "path": "/images/icon/sumstat.png",
+      "source_url": "https://tiwar.ru/images/icon/sumstat.png"
+    },
+    {
+      "key": "ok",
+      "path": "/images/icon/ok.png",
+      "source_url": "https://tiwar.ru/images/icon/ok.png"
+    },
+    {
+      "key": "skill",
+      "path": "/images/icon/skill.png",
+      "source_url": "https://tiwar.ru/images/icon/skill.png"
+    },
+    {
+      "key": "quality_0",
+      "path": "/images/icon/quality/0.png",
+      "source_url": "https://tiwar.ru/images/icon/quality/0.png"
+    },
+    {
+      "key": "quality_1",
+      "path": "/images/icon/quality/1.png",
+      "source_url": "https://tiwar.ru/images/icon/quality/1.png"
+    },
+    {
+      "key": "quality_2",
+      "path": "/images/icon/quality/2.png",
+      "source_url": "https://tiwar.ru/images/icon/quality/2.png"
+    },
+    {
+      "key": "quality_3",
+      "path": "/images/icon/quality/3.png",
+      "source_url": "https://tiwar.ru/images/icon/quality/3.png"
+    },
+    {
+      "key": "quality_4",
+      "path": "/images/icon/quality/4.png",
+      "source_url": "https://tiwar.ru/images/icon/quality/4.png"
+    },
+    {
+      "key": "quality_5",
+      "path": "/images/icon/quality/5.png",
+      "source_url": "https://tiwar.ru/images/icon/quality/5.png"
+    },
+    {
+      "key": "premium",
+      "path": "/images/icon/premium.png",
+      "source_url": "https://tiwar.ru/images/icon/premium.png"
+    },
+    {
+      "key": "rune",
+      "path": "/images/icon/rune.png",
+      "source_url": "https://tiwar.ru/images/icon/rune.png"
+    },
+    {
+      "key": "wiz",
+      "path": "/images/icon/wiz.png",
+      "source_url": "https://tiwar.ru/images/icon/wiz.png"
+    },
+    {
+      "key": "alchemy",
+      "path": "/images/icon/alchemy.png",
+      "source_url": "https://tiwar.ru/images/icon/alchemy.png"
+    },
+    {
+      "key": "res_1",
+      "path": "/images/icon/res/1.png",
+      "source_url": "https://tiwar.ru/images/icon/res/1.png"
+    },
+    {
+      "key": "res_2",
+      "path": "/images/icon/res/2.png",
+      "source_url": "https://tiwar.ru/images/icon/res/2.png"
+    },
+    {
+      "key": "res_3",
+      "path": "/images/icon/res/3.png",
+      "source_url": "https://tiwar.ru/images/icon/res/3.png"
+    },
+    {
+      "key": "res_4",
+      "path": "/images/icon/res/4.png",
+      "source_url": "https://tiwar.ru/images/icon/res/4.png"
+    },
+    {
+      "key": "res_5",
+      "path": "/images/icon/res/5.png",
+      "source_url": "https://tiwar.ru/images/icon/res/5.png"
+    },
+    {
+      "key": "res_6",
+      "path": "/images/icon/res/6.png",
+      "source_url": "https://tiwar.ru/images/icon/res/6.png"
+    },
+    {
+      "key": "res_7",
+      "path": "/images/icon/res/7.png",
+      "source_url": "https://tiwar.ru/images/icon/res/7.png"
+    },
+    {
+      "key": "res_8",
+      "path": "/images/icon/res/8.png",
+      "source_url": "https://tiwar.ru/images/icon/res/8.png"
+    },
+    {
+      "key": "res_9",
+      "path": "/images/icon/res/9.png",
+      "source_url": "https://tiwar.ru/images/icon/res/9.png"
+    },
+    {
+      "key": "ico-dust",
+      "path": "/images/icon/ico-dust.png",
+      "source_url": "https://tiwar.ru/images/icon/ico-dust.png"
+    }
+  ],
+  "equipment_sets": [
+    {
+      "name": "Анархии",
+      "item_ids": [
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/1/0/m/218/219/220/221/222/223/224/225/3658497471.w?6"
+    },
+    {
+      "name": "Дракона",
+      "item_ids": [
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/226/227/228/229/230/231/232/233/66914028.w?6"
+    },
+    {
+      "name": "Молнии",
+      "item_ids": [
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/234/235/236/237/238/239/240/241/1025438297.w?6"
+    },
+    {
+      "name": "Осквернителя",
+      "item_ids": [
+        242,
+        243,
+        244,
+        245,
+        246,
+        247,
+        248,
+        249
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/242/243/244/245/246/247/248/249/643437731.w?6"
+    },
+    {
+      "name": "Ястреба",
+      "item_ids": [
+        250,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        257
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/250/251/252/253/254/255/256/257/1322255890.w?6"
+    },
+    {
+      "name": "Атланта",
+      "item_ids": [
+        258,
+        259,
+        260,
+        261,
+        262,
+        263,
+        264,
+        265
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/258/259/260/261/262/263/264/265/1187878105.w?6"
+    },
+    {
+      "name": "Эльфийца",
+      "item_ids": [
+        266,
+        267,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/266/267/268/269/270/271/272/273/2669719434.w?6"
+    },
+    {
+      "name": "Проклятого",
+      "item_ids": [
+        274,
+        275,
+        276,
+        277,
+        278,
+        279,
+        280,
+        281
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/274/275/276/277/278/279/280/281/588516650.w?6"
+    },
+    {
+      "name": "Солнца",
+      "item_ids": [
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        288,
+        289
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/282/283/284/285/286/287/288/289/1481501000.w?6"
+    },
+    {
+      "name": "Циклопа",
+      "item_ids": [
+        290,
+        291,
+        292,
+        293,
+        294,
+        295,
+        296,
+        297
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/290/291/292/293/294/295/296/297/818412537.w?6"
+    },
+    {
+      "name": "Жнеца",
+      "item_ids": [
+        314,
+        315,
+        316,
+        317,
+        318,
+        319,
+        320,
+        321
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/314/315/316/317/318/319/320/321/4138748081.w?6"
+    },
+    {
+      "name": "Ярости",
+      "item_ids": [
+        322,
+        323,
+        324,
+        325,
+        326,
+        327,
+        328,
+        329
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/322/323/324/325/326/327/328/329/3724160775.w?6"
+    },
+    {
+      "name": "Тьмы",
+      "item_ids": [
+        522,
+        523,
+        524,
+        525,
+        526,
+        527,
+        528,
+        529
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/522/523/524/525/526/527/528/529/730970657.w?6"
+    },
+    {
+      "name": "Правосудия",
+      "item_ids": [
+        530,
+        531,
+        532,
+        533,
+        534,
+        535,
+        536,
+        537
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/530/531/532/533/534/535/536/537/1125886096.w?6"
+    },
+    {
+      "name": "Истины",
+      "item_ids": [
+        538,
+        539,
+        540,
+        541,
+        542,
+        543,
+        544,
+        545
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/538/539/540/541/542/543/544/545/2805719799.w?6"
+    },
+    {
+      "name": "Пожирателя",
+      "item_ids": [
+        546,
+        547,
+        548,
+        549,
+        550,
+        551,
+        552,
+        553
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/546/547/548/549/550/551/552/553/238463086.w?6"
+    },
+    {
+      "name": "Древних",
+      "item_ids": [
+        554,
+        555,
+        556,
+        557,
+        558,
+        559,
+        560,
+        561
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/554/555/556/557/558/559/560/561/2617668849.w?6"
+    }
+  ],
+  "unclassified_mannequin_references": [
+    {
+      "item_ids": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/9/10/11/12/13/14/15/16/206254753.w?6"
+    },
+    {
+      "item_ids": [
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/57/58/59/60/61/62/63/64/2227919183.w?6"
+    },
+    {
+      "item_ids": [
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/81/82/83/84/85/86/87/88/3059741637.w?5"
+    },
+    {
+      "item_ids": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/105/106/107/108/109/110/111/112/1441733425.w?6"
+    },
+    {
+      "item_ids": [
+        410,
+        411,
+        412,
+        413,
+        414,
+        415,
+        416,
+        417
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/410/411/412/413/414/415/416/417/610679378.w?6"
+    },
+    {
+      "item_ids": [
+        426,
+        427,
+        428,
+        429,
+        430,
+        431,
+        432,
+        433
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/426/427/428/429/430/431/432/433/4120286154.w?6"
+    },
+    {
+      "item_ids": [
+        434,
+        435,
+        436,
+        437,
+        438,
+        439,
+        440,
+        441
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/434/435/436/437/438/439/440/441/3413469055.w?6"
+    },
+    {
+      "item_ids": [
+        442,
+        443,
+        444,
+        445,
+        446,
+        447,
+        448,
+        449
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/442/443/444/445/446/447/448/449/3492905349.w?6"
+    },
+    {
+      "item_ids": [
+        474,
+        475,
+        476,
+        477,
+        478,
+        479,
+        480,
+        481
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/474/475/476/477/478/479/480/481/3581909004.w?6"
+    },
+    {
+      "item_ids": [
+        490,
+        491,
+        492,
+        493,
+        494,
+        495,
+        496,
+        497
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/490/491/492/493/494/495/496/497/3333189343.w?6"
+    },
+    {
+      "item_ids": [
+        506,
+        507,
+        508,
+        509,
+        510,
+        511,
+        512,
+        513
+      ],
+      "mannequin_source_url": "https://tiwar.ru/manekenimage/0/0/m/506/507/508/509/510/511/512/513/2464874760.w?6"
+    }
+  ],
+  "known_individual_item_image_references": [
+    {
+      "item_id": 81,
+      "source_url": "https://tiwar.ru/itemimage/81/0/0/2375570236.w?4"
+    },
+    {
+      "item_id": 82,
+      "source_url": "https://tiwar.ru/itemimage/82/0/0/2403750939.w?4"
+    },
+    {
+      "item_id": 83,
+      "source_url": "https://tiwar.ru/itemimage/83/0/0/2398333190.w?4"
+    },
+    {
+      "item_id": 84,
+      "source_url": "https://tiwar.ru/itemimage/84/0/0/2331662933.w?4"
+    },
+    {
+      "item_id": 85,
+      "source_url": "https://tiwar.ru/itemimage/85/0/0/2337253192.w?4"
+    },
+    {
+      "item_id": 86,
+      "source_url": "https://tiwar.ru/itemimage/86/0/0/2308022383.w?4"
+    },
+    {
+      "item_id": 87,
+      "source_url": "https://tiwar.ru/itemimage/87/0/0/2284084594.w?4"
+    },
+    {
+      "item_id": 88,
+      "source_url": "https://tiwar.ru/itemimage/88/0/0/2172798665.w?4"
+    }
+  ],
+  "notes": [
+    "Item IDs and generator parameters are preserved as supplied; they are not treated as verified database rows.",
+    "The known current database has 305 item rows and 36 complect rows; reconcile by ID before any database import.",
+    "These references are not runtime-integrated and do not imply permission to reproduce or redistribute TiWar artwork."
+  ]
+}
