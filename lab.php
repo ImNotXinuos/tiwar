@@ -20,23 +20,41 @@ switch($_GET['action']) {
   $title = 'Лаборатория';    
   
   include './system/h.php';
-  echo '<div class="main">';
 ?>
-<div class='block_zero center'>
- <img src='/images/town/lab2.png' alt='*'/></div>
-  <div class='block_zero' align='center'><font color='#90b0c0'>В лаборатории можно усилить своего персонажа</font></div>
- <div class='mini-line'></div>
-<div class='menuList'>
-  <li><a href='/lab/wiz/'><img src='/images/icon/wiz.png' alt='*'/> Колдун<br/>
-  <small><font color='#fff'>Восстановление маны и здоровья</small></font></a></li>
-  <li><a href='/lab/premium/'><img src='/images/icon/premium.png' alt='*'/> Благословение<br/>
-  <small><font color='#fff'>Увеличение опыта и награды</small></font></li></a>
-</div>
+<div class='main' style='word-wrap:break-word;'>
+  <div class='center'>
+    <div class='block_zero'>
+      <img src='/images/town/hd/lab2.jpg' width='100%' alt=''/>
+    </div>
+    <div class='dot-line'></div>
+    <div class='block_zero'>
+      <span class='blue'>В лаборатории можно усилить своего персонажа</span>
+    </div>
+  </div>
+  <div class='mini-line'></div>
+  <div class='menuList'>
+    <li>
+      <a href='/effshop/' style='display:block;'>
+        <img src='/images/icon/equip.png' alt=''/>Усиление персонажа<br/>
+        <span class='white small'>Увеличение силы, опыта и награды</span>
+      </a>
+    </li>
+    <li>
+      <a href='/lab/alchemy/' style='display:block;'>
+        <img src='/images/icon/alchemy.png' alt=''/>Эликсиры<br/>
+        <span class='grey small'>Доступно с <img src='/images/icon/level.png' alt='' style='padding:0px'/> 5 уровня</span>
+      </a>
+    </li>
+    <li>
+      <a href='/coliseum/merchant/' style='display:block;'>
+        <img src='/images/icon/equip.png' alt=''/>Камень и трава<br/>
+        <span class='grey small'>Доступно с <img src='/images/icon/level.png' alt='' style='padding:0px'/> 5 уровня</span>
+      </a>
+    </li>
+  </div>
 </div>
 <?
-
 include './system/f.php';
-
   break;
   case 'wiz':
 
