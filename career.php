@@ -29,14 +29,14 @@ if ($position < 1) $position = $total + 1;
 $start = max(0, $position - 3);
 $shown = array_slice($ranking, $start, 5);
 $attackView = (isset($_GET['action']) && $_GET['action'] === 'attack');
-$attempts = $attackView ? 1 : 0;
+$attempts = $attackView ? 2 : 0;
 
 echo '<div class="center blue mt5">Займи 1 место в турнире, чтобы открыть новую главу!</div>';
 echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7">';
 echo '<div class="f_ttl yellow"><div class="fl">Глава 1</div>&nbsp;</div>';
 echo '<div class="f_pic_l"><div class="f_pic_r"><div class="f_sep"><div class="swr1"><div class="swr2 cntr p_sep">';
 echo '<div class="yellow mb5">Ты на '.(int)$position.' месте</div>';
-echo '<a href="/career/attack/" class="nbtn1 b_red w130p"><span class="lbl glow">Атаковать '.$attempts.'/5</span></a>';
+echo '<a href="/career/attack/?r='.mt_rand(10000000, 99999999).'" class="nbtn1 b_red w130p"><span class="lbl glow">Атаковать '.$attempts.'/5</span></a>';
 echo '<table class="tlist sep mb5"><tbody><tr class="grey"><td class="nwr">Место</td><td class="w100">Имя</td><td class="nwr">Мощь</td></tr>';
 foreach ($shown as $index => $entry) {
     $entryRank = $start + $index + 1;
