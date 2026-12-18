@@ -36,6 +36,12 @@ These are the pet portrait images used by the pet catalog, not confirmed charact
 
 ## Local background asset status
 
-The repository currently has `images/maneken/1/bg/0.png` through `4.png`. There are no confirmed local files for pet backgrounds 5 and 6, no corresponding `images/maneken/0/bg/` directory, and no confirmed local scene-mode files for `battle`, `arena`, `coliseum`, or `altars`.
+The repository currently has `images/maneken/1/bg/0.png` through `4.png`. There are no confirmed local files for pet backgrounds 5 and 6, and no confirmed local scene-mode files for `battle`, `arena`, `coliseum`, or `altars`.
 
-Until the correct background assets are provided or otherwise authorized for use, missing backgrounds fall back to `bg/0.png` and then to the original mannequin base image. This keeps the character and equipment rendering functional without inventing or mislabeling artwork.
+Background lookup now checks the selected gender's directory first, then the other gender's directory. This lets both character genders reuse the existing shared backgrounds without duplicating image files. If the requested mode is missing for both genders, the renderer falls back to `bg/0.png`; if no background exists, it uses the original mannequin base image.
+
+The exact original dynamic URL template supplied for reference was:
+
+`/manekenimage/1/0/m/186/435/476/437/182/183/472/385/1949128771.w?bg=6`
+
+Changing the `bg` value selects the requested mode in the original renderer. This is a URL template, not a set of direct static background-image URLs; the exact separate image URLs for each mode have not been identified.
