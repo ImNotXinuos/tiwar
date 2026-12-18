@@ -33,8 +33,9 @@ if (isset($_SESSION['ok'])) {
 $camp=mysql_fetch_assoc(mysql_query("SELECT * FROM `campaign` WHERE `id_user`='".$user['id']."' LIMIT 1"));
 
 if(!$camp){
-    // PostgreSQL does not support MySQL's "INSERT ... SET" syntax.
-    $campaign_created = mysql_query("INSERT INTO `campaign` (`id_user`) VALUES ('".$user['id']."')");
+    // PostgreSQL requires explicit values for legacy NOT NULL campaign fields.
+    // These are the original fresh-campaign defaults; existing campaigns are untouched.
+    $campaign_created = mysql_query("INSERT INTO `campaign` (`id_user`, `status`, `kol`, `grass`, `grass_stat`, `stone`, `stone_stat`, `udar`, `boss`, `boss_stat`, `boss_hp`, `agi`, `def`, `time`, `limit`, `user_hp`) VALUES ('".(int)$user['id']."', '0', '3', '0', '0', '0', '0', '9', '0', '0', '0', '0', '0', '0', '0', '0')");
     if($campaign_created){
         header('Location: /campaign');
         exit();
