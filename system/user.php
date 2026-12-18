@@ -1,5 +1,7 @@
 <?
 
+require_once __DIR__.'/medals.php';
+
       $id = _string(_num($_COOKIE['id']));
 $password = _string($_COOKIE['password']);
 
@@ -296,6 +298,16 @@ setCookie('password', '');
       $user['def'] = (int)$user['def'] + $pet_parameter_bonus;
     } else {
       $active_pet = null;
+    }
+
+    // Each earned trophy adds +10 to all four combat parameters.
+    $medal_progress = medal_get_progress((int)$user['id']);
+    $medal_parameter_bonus = ($medal_progress && (int)$medal_progress['fighter_awarded'] === 1) ? 10 : 0;
+    if ($medal_parameter_bonus > 0) {
+      $user['str'] = (int)$user['str'] + $medal_parameter_bonus;
+      $user['vit'] = (int)$user['vit'] + $medal_parameter_bonus;
+      $user['agi'] = (int)$user['agi'] + $medal_parameter_bonus;
+      $user['def'] = (int)$user['def'] + $medal_parameter_bonus;
     }
 
     $ban = mysql_fetch_array(mysql_query('SELECT * FROM `ban` WHERE `user` = "'.$user['id'].'"'));
