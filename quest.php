@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 /**
  * quest.php 
@@ -77,13 +77,18 @@ if (mysql_num_rows ($q) < $set['max_active_q']) {
 }
 
 echo '
-<div class="title">' . $title . '</div>
-<div class="line"></div>
-<div class="content" align="center"><span style="color:#90b0c0;">Выполняй задания и получай отличную награду</span></div>
-<div class="line"></div>
-<div class="menu">
+<div class="main">
+    <div class="block_zero center blue">
+        Выполняй задания и получай отличную награду
+    </div>
+    <div class="mini-line"></div>
+    <div class="block_zero center">
+        <img src="https://tiwar.ru/images/town/hd/sage.jpg" width="100%" alt="Хижина мудреца">
+    </div>
+    <div class="mini-line"></div>
+    <div class="menuList">
 ';
-
+ 
 // Выполнение квеста
 if (isset ($_GET['complete'])) {
     $_GET['complete'] = (int) $_GET['complete'];
@@ -242,8 +247,6 @@ if (mysql_num_rows ($q) != 0) {
 
 }
 
-echo '
-</div>
-';
+echo '\n    </div>\n</div>\n';
 
 include './system/f.php';
