@@ -1424,12 +1424,45 @@
       "media_type": "image/jpeg",
       "category": "preview_reference",
       "notes": "User-provided preview reference; visual contents not verified."
+    },
+    {
+      "key": "mannequin_male_set_1",
+      "path": "/manekenimage/0/0/m/9/10/11/12/13/14/15/16/206254753.w?3",
+      "source_url": "https://tiwar.ru/manekenimage/0/0/m/9/10/11/12/13/14/15/16/206254753.w?3",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator parameters and query string preserved."
+    },
+    {
+      "key": "mannequin_male_set_2",
+      "path": "/manekenimage/0/0/m/17/18/19/20/21/22/23/24/2374803612.w?3",
+      "source_url": "https://tiwar.ru/manekenimage/0/0/m/17/18/19/20/21/22/23/24/2374803612.w?3",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator parameters and query string preserved."
+    },
+    {
+      "key": "mannequin_male_set_3",
+      "path": "/manekenimage/0/0/m/25/26/27/28/29/30/31/32/3440094447.w?3",
+      "source_url": "https://tiwar.ru/manekenimage/0/0/m/25/26/27/28/29/30/31/32/3440094447.w?3",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator parameters and query string preserved."
+    },
+    {
+      "key": "mannequin_male_set_4",
+      "path": "/manekenimage/0/0/m/338/339/340/341/342/343/344/345/1364228049.w?4",
+      "source_url": "https://tiwar.ru/manekenimage/0/0/m/338/339/340/341/342/343/344/345/1364228049.w?4",
+      "media_type": "image",
+      "category": "mannequin_set",
+      "notes": "User-supplied mannequin render reference; generator parameters and query string preserved."
     }
   ],
   "notes": [
     "URLs are stored as references only; source image files are not copied into the project.",
     "Reference names and paths are preserved as supplied; availability and intended UI placement have not been independently verified.",
     "Additional league, rune, stash, grade, clan, alchemy and item-image references were supplied by the user. The itemimage URL includes its original query string.",
-    "Mannequin pet-render example and newcomp preview URL supplied by user; image contents and exact application behavior were not independently verified."
+    "Mannequin pet-render example and newcomp preview URL supplied by user; image contents and exact application behavior were not independently verified.",
+    "Four additional user-supplied mannequin equipment render URLs added; generator parameters and query strings are preserved."
   ]
 }
