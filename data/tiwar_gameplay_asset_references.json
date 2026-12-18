@@ -3557,6 +3557,726 @@
       "media_type": "image",
       "category": "starsquest_decoration",
       "notes": "User-supplied TiWar visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_1_normal",
+      "path": "/images/campaign/monsters/1/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/1/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 1,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_1_hit_1",
+      "path": "/images/campaign/monsters/1/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/1/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 1,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_1_hit_2",
+      "path": "/images/campaign/monsters/1/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/1/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 1,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_1_death",
+      "path": "/images/campaign/monsters/1/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/1/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 1,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_2_normal",
+      "path": "/images/campaign/monsters/2/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/2/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 2,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_2_hit_1",
+      "path": "/images/campaign/monsters/2/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/2/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 2,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_2_hit_2",
+      "path": "/images/campaign/monsters/2/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/2/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 2,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_2_death",
+      "path": "/images/campaign/monsters/2/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/2/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 2,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_3_normal",
+      "path": "/images/campaign/monsters/3/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/3/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 3,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_3_hit_1",
+      "path": "/images/campaign/monsters/3/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/3/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 3,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_3_hit_2",
+      "path": "/images/campaign/monsters/3/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/3/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 3,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_3_death",
+      "path": "/images/campaign/monsters/3/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/3/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 3,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_4_normal",
+      "path": "/images/campaign/monsters/4/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/4/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 4,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_4_hit_1",
+      "path": "/images/campaign/monsters/4/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/4/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 4,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_4_hit_2",
+      "path": "/images/campaign/monsters/4/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/4/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 4,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_4_death",
+      "path": "/images/campaign/monsters/4/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/4/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 4,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_5_normal",
+      "path": "/images/campaign/monsters/5/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/5/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 5,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_5_hit_1",
+      "path": "/images/campaign/monsters/5/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/5/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 5,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_5_hit_2",
+      "path": "/images/campaign/monsters/5/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/5/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 5,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_5_death",
+      "path": "/images/campaign/monsters/5/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/5/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 5,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_6_normal",
+      "path": "/images/campaign/monsters/6/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/6/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 6,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_6_hit_1",
+      "path": "/images/campaign/monsters/6/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/6/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 6,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_6_hit_2",
+      "path": "/images/campaign/monsters/6/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/6/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 6,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_6_death",
+      "path": "/images/campaign/monsters/6/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/6/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 6,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_7_normal",
+      "path": "/images/campaign/monsters/7/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/7/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 7,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_7_hit_1",
+      "path": "/images/campaign/monsters/7/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/7/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 7,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_7_hit_2",
+      "path": "/images/campaign/monsters/7/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/7/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 7,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_7_death",
+      "path": "/images/campaign/monsters/7/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/7/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 7,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_8_normal",
+      "path": "/images/campaign/monsters/8/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/8/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 8,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_8_hit_1",
+      "path": "/images/campaign/monsters/8/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/8/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 8,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_8_hit_2",
+      "path": "/images/campaign/monsters/8/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/8/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 8,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_8_death",
+      "path": "/images/campaign/monsters/8/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/8/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 8,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_9_normal",
+      "path": "/images/campaign/monsters/9/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/9/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 9,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_9_hit_1",
+      "path": "/images/campaign/monsters/9/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/9/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 9,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_9_hit_2",
+      "path": "/images/campaign/monsters/9/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/9/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 9,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_9_death",
+      "path": "/images/campaign/monsters/9/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/9/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 9,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_10_normal",
+      "path": "/images/campaign/monsters/10/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/10/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 10,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_10_hit_1",
+      "path": "/images/campaign/monsters/10/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/10/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 10,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_10_hit_2",
+      "path": "/images/campaign/monsters/10/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/10/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 10,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_10_death",
+      "path": "/images/campaign/monsters/10/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/10/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 10,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_11_normal",
+      "path": "/images/campaign/monsters/11/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/11/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 11,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_11_hit_1",
+      "path": "/images/campaign/monsters/11/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/11/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 11,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_11_hit_2",
+      "path": "/images/campaign/monsters/11/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/11/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 11,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_11_death",
+      "path": "/images/campaign/monsters/11/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/11/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 11,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_12_normal",
+      "path": "/images/campaign/monsters/12/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/12/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 12,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_12_hit_1",
+      "path": "/images/campaign/monsters/12/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/12/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 12,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_12_hit_2",
+      "path": "/images/campaign/monsters/12/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/12/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 12,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_12_death",
+      "path": "/images/campaign/monsters/12/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/12/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 12,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_13_normal",
+      "path": "/images/campaign/monsters/13/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/13/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 13,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_13_hit_1",
+      "path": "/images/campaign/monsters/13/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/13/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 13,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_13_hit_2",
+      "path": "/images/campaign/monsters/13/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/13/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 13,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_13_death",
+      "path": "/images/campaign/monsters/13/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/13/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 13,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_14_normal",
+      "path": "/images/campaign/monsters/14/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/14/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 14,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_14_hit_1",
+      "path": "/images/campaign/monsters/14/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/14/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 14,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_14_hit_2",
+      "path": "/images/campaign/monsters/14/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/14/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 14,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_14_death",
+      "path": "/images/campaign/monsters/14/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/14/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 14,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_15_normal",
+      "path": "/images/campaign/monsters/15/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/15/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 15,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_15_hit_1",
+      "path": "/images/campaign/monsters/15/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/15/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 15,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_15_hit_2",
+      "path": "/images/campaign/monsters/15/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/15/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 15,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_15_death",
+      "path": "/images/campaign/monsters/15/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/15/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 15,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_16_normal",
+      "path": "/images/campaign/monsters/16/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/16/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 16,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_16_hit_1",
+      "path": "/images/campaign/monsters/16/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/16/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 16,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_16_hit_2",
+      "path": "/images/campaign/monsters/16/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/16/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 16,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_16_death",
+      "path": "/images/campaign/monsters/16/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/16/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 16,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_17_normal",
+      "path": "/images/campaign/monsters/17/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/17/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 17,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_17_hit_1",
+      "path": "/images/campaign/monsters/17/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/17/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 17,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_17_hit_2",
+      "path": "/images/campaign/monsters/17/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/17/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 17,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_17_death",
+      "path": "/images/campaign/monsters/17/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/17/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 17,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_18_normal",
+      "path": "/images/campaign/monsters/18/normal.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/18/normal.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 18,
+      "animation_state": "normal",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_18_hit_1",
+      "path": "/images/campaign/monsters/18/hit-1.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/18/hit-1.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 18,
+      "animation_state": "hit-1",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_18_hit_2",
+      "path": "/images/campaign/monsters/18/hit-2.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/18/hit-2.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 18,
+      "animation_state": "hit-2",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
+    },
+    {
+      "key": "campaign_monster_18_death",
+      "path": "/images/campaign/monsters/18/death.jpg",
+      "source_url": "https://tiwar.ru/images/campaign/monsters/18/death.jpg",
+      "media_type": "image",
+      "category": "campaign_monster",
+      "monster_id": 18,
+      "animation_state": "death",
+      "notes": "User-supplied TiWar campaign monster visual reference; stored as source URL only."
     }
   ],
   "notes": [
@@ -3571,6 +4291,7 @@
     "18 user-supplied clan coat-of-arms icon references added (gerb 1–18).",
     "32 user-supplied rank preview, coliseum rank/star/wings, and battle background references added.",
     "72 user-supplied battle, background, logo, medal, clanland, seasonal, town HD, frame, pennon, and UI references added.",
-    "13 user-supplied item border and stars quest chest decoration references added."
+    "13 user-supplied item border and stars quest chest decoration references added.",
+    "72 user-supplied campaign monster references added: normal, hit-1, hit-2 and death states for monsters 1-18."
   ]
 }
