@@ -60,7 +60,7 @@ echo '</tbody></table>';
 echo '</div></div></div></div></div></div></div></div></div></div>';
 
 if ($attackView || $takeView) {
-    echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7 cntr p_sep"><div class="blue">Ежедневная награда</div>Новая награда через:<span class="nwr orange"><img src="https://tiwar.ru/images/icon/clock.png" alt="">3 ч 44 мин</span></span></div></div></div></div></div></div></div></div>';
+    echo '<div class="frame mt5"><div class="wr1"><div class="wr2"><div class="wr3"><div class="wr4"><div class="wr5"><div class="wr6"><div class="wr7 cntr p_sep"><div class="blue">Ежедневная награда</div>Новая награда через:<span class="nwr orange"><img src="https://tiwar.ru/images/icon/clock.png" alt="">3 ч 44 мин</span></div></div></div></div></div></div></div></div>';
     echo '<div class="pennants">';
     if ($takeView) {
         echo '<div class="w33 ib vat"><div class="pennon p_green"><div class="p_open"><div class="p_ttl">Ресурсы</div><div class="p_ico"><img src="https://tiwar.ru/images/res/8.png" width="35" height="35" alt=""></div><div class="p_text">2</div></div></div></div>';
