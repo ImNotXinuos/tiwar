@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "purpose": "User-supplied TiWar town, barbarian-area, and high-definition location image references; supplemental to the existing visual reference catalog.",
+  "references": [
+    {
+      "key": "town_clanwar",
+      "path": "/images/town/clanwar.png",
+      "source_url": "https://tiwar.ru/images/town/clanwar.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_fights",
+      "path": "/images/town/fights.png",
+      "source_url": "https://tiwar.ru/images/town/fights.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "barbars_enter",
+      "path": "/images/barbars/enter.jpg",
+      "source_url": "https://tiwar.ru/images/barbars/enter.jpg",
+      "media_type": "image/jpeg",
+      "category": "barbarian_area"
+    },
+    {
+      "key": "barbars_titans",
+      "path": "/images/barbars/titans.png",
+      "source_url": "https://tiwar.ru/images/barbars/titans.png",
+      "media_type": "image/png",
+      "category": "barbarian_area"
+    },
+    {
+      "key": "barbars_immortals",
+      "path": "/images/barbars/immortals.png",
+      "source_url": "https://tiwar.ru/images/barbars/immortals.png",
+      "media_type": "image/png",
+      "category": "barbarian_area"
+    },
+    {
+      "key": "town_kingundying",
+      "path": "/images/town/kingundying.png",
+      "source_url": "https://tiwar.ru/images/town/kingundying.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_cave",
+      "path": "/images/town/cave.png",
+      "source_url": "https://tiwar.ru/images/town/cave.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_sage",
+      "path": "/images/town/sage.png",
+      "source_url": "https://tiwar.ru/images/town/sage.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_hellworld",
+      "path": "/images/town/hellworld.png",
+      "source_url": "https://tiwar.ru/images/town/hellworld.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_gold",
+      "path": "/images/town/gold.png",
+      "source_url": "https://tiwar.ru/images/town/gold.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_shop",
+      "path": "/images/town/shop.png",
+      "source_url": "https://tiwar.ru/images/town/shop.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_farm",
+      "path": "/images/town/farm.png",
+      "source_url": "https://tiwar.ru/images/town/farm.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_smith",
+      "path": "/images/town/smith.png",
+      "source_url": "https://tiwar.ru/images/town/smith.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_rune",
+      "path": "/images/town/rune.png",
+      "source_url": "https://tiwar.ru/images/town/rune.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_lab2",
+      "path": "/images/town/lab2.png",
+      "source_url": "https://tiwar.ru/images/town/lab2.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_effshop",
+      "path": "/images/town/effshop.png",
+      "source_url": "https://tiwar.ru/images/town/effshop.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_lab",
+      "path": "/images/town/lab.png",
+      "source_url": "https://tiwar.ru/images/town/lab.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_wizard",
+      "path": "/images/town/wizard.png",
+      "source_url": "https://tiwar.ru/images/town/wizard.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_prem_on",
+      "path": "/images/town/prem-on.png",
+      "source_url": "https://tiwar.ru/images/town/prem-on.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_prem_off",
+      "path": "/images/town/prem-off.png",
+      "source_url": "https://tiwar.ru/images/town/prem-off.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_pets",
+      "path": "/images/town/pets.png",
+      "source_url": "https://tiwar.ru/images/town/pets.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_stashroom",
+      "path": "/images/town/stashroom.png",
+      "source_url": "https://tiwar.ru/images/town/stashroom.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_meadow",
+      "path": "/images/town/meadow.png",
+      "source_url": "https://tiwar.ru/images/town/meadow.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_mine",
+      "path": "/images/town/mine.png",
+      "source_url": "https://tiwar.ru/images/town/mine.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_clantournament",
+      "path": "/images/town/clantournament.png",
+      "source_url": "https://tiwar.ru/images/town/clantournament.png",
+      "media_type": "image/png",
+      "category": "town_icon"
+    },
+    {
+      "key": "town_hd_main",
+      "path": "/images/town/hd/main.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/main.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_cave",
+      "path": "/images/town/hd/cave.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/cave.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_sage",
+      "path": "/images/town/hd/sage.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/sage.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_meadow",
+      "path": "/images/town/hd/meadow.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/meadow.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_king",
+      "path": "/images/town/hd/king.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/king.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_trade",
+      "path": "/images/town/hd/trade.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/trade.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_hell",
+      "path": "/images/town/hd/hell.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/hell.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_inter",
+      "path": "/images/town_inter.png",
+      "source_url": "https://tiwar.ru/images/town_inter.png",
+      "media_type": "image/png",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_rune",
+      "path": "/images/town/hd/rune.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/rune.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_lab2",
+      "path": "/images/town/hd/lab2.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/lab2.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_lab",
+      "path": "/images/town/hd/lab.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/lab.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_clanstatue",
+      "path": "/images/town/hd/clanstatue.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/clanstatue.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_fights",
+      "path": "/images/town/hd/fights.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/fights.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_shop",
+      "path": "/images/town/hd/shop.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/shop.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_train",
+      "path": "/images/town/hd/train.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/train.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_smith",
+      "path": "/images/town/hd/smith.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/smith.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_toch",
+      "path": "/images/town/hd/toch.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/toch.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_itembonus",
+      "path": "/images/town/hd/itembonus.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/itembonus.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_ability",
+      "path": "/images/town/hd/ability.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/ability.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_petshop",
+      "path": "/images/town/hd/petshop.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/petshop.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_merchant",
+      "path": "/images/town/hd/merchant.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/merchant.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_arena",
+      "path": "/images/town/hd/arena.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/arena.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_hwevent",
+      "path": "/images/town/hd/hwevent.png",
+      "source_url": "https://tiwar.ru/images/town/hd/hwevent.png",
+      "media_type": "image/png",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_altars",
+      "path": "/images/town/hd/altars.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/altars.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_undying",
+      "path": "/images/town/hd/undying.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/undying.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_clancommand",
+      "path": "/images/town/hd/clancommand.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/clancommand.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_rings",
+      "path": "/images/town/hd/rings.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/rings.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    },
+    {
+      "key": "town_hd_dragon",
+      "path": "/images/town/hd/dragon.jpg",
+      "source_url": "https://tiwar.ru/images/town/hd/dragon.jpg",
+      "media_type": "image/jpeg",
+      "category": "town_background"
+    }
+  ],
+  "notes": [
+    "URLs are stored as references only; source image files are not copied into the project.",
+    "Reference names and paths are preserved as supplied; availability and intended UI placement have not been independently verified."
+  ]
+}
