@@ -386,3 +386,29 @@
 | 273 | Сапоги эльфийца | 8 |
 
 **Результат:** список из 21 позиции теперь можно считать точным перечнем отсутствующих в форке слоёв для предметов пола 0, но не доказанным перечнем файлов, которые ещё доступны для скачивания с оригинального сервера. Для подтверждения оригинального наличия нужен успешный ответ сервера или предоставленные исходные файлы. Ничего не подменял и не добавлял в папку изображений.
+
+## Прямые URL отсутствующих слоёв манекена (пол 0)
+
+Ссылки сформированы по фактическому шаблону URL, который использует обработчик манекена. Доступность каждого файла на оригинальном сервере не подтверждена: автоматические запросы к домену не получили содержимое/HTTP-статус.
+
+- [3.png](https://tiwar.ru/images/maneken/0/3.png)
+- [4.png](https://tiwar.ru/images/maneken/0/4.png)
+- [7.png](https://tiwar.ru/images/maneken/0/7.png)
+- [169.png](https://tiwar.ru/images/maneken/0/169.png)
+- [170.png](https://tiwar.ru/images/maneken/0/170.png)
+- [171.png](https://tiwar.ru/images/maneken/0/171.png)
+- [172.png](https://tiwar.ru/images/maneken/0/172.png)
+- [173.png](https://tiwar.ru/images/maneken/0/173.png)
+- [174.png](https://tiwar.ru/images/maneken/0/174.png)
+- [175.png](https://tiwar.ru/images/maneken/0/175.png)
+- [261.png](https://tiwar.ru/images/maneken/0/261.png)
+- [262.png](https://tiwar.ru/images/maneken/0/262.png)
+- [263.png](https://tiwar.ru/images/maneken/0/263.png)
+- [264.png](https://tiwar.ru/images/maneken/0/264.png)
+- [265.png](https://tiwar.ru/images/maneken/0/265.png)
+- [268.png](https://tiwar.ru/images/maneken/0/268.png)
+- [269.png](https://tiwar.ru/images/maneken/0/269.png)
+- [270.png](https://tiwar.ru/images/maneken/0/270.png)
+- [271.png](https://tiwar.ru/images/maneken/0/271.png)
+- [272.png](https://tiwar.ru/images/maneken/0/272.png)
+- [273.png](https://tiwar.ru/images/maneken/0/273.png)
