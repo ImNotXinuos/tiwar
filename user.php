@@ -176,29 +176,27 @@ $w_8_item = mysql_fetch_array($w_8_item);
 ?>
 
 <?
-  // Original combined character + pet renderer from the supplied Tiwar profile source.
+  // Compose the profile scene in layers: pet artwork behind, equipped mannequin in front.
+  // The legacy combined petImage.php needs the original pet.screen database value,
+  // which is not present in the supplied source. The catalog's pet.w artwork is
+  // already known per pet, so use it as the rear layer without guessing filenames.
   require_once __DIR__.'/system/pets.php';
   $profileActivePet = pet_active((int)$i['id']);
-  $profilePetImage = '';
-  if ($profileActivePet && !empty($profileActivePet['screen'])) {
-    $profilePetQuery = [
-      'sex' => (int)$i['sex'],
-      'w_1' => (int)($w_1['item'] ?? 0),
-      'w_2' => (int)($w_2['item'] ?? 0),
-      'w_3' => (int)($w_3['item'] ?? 0),
-      'w_4' => (int)($w_4['item'] ?? 0),
-      'w_5' => (int)($w_5['item'] ?? 0),
-      'w_6' => (int)($w_6['item'] ?? 0),
-      'w_7' => (int)($w_7['item'] ?? 0),
-      'w_8' => (int)($w_8['item'] ?? 0),
-      'pet' => (string)$profileActivePet['screen']
-    ];
-    $profilePetImage = 'https://tiwar.ru/petImage.php?'.http_build_query($profilePetQuery, '', '&', PHP_QUERY_RFC3986);
-  }
+  $profileMannequinImage = '/manekenImage/'.$i['sex'].'/'.$w_1['item'].'/'.$w_2['item'].'/'.$w_3['item'].'/'.$w_4['item'].'/'.$w_5['item'].'/'.$w_6['item'].'/'.$w_7['item'].'/'.$w_8['item'].'/';
+  $profilePetBackdrop = $profileActivePet ? (string)($profileActivePet['detail_image'] ?? '') : '';
+  $profilePetBackdrop = $profilePetBackdrop !== '' ? htmlspecialchars($profilePetBackdrop, ENT_QUOTES, 'UTF-8') : '';
 ?>
   <table cellpadding='0' cellspacing='0'>
   <tr>
-  <td><img src='<?= $profilePetImage !== '' ? htmlspecialchars($profilePetImage, ENT_QUOTES, 'UTF-8') : '/manekenImage/'.$i['sex'].'/'.$w_1['item'].'/'.$w_2['item'].'/'.$w_3['item'].'/'.$w_4['item'].'/'.$w_5['item'].'/'.$w_6['item'].'/'.$w_7['item'].'/'.$w_8['item'].'/'; ?>' alt='*'/>
+  <td>
+  <? if ($profilePetBackdrop !== '') { ?>
+    <div class='profile-pet-composite' style='display:grid;position:relative;width:240px;max-width:100%;height:320px;overflow:hidden;place-items:center;'>
+      <img src='<?=$profilePetBackdrop;?>' alt='' style='grid-area:1/1;width:240px;max-width:100%;height:320px;object-fit:contain;z-index:1;'/>
+      <img src='<?=htmlspecialchars($profileMannequinImage, ENT_QUOTES, 'UTF-8');?>' alt='*' style='grid-area:1/1;width:240px;max-width:100%;height:320px;object-fit:contain;z-index:2;'/>
+    </div>
+  <? } else { ?>
+    <img src='<?=htmlspecialchars($profileMannequinImage, ENT_QUOTES, 'UTF-8');?>' alt='*'/>
+  <? } ?>
  </td>
   <td valign='top' style='padding: 5px 0px 0px 5px;'>
 
