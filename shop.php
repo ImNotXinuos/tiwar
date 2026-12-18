@@ -42,6 +42,9 @@ $buy_complect = _string(_num($_GET['buy_complect']));
       case 5:
       $complect_quality_skill = 200;
        break;
+      case 6:
+      $complect_quality_skill = 200;
+       break;
     }
     
     if(!$complect OR $complect_quality_skill > $user['skill']) {
@@ -152,7 +155,7 @@ if($buy_item) {
 $quality = _string(_num($_GET['quality']));
 if($quality) {
 
-  if($quality == 1 && $user['skill'] < 1 OR $quality == 2 && $user['skill'] < 10 OR $quality == 3 && $user['skill'] < 24 OR $quality == 4 && $user['skill'] < 48 OR $quality == 5 && $user['skill'] < 200) {
+  if($quality == 1 && $user['skill'] < 1 OR $quality == 2 && $user['skill'] < 10 OR $quality == 3 && $user['skill'] < 24 OR $quality == 4 && $user['skill'] < 48 OR $quality == 5 && $user['skill'] < 200 OR $quality == 6 && $user['skill'] < 200) {
     
       header('location: /shop/');
       exit;
@@ -183,6 +186,16 @@ else
   <img src=\'/images/town/shop.png\' alt=\'*\'/>
 </div>
 <div class=\'mini-line\'></div>';
+
+  if($user['skill'] > 199) {
+
+    echo '<div class=\'block_zero\'>
+  <img src=\'/images/icon/quality/6.png\'/> <a href=\'/shop/6/\'><font color=\'#909090\'>Сверх Божественные вещи</font></a><br/>
+  <small><small>Мастерство: <img src=\'/images/icon/skill.png\' alt=\'*\'/> 200</small></small>
+</div>
+<div class=\'mini-line\'></div>';
+
+  }
 
   if($user['skill'] > 199) {
 
