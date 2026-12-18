@@ -104,6 +104,7 @@ $buy_item = _string(_num($_GET['buy_item']));
 if($buy_item) {
 
   $itemshop = mysql_fetch_array(mysql_query('SELECT * FROM `shop` WHERE `id` = \''.$buy_item.'\''));
+  if($itemshop['quality'] == 6 && $user['skill'] < 200) $errors[] = 'Необходимо мастерство 200';
   
   if(mysql_result(mysql_query('SELECT COUNT(*) FROM `inv` WHERE `place` = \'0\' AND `user` = \''.$user['id'].'\' AND `equip` = \'0\''),0) + 1 > 20) $errors[] = 'Ваша сумка заполнена';
   
