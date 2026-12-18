@@ -24,6 +24,8 @@ function pet_ensure_schema(): bool {
             pet_type INTEGER NOT NULL,
             pet_level INTEGER NOT NULL DEFAULT 1,
             all_bonus INTEGER NOT NULL DEFAULT 0,
+            level INTEGER NOT NULL DEFAULT 1,
+            is_main BOOLEAN NOT NULL DEFAULT FALSE,
             str INTEGER NOT NULL DEFAULT 0,
             vit INTEGER NOT NULL DEFAULT 0,
             agi INTEGER NOT NULL DEFAULT 0,
@@ -39,6 +41,9 @@ function pet_ensure_schema(): bool {
         )");
         $pdo->exec("ALTER TABLE player_pets ADD COLUMN IF NOT EXISTS pet_level INTEGER NOT NULL DEFAULT 1");
         $pdo->exec("ALTER TABLE player_pets ADD COLUMN IF NOT EXISTS all_bonus INTEGER NOT NULL DEFAULT 0");
+        // Keep compatibility with the earlier live schema columns.
+        $pdo->exec("ALTER TABLE player_pets ADD COLUMN IF NOT EXISTS level INTEGER NOT NULL DEFAULT 1");
+        $pdo->exec("ALTER TABLE player_pets ADD COLUMN IF NOT EXISTS is_main BOOLEAN NOT NULL DEFAULT FALSE");
         // Remove a legacy one-pet-per-player constraint while preserving all rows.
         $pdo->exec("ALTER TABLE player_pets DROP CONSTRAINT IF EXISTS player_pets_user_id_key");
         $pdo->exec("DROP INDEX IF EXISTS player_pets_user_id_key");
