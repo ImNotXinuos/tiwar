@@ -30,12 +30,11 @@ if (!$baseImage) {
     exit;
 }
 
-$width = imagesx($baseImage);
-$height = imagesy($baseImage);
-
-// Backgrounds are shared by both character genders in the current asset set.
-// Prefer the selected gender's file, then reuse the other gender's matching
-// background. Only after both exact matches fail do we fall back to bg/0.png.
+// The existing bg/1..4 PNGs are complete mannequin scene renders (the
+// character is already painted into each image), not empty background plates.
+// Use the selected scene as the canvas directly; overlaying the base mannequin
+// again would duplicate the character. If a scene is unavailable, retain the
+// plain base mannequin as the fallback.
 $otherGender = $g === 1 ? 0 : 1;
 $backgroundCandidates = [
     './images/maneken/'.$g.'/bg/'.$bg.'.png',
@@ -45,31 +44,21 @@ if ($bg !== '0') {
     $backgroundCandidates[] = './images/maneken/'.$g.'/bg/0.png';
     $backgroundCandidates[] = './images/maneken/'.$otherGender.'/bg/0.png';
 }
-$backgroundPath = null;
+
+$image = false;
 foreach ($backgroundCandidates as $candidate) {
-    if (is_file($candidate)) {
-        $backgroundPath = $candidate;
-        break;
-    }
+    if (!is_file($candidate)) continue;
+    $image = @imagecreatefrompng($candidate);
+    if ($image) break;
 }
-
-if ($backgroundPath !== null && ($backgroundImage = @imagecreatefrompng($backgroundPath))) {
-    $image = imagecreatetruecolor($width, $height);
-    imagealphablending($image, false);
-    imagesavealpha($image, true);
-    $transparent = imagecolorallocatealpha($image, 0, 0, 0, 127);
-    imagefill($image, 0, 0, $transparent);
-    imagealphablending($image, true);
-    imagecopyresampled($image, $backgroundImage, 0, 0, 0, 0, $width, $height, imagesx($backgroundImage), imagesy($backgroundImage));
-    imagedestroy($backgroundImage);
-
-    // Keep the mannequin silhouette above its selected background.
-    imagealphablending($image, true);
-    imagecopy($image, $baseImage, 0, 0, 0, 0, $width, $height);
-    imagedestroy($baseImage);
-} else {
+if (!$image) {
     $image = $baseImage;
+} else {
+    imagedestroy($baseImage);
 }
+
+$width = imagesx($image);
+$height = imagesy($image);
 
 $slots = [7, 8, 3, 1, 2, 4, 6, 5];
 foreach ($slots as $slot) {
