@@ -47,16 +47,10 @@ if ($_SERVER['REQUEST_METHOD']==='POST' && $pdo && $canManage) {
                 $gain=$gains[$stat];
                 $upd=$pdo->prepare("UPDATE player_pets SET $stat=$stat+:gain, lvl_$stat=lvl_$stat+1, updated_at=:now WHERE user_id=:uid");
                 $upd->execute([':gain'=>$gain,':now'=>time(),':uid'=>$ownerId]);
-                $ownerUpd=$pdo->prepare("UPDATE users SET $stat=$stat+:gain WHERE id=:uid");
-                $ownerUpd->execute([':gain'=>$gain,':uid'=>$ownerId]);
                 $pdo->commit();
                 header('Location: /pet/'.$ownerId.'/'.$type.'/'); exit;
             }
         } elseif ($action==='dismiss') {
-            foreach (['str','vit','agi','def','mana'] as $stat) {
-                $value=(int)$pet[$stat];
-                if ($value!==0) $pdo->prepare("UPDATE users SET $stat=GREATEST(0,$stat-:value) WHERE id=:uid")->execute([':value'=>$value,':uid'=>$ownerId]);
-            }
             $pdo->prepare('DELETE FROM player_pets WHERE user_id=:uid')->execute([':uid'=>$ownerId]);
             $pdo->commit();
             header('Location: /petshop/'); exit;
