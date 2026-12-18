@@ -33,8 +33,16 @@ if (isset($_SESSION['ok'])) {
 $camp=mysql_fetch_assoc(mysql_query("SELECT * FROM `campaign` WHERE `id_user`='".$user['id']."' LIMIT 1"));
 
 if(!$camp){
-    mysql_query("INSERT INTO `campaign` SET `id_user`='".$user['id']."'");
-    header('Location: /campaign');
+    // PostgreSQL does not support MySQL's "INSERT ... SET" syntax.
+    $campaign_created = mysql_query("INSERT INTO `campaign` (`id_user`) VALUES ('".$user['id']."')");
+    if($campaign_created){
+        header('Location: /campaign');
+        exit();
+    }
+
+    error_log('Campaign initialization failed for user '.$user['id'].': '.mysql_error());
+    echo '<div class="error center">Не удалось создать запись похода. Попробуйте обновить страницу позже.</div>';
+    include('./system/f.php');
     exit();
 }
 
